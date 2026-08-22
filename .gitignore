@@ -53,6 +53,7 @@ coverage.xml
 
 # Sphinx documentation
 docs/_build/
+gh-pages/
 
 # pyenv
 .python-version
