@@ -1,0 +1,1093 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>floripy.rbd.mbs &#8212; floripy 0.2.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=ceb86668" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=938c9ccc"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/floripy/rbd/mbs';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">floripy 0.2.0 documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../floripy.html">
+    floripy package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../floripy.html">
+    floripy package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item"><nav class="sidebar-indices-items" aria-labelledby="pst-indices-navigation-heading-2">
+  <p id="pst-indices-navigation-heading-2" class="sidebar-indices-items__title" role="heading" aria-level="1">Indices</p>
+  <ul class="indices-link">
+        <li class="toctree-l1">
+          <a class="reference internal"
+             href="../../../genindex.html"
+             accesskey="I">General Index</a>
+        </li>
+        <li class="toctree-l1">
+          <a class="reference internal" href="../../../py-modindex.html">Python Module Index</a>
+        </li>
+  </ul>
+</nav></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">floripy.rbd.mbs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for floripy.rbd.mbs</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">weakref</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.linalg</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">la</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pygraphviz</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">h5py</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..file_formats</span><span class="w"> </span><span class="kn">import</span> <span class="n">yamlio</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..rbd</span><span class="w"> </span><span class="kn">import</span> <span class="n">bodymodels</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..rbd</span><span class="w"> </span><span class="kn">import</span> <span class="n">jointmodels</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..mathutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">xform</span> <span class="k">as</span> <span class="n">tr</span>
+
+
+<div class="viewcode-block" id="Mbs">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Mbs</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="n">fn_in</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;fn_model&#39;</span><span class="p">]</span>
+        <span class="n">fn_out</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;fn_out&#39;</span><span class="p">]</span>
+        <span class="n">restart</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;restart&#39;</span><span class="p">]</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">__draw_graph</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;draw_graph&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__rooted</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;rooted&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__pullback</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;pullback&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">__pullback</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__pullback_radius</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;pullback_radius&#39;</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__pullback_r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,))</span>
+
+        <span class="k">if</span> <span class="n">fn_in</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">config</span> <span class="o">=</span> <span class="n">yamlio</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">fn_in</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">create_mbs</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s1">&#39;bodies&#39;</span><span class="p">],</span> <span class="n">config</span><span class="p">[</span><span class="s1">&#39;joints&#39;</span><span class="p">])</span>
+
+        <span class="k">if</span> <span class="n">restart</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__fh_out</span> <span class="o">=</span> <span class="n">h5py</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">fn_out</span><span class="p">,</span><span class="s1">&#39;a&#39;</span><span class="p">)</span>
+            <span class="k">if</span> <span class="s1">&#39;ts&#39;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">__fh_out</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__h5cntr</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__fh_out</span><span class="p">[</span><span class="s1">&#39;ts&#39;</span><span class="p">])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__h5cntr</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__fh_out</span> <span class="o">=</span> <span class="n">h5py</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">fn_out</span><span class="p">,</span><span class="s1">&#39;w&#39;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__h5cntr</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">tofile</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;time_start&#39;</span><span class="p">])</span>
+
+
+
+
+<div class="viewcode-block" id="Mbs.create_mbs">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.create_mbs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_mbs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">body_dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">joint_dict</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="n">bodymodels</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;zero&#39;</span><span class="p">)}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__joints</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__msa</span> <span class="o">=</span> <span class="kc">None</span>         <span class="c1">#Minimum spanning arborescence</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__predecessors</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span><span class="kc">None</span><span class="p">}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__successors</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:[]}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__ancestors</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:[]}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__descendants</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:[]}</span>
+
+        <span class="c1">#Add all bodies</span>
+        <span class="k">if</span> <span class="n">body_dict</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">body_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">geom</span><span class="p">,</span> <span class="n">geom_par</span> <span class="o">=</span> <span class="n">val</span><span class="o">.</span><span class="n">popitem</span><span class="p">()</span> <span class="c1">#geom_par is a dict</span>
+                <span class="n">abody</span> <span class="o">=</span> <span class="n">bodymodels</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">geom</span><span class="p">,</span> <span class="o">**</span><span class="n">geom_par</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">abody</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">__num_bodies</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__successors</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__ancestors</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__descendants</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="c1">#Add all joints</span>
+        <span class="k">if</span> <span class="n">joint_dict</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1">#Add pf and sf for root joint. Also ensure that there is exactly</span>
+            <span class="c1">#one root joint.</span>
+            <span class="n">nrj</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="k">for</span> <span class="n">joint</span> <span class="ow">in</span> <span class="n">joint_dict</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">joint</span><span class="p">[</span><span class="s1">&#39;joint_type&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;root&#39;</span><span class="p">:</span>
+                    <span class="n">joint</span><span class="p">[</span><span class="s1">&#39;pf&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+                    <span class="n">joint</span><span class="p">[</span><span class="s1">&#39;sf&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+                    <span class="n">nrj</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="c1">#           assert nrj == 1</span>
+
+            <span class="c1">#Construct the model digraph</span>
+            <span class="n">model_digraph</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">DiGraph</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">joint_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">model_digraph</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">val</span><span class="p">[</span><span class="s1">&#39;pf&#39;</span><span class="p">],</span> <span class="n">val</span><span class="p">[</span><span class="s1">&#39;sf&#39;</span><span class="p">],</span> <span class="p">{</span><span class="s1">&#39;key_in_joint_dict&#39;</span><span class="p">:</span><span class="n">key</span><span class="p">})</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__num_joints</span> <span class="o">=</span> <span class="n">model_digraph</span><span class="o">.</span><span class="n">number_of_edges</span><span class="p">()</span>
+
+            <span class="c1">#Construct the minimum spanning arborescence</span>
+            <span class="k">if</span> <span class="n">nx</span><span class="o">.</span><span class="n">is_arborescence</span><span class="p">(</span><span class="n">model_digraph</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__msa</span> <span class="o">=</span> <span class="n">model_digraph</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__msa</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">minimum_spanning_arborescence</span><span class="p">(</span><span class="n">model_digraph</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__num_tree_joints</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__msa</span><span class="o">.</span><span class="n">number_of_edges</span><span class="p">()</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">__draw_graph</span> <span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">export_digraph</span><span class="p">(</span><span class="n">model_digraph</span><span class="p">,</span> <span class="s1">&#39;model_digraph.eps&#39;</span><span class="p">)</span> 
+                <span class="bp">self</span><span class="o">.</span><span class="n">export_digraph</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__msa</span><span class="p">,</span> <span class="s1">&#39;msa.eps&#39;</span><span class="p">)</span> 
+
+            <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">__msa</span><span class="o">.</span><span class="n">edges_iter</span><span class="p">():</span>
+                <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">edge</span>
+                <span class="c1">#Copy the joint attributes from model_digraph to self.__msa</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__msa</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="n">v</span><span class="p">][</span><span class="s1">&#39;key_in_joint_dict&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">model_digraph</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="n">v</span><span class="p">][</span><span class="s1">&#39;key_in_joint_dict&#39;</span><span class="p">]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__predecessors</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="n">u</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__successors</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+
+            <span class="c1">#Fill in the ancestors and descendants lists</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+                <span class="n">predecessor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__predecessors</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__ancestors</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">predecessor</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__ancestors</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__ancestors</span><span class="p">[</span><span class="n">predecessor</span><span class="p">])</span>
+                <span class="k">while</span> <span class="n">predecessor</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">__descendants</span><span class="p">[</span><span class="n">predecessor</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+                    <span class="n">predecessor</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__predecessors</span><span class="p">[</span><span class="n">predecessor</span><span class="p">]</span>
+
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+                <span class="n">pk</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__predecessors</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+                <span class="n">key_in_joint_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__msa</span><span class="p">[</span><span class="n">pk</span><span class="p">][</span><span class="n">k</span><span class="p">][</span><span class="s1">&#39;key_in_joint_dict&#39;</span><span class="p">]</span>
+                <span class="n">joint_par</span> <span class="o">=</span> <span class="n">joint_dict</span><span class="p">[</span><span class="n">key_in_joint_dict</span><span class="p">]</span>
+                <span class="n">joint_type</span> <span class="o">=</span> <span class="n">joint_par</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;joint_type&#39;</span><span class="p">)</span>
+                <span class="n">joint_par</span><span class="p">[</span><span class="s1">&#39;category&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;tree&#39;</span>
+                <span class="n">joint_par</span><span class="p">[</span><span class="s1">&#39;pf&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">proxy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">pk</span><span class="p">])</span>
+                <span class="n">joint_par</span><span class="p">[</span><span class="s1">&#39;sf&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">proxy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__joints</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">jointmodels</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">joint_type</span><span class="p">,</span> <span class="o">**</span><span class="n">joint_par</span><span class="p">)</span>
+
+            <span class="c1">#Remove the msa edges from model_digraph</span>
+            <span class="n">model_digraph</span><span class="o">.</span><span class="n">remove_edges_from</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__msa</span><span class="o">.</span><span class="n">edges</span><span class="p">())</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__num_loop_joints</span> <span class="o">=</span> <span class="n">model_digraph</span><span class="o">.</span><span class="n">number_of_edges</span><span class="p">()</span>
+
+            <span class="c1">#Create the loop joints after renumbering</span>
+            <span class="n">ljid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__num_tree_joints</span>
+            <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">model_digraph</span><span class="o">.</span><span class="n">edges_iter</span><span class="p">():</span>
+                <span class="n">ljid</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">edge</span>
+                <span class="n">key_in_joint_dict</span> <span class="o">=</span> <span class="n">model_digraph</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="n">v</span><span class="p">][</span><span class="s1">&#39;key_in_joint_dict&#39;</span><span class="p">]</span>
+                <span class="n">joint_par</span> <span class="o">=</span> <span class="n">joint_dict</span><span class="p">[</span><span class="n">key_in_joint_dict</span><span class="p">]</span>
+                <span class="n">joint_type</span> <span class="o">=</span> <span class="n">joint_par</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;joint_type&#39;</span><span class="p">)</span>
+                <span class="n">joint_par</span><span class="p">[</span><span class="s1">&#39;category&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;loop&#39;</span>
+                <span class="n">joint_par</span><span class="p">[</span><span class="s1">&#39;pf&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">proxy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">u</span><span class="p">])</span>
+                <span class="n">joint_par</span><span class="p">[</span><span class="s1">&#39;sf&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">proxy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">v</span><span class="p">])</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__joints</span><span class="p">[</span><span class="n">ljid</span><span class="p">]</span> <span class="o">=</span> <span class="n">jointmodels</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">joint_type</span><span class="p">,</span> <span class="o">**</span><span class="n">joint_par</span><span class="p">)</span>
+
+        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">)</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">__num_tree_joints</span> <span class="o">+</span> <span class="mi">1</span>
+
+        <span class="c1">#Loop over the tree joints to find the total number of generalized</span>
+        <span class="c1">#coordinates and generalized speeds.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__num_gencoord</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__num_genspeed</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__gsloc</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">jid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tree_jid_iter</span><span class="p">():</span>
+            <span class="n">joint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__joints</span><span class="p">[</span><span class="n">jid</span><span class="p">]</span>
+            <span class="n">ngc</span> <span class="o">=</span> <span class="n">joint</span><span class="o">.</span><span class="n">num_gencoord</span>
+            <span class="n">ngs</span> <span class="o">=</span> <span class="n">joint</span><span class="o">.</span><span class="n">num_genspeed</span>
+            <span class="k">if</span> <span class="n">ngs</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__gsloc</span><span class="p">[</span><span class="n">jid</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__num_genspeed</span><span class="p">,</span>
+                                        <span class="bp">self</span><span class="o">.</span><span class="n">__num_genspeed</span><span class="o">+</span><span class="n">ngs</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__num_gencoord</span> <span class="o">+=</span> <span class="n">ngc</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__num_genspeed</span> <span class="o">+=</span> <span class="n">ngs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__gencoord</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">__num_gencoord</span><span class="p">,))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__gencoord_dot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">__num_gencoord</span><span class="p">,))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__genspeed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">__num_genspeed</span><span class="p">,))</span>
+
+        <span class="c1">#Allocate space for the partial matrix</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__partial_mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">6</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">__num_bodies</span><span class="p">,</span>
+                                            <span class="bp">self</span><span class="o">.</span><span class="n">__num_genspeed</span><span class="p">))</span>
+
+        <span class="c1">#Loop over the loop joints to find the total number of constraints.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__num_constraints</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__cloc</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">jid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">loop_jid_iter</span><span class="p">():</span>
+            <span class="n">joint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__joints</span><span class="p">[</span><span class="n">jid</span><span class="p">]</span>
+            <span class="n">nc</span> <span class="o">=</span> <span class="n">joint</span><span class="o">.</span><span class="n">num_constraints</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__cloc</span><span class="p">[</span><span class="n">jid</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__num_constraints</span><span class="p">,</span>
+                                    <span class="bp">self</span><span class="o">.</span><span class="n">__num_constraints</span><span class="o">+</span><span class="n">nc</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__num_constraints</span> <span class="o">+=</span> <span class="n">nc</span>
+
+        <span class="c1">#Allocate space for the constraint matrix</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__constraint_mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">__num_constraints</span><span class="p">,</span>
+                                            <span class="bp">self</span><span class="o">.</span><span class="n">__num_genspeed</span><span class="p">))</span>
+
+        <span class="c1">#Allocate space for the evaluated constraints</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__plc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">__num_constraints</span><span class="p">,))</span> <span class="c1">#Position level</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__vlc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">__num_constraints</span><span class="p">,))</span> <span class="c1">#Velocity level</span>
+<span class="c1">#       Print statements for debugging</span>
+<span class="c1">#       print(self.__predecessors)</span>
+<span class="c1">#       print(self.__successors)</span>
+<span class="c1">#       print(self.__ancestors)</span>
+<span class="c1">#       print(self.__descendants)</span>
+<span class="c1">#       for jid in self.jid_iter():</span>
+<span class="c1">#           joint = self.__joints[jid]</span>
+<span class="c1">#           print(jid, joint.connects)</span>
+<span class="c1">#       print(&#39;num_constraints&#39;, self.__num_constraints)</span>
+<span class="c1">#</span>
+<span class="c1">#       Root joint state</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">__rooted</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__pullback</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__joints</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">uproot</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.export_digraph">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.export_digraph">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">export_digraph</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">fn</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;Draws a digraph to a file.</span>
+
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="k">if</span> <span class="s1">&#39;pygraphviz&#39;</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">:</span>
+            <span class="n">agraph</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">to_agraph</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+            <span class="n">agraph</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;eps&#39;</span><span class="p">,</span> <span class="n">prog</span><span class="o">=</span><span class="s1">&#39;neato&#39;</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_torque_force">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_torque_force">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_torque_force</span><span class="p">():</span>
+        <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.update">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.update">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">time</span><span class="p">):</span>
+        <span class="c1">#Update the joints</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">jid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tree_jid_iter</span><span class="p">():</span>
+            <span class="n">joint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__joints</span><span class="p">[</span><span class="n">jid</span><span class="p">]</span>
+            <span class="n">num_gencoord</span> <span class="o">=</span> <span class="n">joint</span><span class="o">.</span><span class="n">num_gencoord</span>
+            <span class="n">joint</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="n">num_gencoord</span><span class="p">])</span>
+            <span class="n">i</span> <span class="o">+=</span> <span class="n">num_gencoord</span>
+        <span class="c1">#Update the partial velocity matrix</span>
+        <span class="k">for</span> <span class="n">jid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tree_jid_iter</span><span class="p">():</span>
+            <span class="n">joint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__joints</span><span class="p">[</span><span class="n">jid</span><span class="p">]</span>
+            <span class="n">jpvm</span> <span class="o">=</span> <span class="n">joint</span><span class="o">.</span><span class="n">get_jpvm</span><span class="p">()</span>
+            <span class="n">mb</span> <span class="o">=</span> <span class="mi">6</span><span class="o">*</span><span class="p">(</span><span class="n">jid</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">me</span> <span class="o">=</span> <span class="n">mb</span> <span class="o">+</span> <span class="mi">6</span>
+            <span class="n">nb</span><span class="p">,</span> <span class="n">ne</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__gsloc</span><span class="p">[</span><span class="n">jid</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__partial_mat</span><span class="p">[</span><span class="n">mb</span><span class="p">:</span><span class="n">me</span><span class="p">,</span><span class="n">nb</span><span class="p">:</span><span class="n">ne</span><span class="p">]</span> <span class="o">=</span> <span class="n">jpvm</span>
+            <span class="n">shifter66</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__joints</span><span class="p">[</span><span class="n">jid</span><span class="p">]</span><span class="o">.</span><span class="n">get_shifter66</span><span class="p">()</span>
+            <span class="n">p</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">joint</span><span class="o">.</span><span class="n">connects</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">__ancestors</span><span class="p">[</span><span class="n">s</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">break</span>
+                <span class="n">lb</span> <span class="o">=</span> <span class="mi">6</span><span class="o">*</span><span class="p">(</span><span class="n">p</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+                <span class="n">le</span> <span class="o">=</span> <span class="n">lb</span> <span class="o">+</span> <span class="mi">6</span>
+                <span class="n">nb</span><span class="p">,</span> <span class="n">ne</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__gsloc</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+                <span class="n">ppvm</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__partial_mat</span><span class="p">[</span><span class="n">lb</span><span class="p">:</span><span class="n">le</span><span class="p">,</span> <span class="n">nb</span><span class="p">:</span><span class="n">ne</span><span class="p">]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">__partial_mat</span><span class="p">[</span><span class="n">mb</span><span class="p">:</span><span class="n">me</span><span class="p">,</span> <span class="n">nb</span><span class="p">:</span><span class="n">ne</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">shifter66</span><span class="p">,</span> <span class="n">ppvm</span><span class="p">)</span>
+        <span class="c1">#Update the constraint matrix</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_update_constraint</span><span class="p">()</span></div>
+
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_update_constraint</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;Updates the constraint matrix</span>
+
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">__num_constraints</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="c1">#Update the constraint matrix </span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__constraint_mat</span><span class="p">[:,:]</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">for</span> <span class="n">jid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">loop_jid_iter</span><span class="p">():</span>
+            <span class="n">joint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__joints</span><span class="p">[</span><span class="n">jid</span><span class="p">]</span>
+            <span class="n">p</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">joint</span><span class="o">.</span><span class="n">connects</span>
+            <span class="n">pfcm</span><span class="p">,</span> <span class="n">sfcm</span> <span class="o">=</span> <span class="n">joint</span><span class="o">.</span><span class="n">get_constraint_mat</span><span class="p">()</span>
+            <span class="n">mb</span><span class="p">,</span> <span class="n">me</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__cloc</span><span class="p">[</span><span class="n">jid</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__constraint_mat</span><span class="p">[</span><span class="n">mb</span><span class="p">:</span><span class="n">me</span><span class="p">,:]</span> <span class="o">=</span> <span class="p">(</span>
+                            <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">sfcm</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__partial_mat</span><span class="p">[</span><span class="mi">6</span><span class="o">*</span><span class="n">s</span><span class="o">-</span><span class="mi">6</span><span class="p">:</span><span class="mi">6</span><span class="o">*</span><span class="n">s</span><span class="p">,:])</span>
+                            <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">pfcm</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__partial_mat</span><span class="p">[</span><span class="mi">6</span><span class="o">*</span><span class="n">p</span><span class="o">-</span><span class="mi">6</span><span class="p">:</span><span class="mi">6</span><span class="o">*</span><span class="n">p</span><span class="p">,:]))</span>
+
+
+<div class="viewcode-block" id="Mbs.eval_position_constraints">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.eval_position_constraints">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval_position_constraints</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">shadow_bid_iter</span><span class="p">():</span>
+            <span class="n">sb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">s</span><span class="p">]</span>
+            <span class="n">ob</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">sb</span><span class="o">.</span><span class="n">bid_original</span><span class="p">]</span>
+            <span class="n">shifter</span> <span class="o">=</span> <span class="n">sb</span><span class="o">.</span><span class="n">get_shifter</span><span class="p">()</span> <span class="o">-</span> <span class="n">ob</span><span class="o">.</span><span class="n">get_shifter</span><span class="p">()</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="n">s</span> <span class="o">-</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__num_original_bodies</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__plc</span><span class="p">[</span><span class="mi">6</span><span class="o">*</span><span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">shifter</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__plc</span><span class="p">[</span><span class="mi">6</span><span class="o">*</span><span class="n">m</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">shifter</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__plc</span><span class="p">[</span><span class="mi">6</span><span class="o">*</span><span class="n">m</span><span class="o">+</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">shifter</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__plc</span><span class="p">[</span><span class="mi">6</span><span class="o">*</span><span class="n">m</span><span class="o">+</span><span class="mi">3</span><span class="p">:</span><span class="mi">6</span><span class="o">*</span><span class="n">m</span><span class="o">+</span><span class="mi">6</span><span class="p">]</span> <span class="o">=</span> <span class="n">sb</span><span class="o">.</span><span class="n">get_com</span><span class="p">()</span> <span class="o">-</span> <span class="n">ob</span><span class="o">.</span><span class="n">get_com</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__plc</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.eval_velocity_constraints">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.eval_velocity_constraints">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval_velocity_constraints</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__vlc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__constraint_mat</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__genspeed</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__vlc</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.constraints_violated">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.constraints_violated">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">constraints_violated</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">tol</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;p&#39;</span><span class="p">:</span>
+            <span class="n">violation</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">eval_position_constraints</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">&#39;v&#39;</span><span class="p">:</span>
+            <span class="n">violation</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">eval_velocity_constraints</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s1">&#39;Unknown value </span><span class="si">{0}</span><span class="s1"> for argument &lt;kind&gt;&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">kind</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">la</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">violation</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">tol</span><span class="p">:</span>
+            <span class="n">violated</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">violated</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="n">violated</span></div>
+
+
+    
+<div class="viewcode-block" id="Mbs.gencoord_correction">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.gencoord_correction">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">gencoord_correction</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.partition_gencoord">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.partition_gencoord">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">partition_gencoord</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__constraint_mat</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;rank = &#39;</span><span class="p">,</span> <span class="n">la</span><span class="o">.</span><span class="n">matrix_rank</span><span class="p">(</span><span class="n">B</span><span class="p">))</span>
+        <span class="n">m</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">B</span><span class="o">.</span><span class="n">shape</span>
+        <span class="k">assert</span> <span class="n">m</span> <span class="o">&lt;=</span> <span class="n">n</span>
+        <span class="n">rperm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">m</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+        <span class="n">cperm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">m</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+        <span class="n">rank</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+            <span class="n">nr</span><span class="p">,</span> <span class="n">nc</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="p">:,</span><span class="n">k</span><span class="p">:])),</span> <span class="n">n</span><span class="o">-</span><span class="n">k</span><span class="p">)</span>
+            <span class="n">mu</span> <span class="o">=</span> <span class="n">k</span> <span class="o">+</span> <span class="n">nr</span>
+            <span class="n">lamda</span> <span class="o">=</span> <span class="n">k</span> <span class="o">+</span> <span class="n">nc</span>
+            <span class="n">rperm</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">mu</span>
+            <span class="n">cperm</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">lamda</span>
+            <span class="c1">#Row swap</span>
+            <span class="n">tmp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="n">k</span><span class="p">:])</span>
+            <span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="n">k</span><span class="p">:]</span> <span class="o">=</span> <span class="n">B</span><span class="p">[</span><span class="n">mu</span><span class="p">,</span><span class="n">k</span><span class="p">:]</span>
+            <span class="n">B</span><span class="p">[</span><span class="n">mu</span><span class="p">,</span><span class="n">k</span><span class="p">:]</span> <span class="o">=</span> <span class="n">tmp</span>
+            <span class="c1">#Column swap</span>
+            <span class="n">tmp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">B</span><span class="p">[:,</span><span class="n">k</span><span class="p">])</span>
+            <span class="n">B</span><span class="p">[:,</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">B</span><span class="p">[:,</span><span class="n">lamda</span><span class="p">]</span>
+            <span class="n">B</span><span class="p">[:,</span><span class="n">lamda</span><span class="p">]</span> <span class="o">=</span> <span class="n">tmp</span>
+            <span class="c1">#Forward elimination</span>
+            <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="n">k</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">eps</span><span class="p">:</span>
+                <span class="n">rank</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">:,</span><span class="n">k</span><span class="p">]</span> <span class="o">/=</span> <span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="n">k</span><span class="p">]</span>
+                <span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">:,</span> <span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">:]</span> <span class="o">-=</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">:,</span><span class="n">k</span><span class="p">],</span> <span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">:])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;B----------------&#39;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="c1">#       print(&#39;BD-------------&#39;)</span>
+<span class="c1">#       BD = np.copy(B[0:rank, 0:rank])</span>
+<span class="c1">#       for i in range(rank):</span>
+<span class="c1">#           for j in range(i):</span>
+<span class="c1">#               BD[i,j] = 0.0</span>
+<span class="c1">#       print(BD)</span>
+<span class="c1">#       print(&#39;BI-------------&#39;)</span>
+<span class="c1">#       BI = np.copy(B[0:rank, rank:])</span>
+<span class="c1">#       print(BI)</span>
+<span class="c1">#       print(&#39;BD_inv_BI-------------&#39;)</span>
+<span class="c1">#       print(np.dot(la.inv(BD), BI))</span>
+        <span class="c1">#Backward substitution</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">rank</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+            <span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="n">rank</span><span class="p">:]</span> <span class="o">=</span> <span class="p">(</span><span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="n">rank</span><span class="p">:]</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">:</span><span class="n">rank</span><span class="p">],</span> <span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">:</span><span class="n">rank</span><span class="p">,</span><span class="n">rank</span><span class="p">:]))</span><span class="o">/</span><span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="n">k</span><span class="p">]</span>
+        <span class="n">BD_inv_BI</span> <span class="o">=</span> <span class="n">B</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">rank</span><span class="p">,</span><span class="n">rank</span><span class="p">:]</span>
+<span class="c1">#       print(&#39;BD_inv_BI numerical---&#39;)</span>
+<span class="c1">#       print(BD_inv_BI)</span>
+<span class="c1">#       print(&#39;BI numerical---&#39;)</span>
+<span class="c1">#       print(np.dot(BD, BD_inv_BI))</span>
+<span class="c1">#       raise SystemExit()</span>
+
+        <span class="k">return</span> <span class="n">BD_inv_BI</span><span class="p">,</span> <span class="n">cperm</span><span class="p">,</span> <span class="n">rank</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.pullback">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.pullback">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pullback</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">__pullback</span><span class="p">:</span>
+            <span class="n">root_joint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__joints</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="n">root_joint</span><span class="o">.</span><span class="n">reroot</span><span class="p">(</span><span class="n">root_sphere_radius</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">__pullback_radius</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__pullback_r</span> <span class="o">+=</span> <span class="n">r</span>
+            <span class="n">pulled_back</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">for</span> <span class="n">jid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tree_jid_iter</span><span class="p">():</span>
+                <span class="n">joint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__joints</span><span class="p">[</span><span class="n">jid</span><span class="p">]</span>
+                <span class="n">joint</span><span class="o">.</span><span class="n">selfupdate</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">pulled_back</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="n">pulled_back</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.renormalize">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.renormalize">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">renormalize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;Renormalizes unit quaternions in the joints.</span>
+
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="k">for</span> <span class="n">jid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tree_jid_iter</span><span class="p">():</span>
+            <span class="n">joint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__joints</span><span class="p">[</span><span class="n">jid</span><span class="p">]</span>
+            <span class="n">joint</span><span class="o">.</span><span class="n">renormalize</span><span class="p">()</span>
+            <span class="n">joint</span><span class="o">.</span><span class="n">selfupdate</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_gencoord">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_gencoord">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_gencoord</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">        Called by timestepper to set initial condition.</span>
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">jid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tree_jid_iter</span><span class="p">():</span>
+            <span class="n">joint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__joints</span><span class="p">[</span><span class="n">jid</span><span class="p">]</span>
+            <span class="n">num_gencoord</span> <span class="o">=</span> <span class="n">joint</span><span class="o">.</span><span class="n">num_gencoord</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__gencoord</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="n">num_gencoord</span><span class="p">]</span> <span class="o">=</span> <span class="n">joint</span><span class="o">.</span><span class="n">get_gencoord</span><span class="p">()</span>
+            <span class="n">i</span> <span class="o">+=</span> <span class="n">num_gencoord</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__gencoord</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_gencoord_dot">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_gencoord_dot">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_gencoord_dot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">u</span><span class="p">):</span>
+        <span class="c1">#Update velocity and angular velocity of the bodies</span>
+        <span class="n">velocities</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__partial_mat</span><span class="p">,</span> <span class="n">u</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">update_velocity</span><span class="p">(</span><span class="n">velocities</span><span class="p">[</span><span class="mi">6</span><span class="o">*</span><span class="n">k</span><span class="o">-</span><span class="mi">6</span><span class="p">:</span><span class="mi">6</span><span class="o">*</span><span class="n">k</span><span class="p">])</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">jid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tree_jid_iter</span><span class="p">():</span>
+            <span class="n">joint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__joints</span><span class="p">[</span><span class="n">jid</span><span class="p">]</span>
+            <span class="n">num_gencoord</span> <span class="o">=</span> <span class="n">joint</span><span class="o">.</span><span class="n">num_gencoord</span>
+            <span class="n">num_genspeed</span> <span class="o">=</span> <span class="n">joint</span><span class="o">.</span><span class="n">num_genspeed</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__genspeed</span><span class="p">[</span><span class="n">j</span><span class="p">:</span><span class="n">j</span><span class="o">+</span><span class="n">num_genspeed</span><span class="p">]</span> <span class="o">=</span> <span class="n">u</span><span class="p">[</span><span class="n">j</span><span class="p">:</span><span class="n">j</span><span class="o">+</span><span class="n">num_genspeed</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">__gencoord_dot</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="n">num_gencoord</span><span class="p">]</span> <span class="o">=</span> <span class="n">joint</span><span class="o">.</span><span class="n">get_gencoord_dot</span><span class="p">(</span>
+                                                        <span class="n">u</span><span class="p">[</span><span class="n">j</span><span class="p">:</span><span class="n">j</span><span class="o">+</span><span class="n">num_genspeed</span><span class="p">])</span>
+            <span class="n">i</span> <span class="o">+=</span> <span class="n">num_gencoord</span>
+            <span class="n">j</span> <span class="o">+=</span> <span class="n">num_genspeed</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__gencoord_dot</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_partial_mat">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_partial_mat">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_partial_mat</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__partial_mat</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_constraint_mat">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_constraint_mat">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_constraint_mat</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__constraint_mat</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_coms">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_coms">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_coms</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">        Return com for all bodies.</span>
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="n">coms</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+            <span class="n">coms</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">get_com</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">coms</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_shifters">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_shifters">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_shifters</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">        Return shifters for all bodies.</span>
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="n">shifters</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+            <span class="n">shifters</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">get_shifter</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">shifters</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_all_radius">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_radius">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_all_radius</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">all_radius</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+            <span class="n">body</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">all_radius</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">body</span><span class="o">.</span><span class="n">get_radius</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">all_radius</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_all_prolate_a">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_prolate_a">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_all_prolate_a</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">all_prolate_a</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+            <span class="n">body</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">all_prolate_a</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">body</span><span class="o">.</span><span class="n">get_prolate_a</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">all_prolate_a</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_all_prolate_c">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_prolate_c">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_all_prolate_c</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">all_prolate_c</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+            <span class="n">body</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">all_prolate_c</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">body</span><span class="o">.</span><span class="n">get_prolate_c</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">all_prolate_c</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_all_oblate_a">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_oblate_a">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_all_oblate_a</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">all_oblate_a</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+            <span class="n">body</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">all_oblate_a</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">body</span><span class="o">.</span><span class="n">get_oblate_a</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">all_oblate_a</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_all_oblate_c">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_oblate_c">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_all_oblate_c</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">all_oblate_c</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+            <span class="n">body</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">all_oblate_c</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">body</span><span class="o">.</span><span class="n">get_oblate_c</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">all_oblate_c</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_all_ellipsoid_a">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_ellipsoid_a">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_all_ellipsoid_a</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">all_ellipsoid_a</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+            <span class="n">body</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">all_ellipsoid_a</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">body</span><span class="o">.</span><span class="n">get_ellipsoid_a</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">all_ellipsoid_a</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_all_ellipsoid_b">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_ellipsoid_b">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_all_ellipsoid_b</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">all_ellipsoid_b</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+            <span class="n">body</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">all_ellipsoid_b</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">body</span><span class="o">.</span><span class="n">get_ellipsoid_b</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">all_ellipsoid_b</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_all_ellipsoid_c">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_ellipsoid_c">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_all_ellipsoid_c</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">all_ellipsoid_c</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+            <span class="n">body</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">all_ellipsoid_c</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">body</span><span class="o">.</span><span class="n">get_ellipsoid_c</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">all_ellipsoid_c</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_all_director">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_director">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_all_director</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">        Return director vector for all bodies.</span>
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="n">directors</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+            <span class="n">directors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">get_director</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">directors</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.get_all_ellipsoid_shifters">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_ellipsoid_shifters">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_all_ellipsoid_shifters</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">        Return the ellipsoid shifters for all bodies.</span>
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="n">shifters</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+            <span class="n">shifters</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">get_ellipsoid_shifter</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">shifters</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.jid_iter">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.jid_iter">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">jid_iter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;Returns a range over the joint ids for looping sequentially.</span>
+
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="k">return</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__num_joints</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.tree_jid_iter">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.tree_jid_iter">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tree_jid_iter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;Returns a range over the tree joint ids for looping sequentially.</span>
+
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="k">return</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__num_tree_joints</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.loop_jid_iter">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.loop_jid_iter">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">loop_jid_iter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;Returns a range over the loop joint ids for looping sequentially.</span>
+
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="k">return</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__num_tree_joints</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__num_joints</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.bid_iter">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.bid_iter">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">bid_iter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;Returns a range over the body ids. The zero body is not</span>
+<span class="sd">        included.</span>
+
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="k">return</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__num_bodies</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.tofile">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.tofile">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tofile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">        Write to output file.</span>
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="n">body_coms</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">num_bodies</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+        <span class="n">body_oris</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">num_bodies</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+        <span class="n">body_ang_vels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">num_bodies</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+        <span class="n">body_lin_vels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">num_bodies</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+
+        <span class="k">for</span> <span class="n">bid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">bid_iter</span><span class="p">():</span>
+            <span class="n">body</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__bodies</span><span class="p">[</span><span class="n">bid</span><span class="p">]</span>
+            <span class="n">body_coms</span><span class="p">[</span><span class="n">bid</span><span class="o">-</span><span class="mi">1</span><span class="p">,:]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__pullback_r</span> <span class="o">+</span> <span class="n">body</span><span class="o">.</span><span class="n">get_com</span><span class="p">()</span>
+            <span class="n">shifter</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">get_shifter</span><span class="p">()</span>
+            <span class="n">body_oris</span><span class="p">[</span><span class="n">bid</span><span class="o">-</span><span class="mi">1</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">dcm_to_quat</span><span class="p">(</span><span class="n">shifter</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+            <span class="n">velocity</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">get_velocity</span><span class="p">()</span>
+            <span class="n">body_ang_vels</span><span class="p">[</span><span class="n">bid</span><span class="o">-</span><span class="mi">1</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">velocity</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
+            <span class="n">body_lin_vels</span><span class="p">[</span><span class="n">bid</span><span class="o">-</span><span class="mi">1</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">velocity</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span>
+
+        <span class="c1">#Write out time, body_coms, body_oris, body_ang_vels, and body_lin_vels</span>
+        <span class="n">grp_name</span> <span class="o">=</span> <span class="s1">&#39;ts/</span><span class="si">{0}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__h5cntr</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__h5cntr</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">grp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__fh_out</span><span class="o">.</span><span class="n">create_group</span><span class="p">(</span><span class="n">grp_name</span><span class="p">)</span>
+        <span class="n">grp</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span>
+        <span class="n">grp</span><span class="o">.</span><span class="n">create_dataset</span><span class="p">(</span><span class="s1">&#39;body_coms&#39;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">body_coms</span><span class="p">)</span>
+        <span class="n">grp</span><span class="o">.</span><span class="n">create_dataset</span><span class="p">(</span><span class="s1">&#39;body_orientations&#39;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">body_oris</span><span class="p">)</span>
+        <span class="n">grp</span><span class="o">.</span><span class="n">create_dataset</span><span class="p">(</span><span class="s1">&#39;body_ang_vels&#39;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">body_ang_vels</span><span class="p">)</span>
+        <span class="n">grp</span><span class="o">.</span><span class="n">create_dataset</span><span class="p">(</span><span class="s1">&#39;body_lin_vels&#39;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">body_lin_vels</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Mbs.close_files">
+<a class="viewcode-back" href="../../../floripy.rbd.html#floripy.rbd.mbs.Mbs.close_files">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">close_files</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__fh_out</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">num_bodies</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__num_bodies</span>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">num_joints</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__num_joints</span>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">num_gencoord</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__num_gencoord</span>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">num_genspeed</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__num_genspeed</span>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">num_constraints</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__num_constraints</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017, Sarit Dutta.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

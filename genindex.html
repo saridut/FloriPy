@@ -1,0 +1,2331 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Index &#8212; floripy 0.2.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ceb86668" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=938c9ccc"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">floripy 0.2.0 documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="floripy.html">
+    floripy package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="floripy.html">
+    floripy package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item"><nav class="sidebar-indices-items" aria-labelledby="pst-indices-navigation-heading-2">
+  <p id="pst-indices-navigation-heading-2" class="sidebar-indices-items__title" role="heading" aria-level="1">Indices</p>
+  <ul class="indices-link">
+        <li class="toctree-l1">
+          <a class="reference internal"
+             href="#"
+             accesskey="I">General Index</a>
+        </li>
+        <li class="toctree-l1">
+          <a class="reference internal" href="py-modindex.html">Python Module Index</a>
+        </li>
+  </ul>
+</nav></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#J"><strong>J</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#Q"><strong>Q</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ | <a href="#Y"><strong>Y</strong></a>
+ 
+</div>
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.add_implicit_resolver">add_implicit_resolver() (floripy.file_formats.yamlio.ExplicitDumper class method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.add_multi_representer">add_multi_representer() (floripy.file_formats.yamlio.ExplicitDumper class method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyParseError.add_note">add_note() (floripy.file_formats.plyfile.PlyParseError method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.add_path_resolver">add_path_resolver() (floripy.file_formats.yamlio.ExplicitDumper class method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.add_representer">add_representer() (floripy.file_formats.yamlio.ExplicitDumper class method)</a>
+</li>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.align">align() (floripy.models.miura_sheet.miura_sheet.MiuraSheet method)</a>
+
+      <ul>
+        <li><a href="floripy.mathutils.html#floripy.mathutils.xform.align">(in module floripy.mathutils.xform)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.analyze_scalar">analyze_scalar() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.anchor_node">anchor_node() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.ANCHOR_TEMPLATE">ANCHOR_TEMPLATE (floripy.file_formats.yamlio.ExplicitDumper attribute)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.ang_vel2epdot">ang_vel2epdot() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.ang_vel2epdot_transform_mat">ang_vel2epdot_transform_mat() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.ang_vel_mat">ang_vel_mat() (in module floripy.mathutils.transform)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.ang_vel_to_quat_deriv">ang_vel_to_quat_deriv() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.ang_vel_to_quat_deriv_mat">ang_vel_to_quat_deriv_mat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.any2eulerparam">any2eulerparam() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.any_to_axis_angle">any_to_axis_angle() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.any_to_dcm">any_to_dcm() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.any_to_euler">any_to_euler() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.any_to_quat">any_to_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.append">append() (in module floripy.file_formats.yamlio)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyParseError.args">args (floripy.file_formats.plyfile.PlyParseError attribute)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.ascend_resolver">ascend_resolver() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.axis_angle_to_dcm">axis_angle_to_dcm() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.axis_angle_to_euler">axis_angle_to_euler() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.axis_angle_to_quat">axis_angle_to_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.axisangle2eulerparam">axisangle2eulerparam() (in module floripy.mathutils.transform)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.analyze_traj.basic_data">basic_data() (in module floripy.models.miura_sheet.analyze_traj)</a>
+</li>
+      <li><a href="floripy.flowfield.html#floripy.flowfield.biaxial.Biaxial_extensional_flow">Biaxial_extensional_flow (class in floripy.flowfield.biaxial)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyBase.bid">bid (floripy.rbd.bodymodels.BodyBase property)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyZero.bid">(floripy.rbd.bodymodels.BodyZero property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.bid">(floripy.rbd.bodymodels.Oblate property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.bid">(floripy.rbd.bodymodels.Parallelogram property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.bid">(floripy.rbd.bodymodels.Prolate property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere.bid">(floripy.rbd.bodymodels.Sphere property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.bid_iter">bid_iter() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyBase">BodyBase (class in floripy.rbd.bodymodels)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyZero">BodyZero (class in floripy.rbd.bodymodels)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyData.byte_order">byte_order (floripy.file_formats.plyfile.PlyData property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.check_empty_document">check_empty_document() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.check_empty_mapping">check_empty_mapping() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.check_empty_sequence">check_empty_sequence() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.check_resolver_prefix">check_resolver_prefix() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.check_simple_key">check_simple_key() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.choose_scalar_style">choose_scalar_style() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.close">close() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+
+      <ul>
+        <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet_trajectory.MiuraSheetTrajectory.close">(floripy.models.miura_sheet.miura_sheet_trajectory.MiuraSheetTrajectory method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.close_files">close_files() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.conjugate_quat">conjugate_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Fixed.connects">connects (floripy.rbd.jointmodels.Fixed property)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free.connects">(floripy.rbd.jointmodels.Free property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.JointBase.connects">(floripy.rbd.jointmodels.JointBase property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute.connects">(floripy.rbd.jointmodels.Revolute property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.connects">(floripy.rbd.jointmodels.Root property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Spherical.connects">(floripy.rbd.jointmodels.Spherical property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.constraints_violated">constraints_violated() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyElement.count">count (floripy.file_formats.plyfile.PlyElement property)</a>
+</li>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.create">create() (floripy.models.miura_sheet.miura_sheet.MiuraSheet class method)</a>
+
+      <ul>
+        <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet_trajectory.MiuraSheetTrajectory.create">(floripy.models.miura_sheet.miura_sheet_trajectory.MiuraSheetTrajectory class method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.create">(in module floripy.flowfield)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.create">(in module floripy.hydrodynamics)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.create">(in module floripy.rbd.bodymodels)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.create">(in module floripy.rbd.jointmodels)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.create_mbs">create_mbs() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet_trajectory.create_xdmf">create_xdmf() (in module floripy.models.miura_sheet.miura_sheet_trajectory)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.linalg.cross_mat">cross_mat() (in module floripy.mathutils.linalg)</a>
+
+      <ul>
+        <li><a href="floripy.mathutils.html#floripy.mathutils.transform.cross_mat">(in module floripy.mathutils.transform)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyElement.data">data (floripy.file_formats.plyfile.PlyElement property)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.dcm">dcm() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.dcm_from_axes">dcm_from_axes() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.dcm_to_axis_angle">dcm_to_axis_angle() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.dcm_to_euler">dcm_to_euler() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.dcm_to_euler_angles">dcm_to_euler_angles() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.dcm_to_quat">dcm_to_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.timestepper.Timestepper.decomp_LTL">decomp_LTL() (floripy.rbd.timestepper.Timestepper static method)</a>
+
+      <ul>
+        <li><a href="floripy.mathutils.html#floripy.mathutils.cholesky.decomp_LTL">(in module floripy.mathutils.cholesky)</a>
+</li>
+        <li><a href="floripy.mathutils.html#floripy.mathutils.linalg.decomp_LTL">(in module floripy.mathutils.linalg)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.DEFAULT_MAPPING_TAG">DEFAULT_MAPPING_TAG (floripy.file_formats.yamlio.ExplicitDumper attribute)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.DEFAULT_SCALAR_TAG">DEFAULT_SCALAR_TAG (floripy.file_formats.yamlio.ExplicitDumper attribute)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.DEFAULT_SEQUENCE_TAG">DEFAULT_SEQUENCE_TAG (floripy.file_formats.yamlio.ExplicitDumper attribute)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.DEFAULT_TAG_PREFIXES">DEFAULT_TAG_PREFIXES (floripy.file_formats.yamlio.ExplicitDumper attribute)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.descend_resolver">descend_resolver() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyElement.describe">describe() (floripy.file_formats.plyfile.PlyElement static method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.determine_block_hints">determine_block_hints() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.dispose">dispose() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyElement.dtype">dtype() (floripy.file_formats.plyfile.PlyElement method)</a>
+
+      <ul>
+        <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyListProperty.dtype">(floripy.file_formats.plyfile.PlyListProperty method)</a>
+</li>
+        <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyProperty.dtype">(floripy.file_formats.plyfile.PlyProperty method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyData.elements">elements (floripy.file_formats.plyfile.PlyData property)</a>
+</li>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics">Ellipsoids_hydrodynamics (class in floripy.hydrodynamics.ellipsoids)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.emit">emit() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.epdot2ang_vel">epdot2ang_vel() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.epdot2ang_vel_transform_mat">epdot2ang_vel_transform_mat() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.ESCAPE_REPLACEMENTS">ESCAPE_REPLACEMENTS (floripy.file_formats.yamlio.ExplicitDumper attribute)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.euler_to_axis_angle">euler_to_axis_angle() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.euler_to_dcm">euler_to_dcm() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.euler_to_euler">euler_to_euler() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.euler_to_quat">euler_to_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.eulerangle2eulerparam">eulerangle2eulerparam() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.eulerparam2axisangle">eulerparam2axisangle() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.eulerparam2eulerangle">eulerparam2eulerangle() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.eval_position_constraints">eval_position_constraints() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.eval_velocity_constraints">eval_velocity_constraints() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_alias">expect_alias() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_block_mapping">expect_block_mapping() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_block_mapping_key">expect_block_mapping_key() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_block_mapping_simple_value">expect_block_mapping_simple_value() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_block_mapping_value">expect_block_mapping_value() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_block_sequence">expect_block_sequence() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_block_sequence_item">expect_block_sequence_item() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_document_end">expect_document_end() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_document_root">expect_document_root() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_document_start">expect_document_start() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_first_block_mapping_key">expect_first_block_mapping_key() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_first_block_sequence_item">expect_first_block_sequence_item() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_first_document_start">expect_first_document_start() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_first_flow_mapping_key">expect_first_flow_mapping_key() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_first_flow_sequence_item">expect_first_flow_sequence_item() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_mapping">expect_flow_mapping() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_mapping_key">expect_flow_mapping_key() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_mapping_simple_value">expect_flow_mapping_simple_value() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_mapping_value">expect_flow_mapping_value() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_sequence">expect_flow_sequence() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_sequence_item">expect_flow_sequence_item() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_node">expect_node() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_nothing">expect_nothing() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_scalar">expect_scalar() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.expect_stream_start">expect_stream_start() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper">ExplicitDumper (class in floripy.file_formats.yamlio)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.export_digraph">export_digraph() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.extract_axis_angle_from_rotmat">extract_axis_angle_from_rotmat() (in module floripy.mathutils.xform)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.eulang.factor_rotmat">factor_rotmat() (in module floripy.mathutils.eulang)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.eulang.factor_rotmat_XYZ">factor_rotmat_XYZ() (in module floripy.mathutils.eulang)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.eulang.factor_rotmat_XZY">factor_rotmat_XZY() (in module floripy.mathutils.eulang)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.eulang.factor_rotmat_YXZ">factor_rotmat_YXZ() (in module floripy.mathutils.eulang)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.eulang.factor_rotmat_YZX">factor_rotmat_YZX() (in module floripy.mathutils.eulang)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.eulang.factor_rotmat_ZXY">factor_rotmat_ZXY() (in module floripy.mathutils.eulang)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.eulang.factor_rotmat_ZYX">factor_rotmat_ZYX() (in module floripy.mathutils.eulang)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.factorize_rotmat">factorize_rotmat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.geometry.fit_ellipse">fit_ellipse() (in module floripy.mathutils.geometry)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.fix_axis_angle">fix_axis_angle() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Fixed">Fixed (class in floripy.rbd.jointmodels)</a>
+</li>
+      <li>
+    floripy
+
+      <ul>
+        <li><a href="floripy.html#module-floripy">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.file_formats
+
+      <ul>
+        <li><a href="floripy.file_formats.html#module-floripy.file_formats">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.file_formats.plyfile
+
+      <ul>
+        <li><a href="floripy.file_formats.html#module-floripy.file_formats.plyfile">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.file_formats.yamlio
+
+      <ul>
+        <li><a href="floripy.file_formats.html#module-floripy.file_formats.yamlio">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.flowfield
+
+      <ul>
+        <li><a href="floripy.flowfield.html#module-floripy.flowfield">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.flowfield.biaxial
+
+      <ul>
+        <li><a href="floripy.flowfield.html#module-floripy.flowfield.biaxial">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.flowfield.flowfieldbase
+
+      <ul>
+        <li><a href="floripy.flowfield.html#module-floripy.flowfield.flowfieldbase">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.flowfield.linear
+
+      <ul>
+        <li><a href="floripy.flowfield.html#module-floripy.flowfield.linear">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.flowfield.planar
+
+      <ul>
+        <li><a href="floripy.flowfield.html#module-floripy.flowfield.planar">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.flowfield.shear
+
+      <ul>
+        <li><a href="floripy.flowfield.html#module-floripy.flowfield.shear">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.flowfield.uniaxial
+
+      <ul>
+        <li><a href="floripy.flowfield.html#module-floripy.flowfield.uniaxial">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.hydrodynamics
+
+      <ul>
+        <li><a href="floripy.hydrodynamics.html#module-floripy.hydrodynamics">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.hydrodynamics.ellipsoid_rf
+
+      <ul>
+        <li><a href="floripy.hydrodynamics.html#module-floripy.hydrodynamics.ellipsoid_rf">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.hydrodynamics.ellipsoids
+
+      <ul>
+        <li><a href="floripy.hydrodynamics.html#module-floripy.hydrodynamics.ellipsoids">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.hydrodynamics.hydrodynamicsbase
+
+      <ul>
+        <li><a href="floripy.hydrodynamics.html#module-floripy.hydrodynamics.hydrodynamicsbase">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.hydrodynamics.oblates
+
+      <ul>
+        <li><a href="floripy.hydrodynamics.html#module-floripy.hydrodynamics.oblates">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.hydrodynamics.prolates
+
+      <ul>
+        <li><a href="floripy.hydrodynamics.html#module-floripy.hydrodynamics.prolates">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.hydrodynamics.spheres
+
+      <ul>
+        <li><a href="floripy.hydrodynamics.html#module-floripy.hydrodynamics.spheres">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    floripy.main
+
+      <ul>
+        <li><a href="floripy.html#module-floripy.main">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.mathutils
+
+      <ul>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.mathutils.cholesky
+
+      <ul>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils.cholesky">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.mathutils.degree_4_angles
+
+      <ul>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils.degree_4_angles">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.mathutils.eulang
+
+      <ul>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils.eulang">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.mathutils.geometry
+
+      <ul>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils.geometry">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.mathutils.gram
+
+      <ul>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils.gram">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.mathutils.linalg
+
+      <ul>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils.linalg">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.mathutils.transform
+
+      <ul>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils.transform">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.mathutils.xform
+
+      <ul>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils.xform">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.models
+
+      <ul>
+        <li><a href="floripy.models.html#module-floripy.models">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.models.miura_sheet
+
+      <ul>
+        <li><a href="floripy.models.miura_sheet.html#module-floripy.models.miura_sheet">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.models.miura_sheet.analyze_traj
+
+      <ul>
+        <li><a href="floripy.models.miura_sheet.html#module-floripy.models.miura_sheet.analyze_traj">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.models.miura_sheet.miura_sheet
+
+      <ul>
+        <li><a href="floripy.models.miura_sheet.html#module-floripy.models.miura_sheet.miura_sheet">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.models.miura_sheet.miura_sheet_trajectory
+
+      <ul>
+        <li><a href="floripy.models.miura_sheet.html#module-floripy.models.miura_sheet.miura_sheet_trajectory">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.rbd
+
+      <ul>
+        <li><a href="floripy.rbd.html#module-floripy.rbd">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.rbd.bodymodels
+
+      <ul>
+        <li><a href="floripy.rbd.html#module-floripy.rbd.bodymodels">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.rbd.jointmodels
+
+      <ul>
+        <li><a href="floripy.rbd.html#module-floripy.rbd.jointmodels">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.rbd.mbs
+
+      <ul>
+        <li><a href="floripy.rbd.html#module-floripy.rbd.mbs">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.rbd.timestepper
+
+      <ul>
+        <li><a href="floripy.rbd.html#module-floripy.rbd.timestepper">module</a>
+</li>
+      </ul></li>
+      <li>
+    floripy.sim_options
+
+      <ul>
+        <li><a href="floripy.html#module-floripy.sim_options">module</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.flowfield.html#floripy.flowfield.flowfieldbase.FlowfieldBase">FlowfieldBase (class in floripy.flowfield.flowfieldbase)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.flush_stream">flush_stream() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free">Free (class in floripy.rbd.jointmodels)</a>
+</li>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.from_df_mbs">from_df_mbs() (floripy.models.miura_sheet.miura_sheet.MiuraSheet class method)</a>
+</li>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.from_df_traj">from_df_traj() (floripy.models.miura_sheet.miura_sheet.MiuraSheet class method)</a>
+</li>
+      <li><a href="floripy.html#floripy.sim_options.SimOptions.from_file">from_file() (floripy.sim_options.SimOptions class method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.gencoord_correction">gencoord_correction() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.generate_anchor">generate_anchor() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.generate_axisangle">generate_axisangle() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.generate_eulerparam">generate_eulerparam() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyBase.get_acceleration">get_acceleration() (floripy.rbd.bodymodels.BodyBase method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyZero.get_acceleration">(floripy.rbd.bodymodels.BodyZero method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.get_acceleration">(floripy.rbd.bodymodels.Oblate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.get_acceleration">(floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.get_acceleration">(floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere.get_acceleration">(floripy.rbd.bodymodels.Sphere method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_director">get_all_director() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_ellipsoid_a">get_all_ellipsoid_a() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_ellipsoid_b">get_all_ellipsoid_b() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_ellipsoid_c">get_all_ellipsoid_c() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_ellipsoid_shifters">get_all_ellipsoid_shifters() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_oblate_a">get_all_oblate_a() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_oblate_c">get_all_oblate_c() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_prolate_a">get_all_prolate_a() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_prolate_c">get_all_prolate_c() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_all_radius">get_all_radius() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_angle_between_quat">get_angle_between_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyBase.get_angular_acceleration">get_angular_acceleration() (floripy.rbd.bodymodels.BodyBase method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyZero.get_angular_acceleration">(floripy.rbd.bodymodels.BodyZero method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.get_angular_acceleration">(floripy.rbd.bodymodels.Oblate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.get_angular_acceleration">(floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.get_angular_acceleration">(floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere.get_angular_acceleration">(floripy.rbd.bodymodels.Sphere method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.flowfield.html#floripy.flowfield.biaxial.Biaxial_extensional_flow.get_angular_velocity">get_angular_velocity() (floripy.flowfield.biaxial.Biaxial_extensional_flow method)</a>
+
+      <ul>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.flowfieldbase.FlowfieldBase.get_angular_velocity">(floripy.flowfield.flowfieldbase.FlowfieldBase method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.linear.Linear_flow.get_angular_velocity">(floripy.flowfield.linear.Linear_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.planar.Planar_extensional_flow.get_angular_velocity">(floripy.flowfield.planar.Planar_extensional_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.shear.Shear_flow.get_angular_velocity">(floripy.flowfield.shear.Shear_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.uniaxial.Uniaxial_extensional_flow.get_angular_velocity">(floripy.flowfield.uniaxial.Uniaxial_extensional_flow method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyBase.get_angular_velocity">(floripy.rbd.bodymodels.BodyBase method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyZero.get_angular_velocity">(floripy.rbd.bodymodels.BodyZero method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.get_angular_velocity">(floripy.rbd.bodymodels.Oblate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.get_angular_velocity">(floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.get_angular_velocity">(floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere.get_angular_velocity">(floripy.rbd.bodymodels.Sphere method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyBase.get_com">get_com() (floripy.rbd.bodymodels.BodyBase method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyZero.get_com">(floripy.rbd.bodymodels.BodyZero method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.get_com">(floripy.rbd.bodymodels.Oblate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.get_com">(floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.get_com">(floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere.get_com">(floripy.rbd.bodymodels.Sphere method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_coms">get_coms() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_conjugated_quat">get_conjugated_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Fixed.get_constraint_mat">get_constraint_mat() (floripy.rbd.jointmodels.Fixed method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free.get_constraint_mat">(floripy.rbd.jointmodels.Free method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute.get_constraint_mat">(floripy.rbd.jointmodels.Revolute method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.get_constraint_mat">(floripy.rbd.jointmodels.Root method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Spherical.get_constraint_mat">(floripy.rbd.jointmodels.Spherical method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_constraint_mat">(floripy.rbd.mbs.Mbs method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Fixed.get_css">get_css() (floripy.rbd.jointmodels.Fixed method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free.get_css">(floripy.rbd.jointmodels.Free method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.JointBase.get_css">(floripy.rbd.jointmodels.JointBase method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute.get_css">(floripy.rbd.jointmodels.Revolute method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.get_css">(floripy.rbd.jointmodels.Root method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Spherical.get_css">(floripy.rbd.jointmodels.Spherical method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.geometry.get_degree4_dihedral_angles">get_degree4_dihedral_angles() (in module floripy.mathutils.geometry)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.geometry.get_dihedral_angle_between_polys">get_dihedral_angle_between_polys() (in module floripy.mathutils.geometry)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.get_director">get_director() (floripy.rbd.bodymodels.Oblate method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.get_director">(floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.get_ellipsoid_a">get_ellipsoid_a() (floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.get_ellipsoid_b">get_ellipsoid_b() (floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.get_ellipsoid_c">get_ellipsoid_c() (floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.get_ellipsoid_shifter">get_ellipsoid_shifter() (floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.ellipsoid_rf.get_force_torque_ellipsoid">get_force_torque_ellipsoid() (in module floripy.hydrodynamics.ellipsoid_rf)</a>
+</li>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.ellipsoid_rf.get_force_torque_oblate">get_force_torque_oblate() (in module floripy.hydrodynamics.ellipsoid_rf)</a>
+</li>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.ellipsoid_rf.get_force_torque_prolate">get_force_torque_prolate() (in module floripy.hydrodynamics.ellipsoid_rf)</a>
+</li>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet_trajectory.MiuraSheetTrajectory.get_frame">get_frame() (floripy.models.miura_sheet.miura_sheet_trajectory.MiuraSheetTrajectory method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Fixed.get_gencoord">get_gencoord() (floripy.rbd.jointmodels.Fixed method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free.get_gencoord">(floripy.rbd.jointmodels.Free method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.JointBase.get_gencoord">(floripy.rbd.jointmodels.JointBase method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute.get_gencoord">(floripy.rbd.jointmodels.Revolute method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.get_gencoord">(floripy.rbd.jointmodels.Root method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Spherical.get_gencoord">(floripy.rbd.jointmodels.Spherical method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_gencoord">(floripy.rbd.mbs.Mbs method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Fixed.get_gencoord_dot">get_gencoord_dot() (floripy.rbd.jointmodels.Fixed method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free.get_gencoord_dot">(floripy.rbd.jointmodels.Free method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.JointBase.get_gencoord_dot">(floripy.rbd.jointmodels.JointBase method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute.get_gencoord_dot">(floripy.rbd.jointmodels.Revolute method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.get_gencoord_dot">(floripy.rbd.jointmodels.Root method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Spherical.get_gencoord_dot">(floripy.rbd.jointmodels.Spherical method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_gencoord_dot">(floripy.rbd.mbs.Mbs method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_identity_quat">get_identity_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_inverted_quat">get_inverted_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Fixed.get_jpvm">get_jpvm() (floripy.rbd.jointmodels.Fixed method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free.get_jpvm">(floripy.rbd.jointmodels.Free method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.JointBase.get_jpvm">(floripy.rbd.jointmodels.JointBase method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute.get_jpvm">(floripy.rbd.jointmodels.Revolute method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.get_jpvm">(floripy.rbd.jointmodels.Root method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Spherical.get_jpvm">(floripy.rbd.jointmodels.Spherical method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyBase.get_linear_acceleration">get_linear_acceleration() (floripy.rbd.bodymodels.BodyBase method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyZero.get_linear_acceleration">(floripy.rbd.bodymodels.BodyZero method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.get_linear_acceleration">(floripy.rbd.bodymodels.Oblate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.get_linear_acceleration">(floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.get_linear_acceleration">(floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere.get_linear_acceleration">(floripy.rbd.bodymodels.Sphere method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyBase.get_linear_velocity">get_linear_velocity() (floripy.rbd.bodymodels.BodyBase method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyZero.get_linear_velocity">(floripy.rbd.bodymodels.BodyZero method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.get_linear_velocity">(floripy.rbd.bodymodels.Oblate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.get_linear_velocity">(floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.get_linear_velocity">(floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere.get_linear_velocity">(floripy.rbd.bodymodels.Sphere method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Fixed.get_mss">get_mss() (floripy.rbd.jointmodels.Fixed method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free.get_mss">(floripy.rbd.jointmodels.Free method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.JointBase.get_mss">(floripy.rbd.jointmodels.JointBase method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute.get_mss">(floripy.rbd.jointmodels.Revolute method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.get_mss">(floripy.rbd.jointmodels.Root method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Spherical.get_mss">(floripy.rbd.jointmodels.Spherical method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_normalized_quat">get_normalized_quat() (in module floripy.mathutils.xform)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.get_oblate_a">get_oblate_a() (floripy.rbd.bodymodels.Oblate method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.get_oblate_c">get_oblate_c() (floripy.rbd.bodymodels.Oblate method)</a>
+</li>
+      <li><a href="floripy.flowfield.html#floripy.flowfield.biaxial.Biaxial_extensional_flow.get_oue">get_oue() (floripy.flowfield.biaxial.Biaxial_extensional_flow method)</a>
+
+      <ul>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.flowfieldbase.FlowfieldBase.get_oue">(floripy.flowfield.flowfieldbase.FlowfieldBase method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.linear.Linear_flow.get_oue">(floripy.flowfield.linear.Linear_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.planar.Planar_extensional_flow.get_oue">(floripy.flowfield.planar.Planar_extensional_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.shear.Shear_flow.get_oue">(floripy.flowfield.shear.Shear_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.uniaxial.Uniaxial_extensional_flow.get_oue">(floripy.flowfield.uniaxial.Uniaxial_extensional_flow method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_partial_mat">get_partial_mat() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_perturbed_quat">get_perturbed_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.analyze_traj.get_phi_theta">get_phi_theta() (in module floripy.models.miura_sheet.analyze_traj)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.get_prolate_a">get_prolate_a() (floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.get_prolate_c">get_prolate_c() (floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+      <li><a href="floripy.flowfield.html#floripy.flowfield.biaxial.Biaxial_extensional_flow.get_property">get_property() (floripy.flowfield.biaxial.Biaxial_extensional_flow method)</a>
+
+      <ul>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.planar.Planar_extensional_flow.get_property">(floripy.flowfield.planar.Planar_extensional_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.uniaxial.Uniaxial_extensional_flow.get_property">(floripy.flowfield.uniaxial.Uniaxial_extensional_flow method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_quat_prod">get_quat_prod() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere.get_radius">get_radius() (floripy.rbd.bodymodels.Sphere method)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_rand_axis_angle">get_rand_axis_angle() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_rand_quat">get_rand_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_rotmat_axis_angle">get_rotmat_axis_angle() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_rotmat_dcm">get_rotmat_dcm() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_rotmat_euler">get_rotmat_euler() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_rotmat_quat">get_rotmat_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.geometry.get_sector_angles">get_sector_angles() (in module floripy.mathutils.geometry)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyBase.get_shifter">get_shifter() (floripy.rbd.bodymodels.BodyBase method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyZero.get_shifter">(floripy.rbd.bodymodels.BodyZero method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.get_shifter">(floripy.rbd.bodymodels.Oblate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.get_shifter">(floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.get_shifter">(floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere.get_shifter">(floripy.rbd.bodymodels.Sphere method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Fixed.get_shifter66">get_shifter66() (floripy.rbd.jointmodels.Fixed method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free.get_shifter66">(floripy.rbd.jointmodels.Free method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.JointBase.get_shifter66">(floripy.rbd.jointmodels.JointBase method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute.get_shifter66">(floripy.rbd.jointmodels.Revolute method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.get_shifter66">(floripy.rbd.jointmodels.Root method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Spherical.get_shifter66">(floripy.rbd.jointmodels.Spherical method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_shifters">get_shifters() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_shiftmat_axis_angle">get_shiftmat_axis_angle() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_shiftmat_dcm">get_shiftmat_dcm() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_shiftmat_euler">get_shiftmat_euler() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.get_shiftmat_quat">get_shiftmat_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.flowfield.html#floripy.flowfield.biaxial.Biaxial_extensional_flow.get_strainrate_tensor">get_strainrate_tensor() (floripy.flowfield.biaxial.Biaxial_extensional_flow method)</a>
+
+      <ul>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.flowfieldbase.FlowfieldBase.get_strainrate_tensor">(floripy.flowfield.flowfieldbase.FlowfieldBase method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.linear.Linear_flow.get_strainrate_tensor">(floripy.flowfield.linear.Linear_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.planar.Planar_extensional_flow.get_strainrate_tensor">(floripy.flowfield.planar.Planar_extensional_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.shear.Shear_flow.get_strainrate_tensor">(floripy.flowfield.shear.Shear_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.uniaxial.Uniaxial_extensional_flow.get_strainrate_tensor">(floripy.flowfield.uniaxial.Uniaxial_extensional_flow method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.flowfield.html#floripy.flowfield.biaxial.Biaxial_extensional_flow.get_streaming_velocity">get_streaming_velocity() (floripy.flowfield.biaxial.Biaxial_extensional_flow method)</a>
+
+      <ul>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.flowfieldbase.FlowfieldBase.get_streaming_velocity">(floripy.flowfield.flowfieldbase.FlowfieldBase method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.linear.Linear_flow.get_streaming_velocity">(floripy.flowfield.linear.Linear_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.planar.Planar_extensional_flow.get_streaming_velocity">(floripy.flowfield.planar.Planar_extensional_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.shear.Shear_flow.get_streaming_velocity">(floripy.flowfield.shear.Shear_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.uniaxial.Uniaxial_extensional_flow.get_streaming_velocity">(floripy.flowfield.uniaxial.Uniaxial_extensional_flow method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.get_torque_force">get_torque_force() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.flowfield.html#floripy.flowfield.biaxial.Biaxial_extensional_flow.get_uoe">get_uoe() (floripy.flowfield.biaxial.Biaxial_extensional_flow method)</a>
+
+      <ul>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.flowfieldbase.FlowfieldBase.get_uoe">(floripy.flowfield.flowfieldbase.FlowfieldBase method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.linear.Linear_flow.get_uoe">(floripy.flowfield.linear.Linear_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.planar.Planar_extensional_flow.get_uoe">(floripy.flowfield.planar.Planar_extensional_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.shear.Shear_flow.get_uoe">(floripy.flowfield.shear.Shear_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.uniaxial.Uniaxial_extensional_flow.get_uoe">(floripy.flowfield.uniaxial.Uniaxial_extensional_flow method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.flowfield.html#floripy.flowfield.biaxial.Biaxial_extensional_flow.get_velocity">get_velocity() (floripy.flowfield.biaxial.Biaxial_extensional_flow method)</a>
+
+      <ul>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.flowfieldbase.FlowfieldBase.get_velocity">(floripy.flowfield.flowfieldbase.FlowfieldBase method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.linear.Linear_flow.get_velocity">(floripy.flowfield.linear.Linear_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.planar.Planar_extensional_flow.get_velocity">(floripy.flowfield.planar.Planar_extensional_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.shear.Shear_flow.get_velocity">(floripy.flowfield.shear.Shear_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.uniaxial.Uniaxial_extensional_flow.get_velocity">(floripy.flowfield.uniaxial.Uniaxial_extensional_flow method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyBase.get_velocity">(floripy.rbd.bodymodels.BodyBase method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyZero.get_velocity">(floripy.rbd.bodymodels.BodyZero method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.get_velocity">(floripy.rbd.bodymodels.Oblate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.get_velocity">(floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.get_velocity">(floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere.get_velocity">(floripy.rbd.bodymodels.Sphere method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.flowfield.html#floripy.flowfield.biaxial.Biaxial_extensional_flow.get_velocity_meshgrid">get_velocity_meshgrid() (floripy.flowfield.biaxial.Biaxial_extensional_flow method)</a>
+
+      <ul>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.flowfieldbase.FlowfieldBase.get_velocity_meshgrid">(floripy.flowfield.flowfieldbase.FlowfieldBase method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.linear.Linear_flow.get_velocity_meshgrid">(floripy.flowfield.linear.Linear_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.planar.Planar_extensional_flow.get_velocity_meshgrid">(floripy.flowfield.planar.Planar_extensional_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.shear.Shear_flow.get_velocity_meshgrid">(floripy.flowfield.shear.Shear_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.uniaxial.Uniaxial_extensional_flow.get_velocity_meshgrid">(floripy.flowfield.uniaxial.Uniaxial_extensional_flow method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics.getrans_gmm_ge">getrans_gmm_ge() (floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics method)</a>
+
+      <ul>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase.getrans_gmm_ge">(floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.oblates.Oblates_hydrodynamics.getrans_gmm_ge">(floripy.hydrodynamics.oblates.Oblates_hydrodynamics method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.spheres.Spheres_hydrodynamics.getrans_gmm_ge">(floripy.hydrodynamics.spheres.Spheres_hydrodynamics method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics.getrans_grm_ge">getrans_grm_ge() (floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics method)</a>
+
+      <ul>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase.getrans_grm_ge">(floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.oblates.Oblates_hydrodynamics.getrans_grm_ge">(floripy.hydrodynamics.oblates.Oblates_hydrodynamics method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.spheres.Spheres_hydrodynamics.getrans_grm_ge">(floripy.hydrodynamics.spheres.Spheres_hydrodynamics method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics.gmm_cholesky_decomp">gmm_cholesky_decomp() (floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics method)</a>
+
+      <ul>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase.gmm_cholesky_decomp">(floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.oblates.Oblates_hydrodynamics.gmm_cholesky_decomp">(floripy.hydrodynamics.oblates.Oblates_hydrodynamics method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.spheres.Spheres_hydrodynamics.gmm_cholesky_decomp">(floripy.hydrodynamics.spheres.Spheres_hydrodynamics method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics.gmmvec">gmmvec() (floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics method)</a>
+
+      <ul>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase.gmmvec">(floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.oblates.Oblates_hydrodynamics.gmmvec">(floripy.hydrodynamics.oblates.Oblates_hydrodynamics method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.spheres.Spheres_hydrodynamics.gmmvec">(floripy.hydrodynamics.spheres.Spheres_hydrodynamics method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics.gmmvel">gmmvel() (floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics method)</a>
+
+      <ul>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase.gmmvel">(floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.oblates.Oblates_hydrodynamics.gmmvel">(floripy.hydrodynamics.oblates.Oblates_hydrodynamics method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.spheres.Spheres_hydrodynamics.gmmvel">(floripy.hydrodynamics.spheres.Spheres_hydrodynamics method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics.grm_cholesky_decomp">grm_cholesky_decomp() (floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics method)</a>
+
+      <ul>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase.grm_cholesky_decomp">(floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.oblates.Oblates_hydrodynamics.grm_cholesky_decomp">(floripy.hydrodynamics.oblates.Oblates_hydrodynamics method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.spheres.Spheres_hydrodynamics.grm_cholesky_decomp">(floripy.hydrodynamics.spheres.Spheres_hydrodynamics method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics.grmvec">grmvec() (floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics method)</a>
+
+      <ul>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase.grmvec">(floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.oblates.Oblates_hydrodynamics.grmvec">(floripy.hydrodynamics.oblates.Oblates_hydrodynamics method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.spheres.Spheres_hydrodynamics.grmvec">(floripy.hydrodynamics.spheres.Spheres_hydrodynamics method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics.grmvel">grmvel() (floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics method)</a>
+
+      <ul>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase.grmvel">(floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.oblates.Oblates_hydrodynamics.grmvel">(floripy.hydrodynamics.oblates.Oblates_hydrodynamics method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.spheres.Spheres_hydrodynamics.grmvel">(floripy.hydrodynamics.spheres.Spheres_hydrodynamics method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.gram.gso">gso() (in module floripy.mathutils.gram)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyData.header">header (floripy.file_formats.plyfile.PlyData property)</a>
+
+      <ul>
+        <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyElement.header">(floripy.file_formats.plyfile.PlyElement property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase">HydrodynamicsBase (class in floripy.hydrodynamics.hydrodynamicsbase)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.ignore_aliases">ignore_aliases() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.increase_indent">increase_indent() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.inf_value">inf_value (floripy.file_formats.yamlio.ExplicitDumper attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.interpolate_quat">interpolate_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.invert_quat">invert_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.is_rooted">is_rooted() (floripy.rbd.jointmodels.Root method)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.linalg.is_unitized">is_unitized() (in module floripy.mathutils.linalg)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="J">J</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.jid_iter">jid_iter() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.JointBase">JointBase (class in floripy.rbd.jointmodels)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyListProperty.len_dtype">len_dtype (floripy.file_formats.plyfile.PlyListProperty property)</a>
+</li>
+      <li><a href="floripy.flowfield.html#floripy.flowfield.linear.Linear_flow">Linear_flow (class in floripy.flowfield.linear)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyListProperty.list_dtype">list_dtype() (floripy.file_formats.plyfile.PlyListProperty method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.loop_jid_iter">loop_jid_iter() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.main">main() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.make2d">make2d() (in module floripy.file_formats.plyfile)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.mat_is_dcm">mat_is_dcm() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.mat_is_rotmat">mat_is_rotmat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs">Mbs (class in floripy.rbd.mbs)</a>
+</li>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet">MiuraSheet (class in floripy.models.miura_sheet.miura_sheet)</a>
+</li>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet_trajectory.MiuraSheetTrajectory">MiuraSheetTrajectory (class in floripy.models.miura_sheet.miura_sheet_trajectory)</a>
+</li>
+      <li>
+    module
+
+      <ul>
+        <li><a href="floripy.html#module-floripy">floripy</a>
+</li>
+        <li><a href="floripy.file_formats.html#module-floripy.file_formats">floripy.file_formats</a>
+</li>
+        <li><a href="floripy.file_formats.html#module-floripy.file_formats.plyfile">floripy.file_formats.plyfile</a>
+</li>
+        <li><a href="floripy.file_formats.html#module-floripy.file_formats.yamlio">floripy.file_formats.yamlio</a>
+</li>
+        <li><a href="floripy.flowfield.html#module-floripy.flowfield">floripy.flowfield</a>
+</li>
+        <li><a href="floripy.flowfield.html#module-floripy.flowfield.biaxial">floripy.flowfield.biaxial</a>
+</li>
+        <li><a href="floripy.flowfield.html#module-floripy.flowfield.flowfieldbase">floripy.flowfield.flowfieldbase</a>
+</li>
+        <li><a href="floripy.flowfield.html#module-floripy.flowfield.linear">floripy.flowfield.linear</a>
+</li>
+        <li><a href="floripy.flowfield.html#module-floripy.flowfield.planar">floripy.flowfield.planar</a>
+</li>
+        <li><a href="floripy.flowfield.html#module-floripy.flowfield.shear">floripy.flowfield.shear</a>
+</li>
+        <li><a href="floripy.flowfield.html#module-floripy.flowfield.uniaxial">floripy.flowfield.uniaxial</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#module-floripy.hydrodynamics">floripy.hydrodynamics</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#module-floripy.hydrodynamics.ellipsoid_rf">floripy.hydrodynamics.ellipsoid_rf</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#module-floripy.hydrodynamics.ellipsoids">floripy.hydrodynamics.ellipsoids</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#module-floripy.hydrodynamics.hydrodynamicsbase">floripy.hydrodynamics.hydrodynamicsbase</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#module-floripy.hydrodynamics.oblates">floripy.hydrodynamics.oblates</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#module-floripy.hydrodynamics.prolates">floripy.hydrodynamics.prolates</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#module-floripy.hydrodynamics.spheres">floripy.hydrodynamics.spheres</a>
+</li>
+        <li><a href="floripy.html#module-floripy.main">floripy.main</a>
+</li>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils">floripy.mathutils</a>
+</li>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils.cholesky">floripy.mathutils.cholesky</a>
+</li>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils.degree_4_angles">floripy.mathutils.degree_4_angles</a>
+</li>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils.eulang">floripy.mathutils.eulang</a>
+</li>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils.geometry">floripy.mathutils.geometry</a>
+</li>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils.gram">floripy.mathutils.gram</a>
+</li>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils.linalg">floripy.mathutils.linalg</a>
+</li>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils.transform">floripy.mathutils.transform</a>
+</li>
+        <li><a href="floripy.mathutils.html#module-floripy.mathutils.xform">floripy.mathutils.xform</a>
+</li>
+        <li><a href="floripy.models.html#module-floripy.models">floripy.models</a>
+</li>
+        <li><a href="floripy.models.miura_sheet.html#module-floripy.models.miura_sheet">floripy.models.miura_sheet</a>
+</li>
+        <li><a href="floripy.models.miura_sheet.html#module-floripy.models.miura_sheet.analyze_traj">floripy.models.miura_sheet.analyze_traj</a>
+</li>
+        <li><a href="floripy.models.miura_sheet.html#module-floripy.models.miura_sheet.miura_sheet">floripy.models.miura_sheet.miura_sheet</a>
+</li>
+        <li><a href="floripy.models.miura_sheet.html#module-floripy.models.miura_sheet.miura_sheet_trajectory">floripy.models.miura_sheet.miura_sheet_trajectory</a>
+</li>
+        <li><a href="floripy.rbd.html#module-floripy.rbd">floripy.rbd</a>
+</li>
+        <li><a href="floripy.rbd.html#module-floripy.rbd.bodymodels">floripy.rbd.bodymodels</a>
+</li>
+        <li><a href="floripy.rbd.html#module-floripy.rbd.jointmodels">floripy.rbd.jointmodels</a>
+</li>
+        <li><a href="floripy.rbd.html#module-floripy.rbd.mbs">floripy.rbd.mbs</a>
+</li>
+        <li><a href="floripy.rbd.html#module-floripy.rbd.timestepper">floripy.rbd.timestepper</a>
+</li>
+        <li><a href="floripy.html#module-floripy.sim_options">floripy.sim_options</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyElement.name">name (floripy.file_formats.plyfile.PlyElement property)</a>
+
+      <ul>
+        <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyListProperty.name">(floripy.file_formats.plyfile.PlyListProperty property)</a>
+</li>
+        <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyProperty.name">(floripy.file_formats.plyfile.PlyProperty property)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.ndarray_to_str">ndarray_to_str() (in module floripy.models.miura_sheet.miura_sheet)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.need_events">need_events() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.need_more_events">need_more_events() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.normalize_quat">normalize_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.num_bodies">num_bodies (floripy.rbd.mbs.Mbs property)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Fixed.num_constraints">num_constraints (floripy.rbd.jointmodels.Fixed property)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free.num_constraints">(floripy.rbd.jointmodels.Free property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.JointBase.num_constraints">(floripy.rbd.jointmodels.JointBase property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute.num_constraints">(floripy.rbd.jointmodels.Revolute property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.num_constraints">(floripy.rbd.jointmodels.Root property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Spherical.num_constraints">(floripy.rbd.jointmodels.Spherical property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.num_constraints">(floripy.rbd.mbs.Mbs property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Fixed.num_gencoord">num_gencoord (floripy.rbd.jointmodels.Fixed property)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free.num_gencoord">(floripy.rbd.jointmodels.Free property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.JointBase.num_gencoord">(floripy.rbd.jointmodels.JointBase property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute.num_gencoord">(floripy.rbd.jointmodels.Revolute property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.num_gencoord">(floripy.rbd.jointmodels.Root property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Spherical.num_gencoord">(floripy.rbd.jointmodels.Spherical property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.num_gencoord">(floripy.rbd.mbs.Mbs property)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Fixed.num_genspeed">num_genspeed (floripy.rbd.jointmodels.Fixed property)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free.num_genspeed">(floripy.rbd.jointmodels.Free property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.JointBase.num_genspeed">(floripy.rbd.jointmodels.JointBase property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute.num_genspeed">(floripy.rbd.jointmodels.Revolute property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.num_genspeed">(floripy.rbd.jointmodels.Root property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Spherical.num_genspeed">(floripy.rbd.jointmodels.Spherical property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.num_genspeed">(floripy.rbd.mbs.Mbs property)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.num_joints">num_joints (floripy.rbd.mbs.Mbs property)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.num_vertices">num_vertices (floripy.rbd.bodymodels.Parallelogram property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate">Oblate (class in floripy.rbd.bodymodels)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.oblates.Oblates_hydrodynamics">Oblates_hydrodynamics (class in floripy.hydrodynamics.oblates)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.open">open() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram">Parallelogram (class in floripy.rbd.bodymodels)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.partition_gencoord">partition_gencoord() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.linalg.perm_tensor">perm_tensor() (in module floripy.mathutils.linalg)</a>
+
+      <ul>
+        <li><a href="floripy.mathutils.html#floripy.mathutils.transform.perm_tensor">(in module floripy.mathutils.transform)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.flowfield.html#floripy.flowfield.planar.Planar_extensional_flow">Planar_extensional_flow (class in floripy.flowfield.planar)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyElement.ply_property">ply_property() (floripy.file_formats.plyfile.PlyElement method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyData">PlyData (class in floripy.file_formats.plyfile)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyElement">PlyElement (class in floripy.file_formats.plyfile)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyListProperty">PlyListProperty (class in floripy.file_formats.plyfile)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyParseError">PlyParseError</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyProperty">PlyProperty (class in floripy.file_formats.plyfile)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.geometry.polygon">polygon() (in module floripy.mathutils.geometry)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Fixed.predecessor">predecessor (floripy.rbd.jointmodels.Fixed property)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free.predecessor">(floripy.rbd.jointmodels.Free property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.JointBase.predecessor">(floripy.rbd.jointmodels.JointBase property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute.predecessor">(floripy.rbd.jointmodels.Revolute property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.predecessor">(floripy.rbd.jointmodels.Root property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Spherical.predecessor">(floripy.rbd.jointmodels.Spherical property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.prepare_anchor">prepare_anchor() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.prepare_tag">prepare_tag() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.prepare_tag_handle">prepare_tag_handle() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.prepare_tag_prefix">prepare_tag_prefix() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.prepare_version">prepare_version() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.process_anchor">process_anchor() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.process_scalar">process_scalar() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.process_tag">process_tag() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate">Prolate (class in floripy.rbd.bodymodels)</a>
+</li>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.prolates.Prolates_hydrodynamics">Prolates_hydrodynamics (class in floripy.hydrodynamics.prolates)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyElement.properties">properties (floripy.file_formats.plyfile.PlyElement property)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.pullback">pullback() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Q">Q</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.quat_deriv_to_ang_vel">quat_deriv_to_ang_vel() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.quat_deriv_to_ang_vel_mat">quat_deriv_to_ang_vel_mat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.quat_is_normalized">quat_is_normalized() (in module floripy.mathutils.xform)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.quat_to_axis_angle">quat_to_axis_angle() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.quat_to_dcm">quat_to_dcm() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.quat_to_euler">quat_to_euler() (in module floripy.mathutils.xform)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyData.read">read() (floripy.file_formats.plyfile.PlyData static method)</a>
+
+      <ul>
+        <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.read">(in module floripy.file_formats.yamlio)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.read_series">read_series() (in module floripy.file_formats.yamlio)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free.renormalize">renormalize() (floripy.rbd.jointmodels.Free method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute.renormalize">(floripy.rbd.jointmodels.Revolute method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.renormalize">(floripy.rbd.jointmodels.Root method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.renormalize">(floripy.rbd.mbs.Mbs method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent">represent() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_binary">represent_binary() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_bool">represent_bool() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_data">represent_data() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_date">represent_date() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_datetime">represent_datetime() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_dict">represent_dict() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_float">represent_float() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_int">represent_int() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_list">represent_list() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_mapping">represent_mapping() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_none">represent_none() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_scalar">represent_scalar() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_sequence">represent_sequence() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_set">represent_set() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_str">represent_str() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_undefined">represent_undefined() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.represent_yaml_object">represent_yaml_object() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.reroot">reroot() (floripy.rbd.jointmodels.Root method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.resolve">resolve() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.flowfield.html#floripy.flowfield.linear.Linear_flow.reverse_flow">reverse_flow() (floripy.flowfield.linear.Linear_flow method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute">Revolute (class in floripy.rbd.jointmodels)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root">Root (class in floripy.rbd.jointmodels)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.rotate_vector_axis_angle">rotate_vector_axis_angle() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.rotate_vector_dcm">rotate_vector_dcm() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.rotate_vector_euler">rotate_vector_euler() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.rotate_vector_quat">rotate_vector_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.rotation_matrix">rotation_matrix() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.rotation_matrix2eulerangle">rotation_matrix2eulerangle() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.rotation_matrix2eulerparam">rotation_matrix2eulerparam() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.eulang.rotmat_euler">rotmat_euler() (in module floripy.mathutils.eulang)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.eulang.rotmat_XYZ">rotmat_XYZ() (in module floripy.mathutils.eulang)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.eulang.rotmat_XZY">rotmat_XZY() (in module floripy.mathutils.eulang)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.eulang.rotmat_YXZ">rotmat_YXZ() (in module floripy.mathutils.eulang)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.eulang.rotmat_YZX">rotmat_YZX() (in module floripy.mathutils.eulang)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.eulang.rotmat_ZXY">rotmat_ZXY() (in module floripy.mathutils.eulang)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.eulang.rotmat_ZYX">rotmat_ZYX() (in module floripy.mathutils.eulang)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.timestepper.Timestepper.run">run() (floripy.rbd.timestepper.Timestepper method)</a>
+
+      <ul>
+        <li><a href="floripy.html#floripy.main.run">(in module floripy.main)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Fixed.selfupdate">selfupdate() (floripy.rbd.jointmodels.Fixed method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free.selfupdate">(floripy.rbd.jointmodels.Free method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute.selfupdate">(floripy.rbd.jointmodels.Revolute method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.selfupdate">(floripy.rbd.jointmodels.Root method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Spherical.selfupdate">(floripy.rbd.jointmodels.Spherical method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.serialize">serialize() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.serialize_node">serialize_node() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.html#floripy.sim_options.SimOptions.set_biaxial_extensional_flow">set_biaxial_extensional_flow() (floripy.sim_options.SimOptions method)</a>
+</li>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.set_com">set_com() (floripy.models.miura_sheet.miura_sheet.MiuraSheet method)</a>
+</li>
+      <li><a href="floripy.html#floripy.sim_options.SimOptions.set_fn_model">set_fn_model() (floripy.sim_options.SimOptions method)</a>
+</li>
+      <li><a href="floripy.html#floripy.sim_options.SimOptions.set_fn_out">set_fn_out() (floripy.sim_options.SimOptions method)</a>
+</li>
+      <li><a href="floripy.html#floripy.sim_options.SimOptions.set_hydrodynamics_type">set_hydrodynamics_type() (floripy.sim_options.SimOptions method)</a>
+</li>
+      <li><a href="floripy.html#floripy.sim_options.SimOptions.set_linear_flow">set_linear_flow() (floripy.sim_options.SimOptions method)</a>
+</li>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.set_orientation">set_orientation() (floripy.models.miura_sheet.miura_sheet.MiuraSheet method)</a>
+</li>
+      <li><a href="floripy.html#floripy.sim_options.SimOptions.set_planar_extensional_flow">set_planar_extensional_flow() (floripy.sim_options.SimOptions method)</a>
+</li>
+      <li><a href="floripy.flowfield.html#floripy.flowfield.biaxial.Biaxial_extensional_flow.set_property">set_property() (floripy.flowfield.biaxial.Biaxial_extensional_flow method)</a>
+
+      <ul>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.flowfieldbase.FlowfieldBase.set_property">(floripy.flowfield.flowfieldbase.FlowfieldBase method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.linear.Linear_flow.set_property">(floripy.flowfield.linear.Linear_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.planar.Planar_extensional_flow.set_property">(floripy.flowfield.planar.Planar_extensional_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.shear.Shear_flow.set_property">(floripy.flowfield.shear.Shear_flow method)</a>
+</li>
+        <li><a href="floripy.flowfield.html#floripy.flowfield.uniaxial.Uniaxial_extensional_flow.set_property">(floripy.flowfield.uniaxial.Uniaxial_extensional_flow method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.html#floripy.sim_options.SimOptions.set_restart">set_restart() (floripy.sim_options.SimOptions method)</a>
+</li>
+      <li><a href="floripy.html#floripy.sim_options.SimOptions.set_shear_flow">set_shear_flow() (floripy.sim_options.SimOptions method)</a>
+</li>
+      <li><a href="floripy.html#floripy.sim_options.SimOptions.set_timestepper_options">set_timestepper_options() (floripy.sim_options.SimOptions method)</a>
+</li>
+      <li><a href="floripy.html#floripy.sim_options.SimOptions.set_uniaxial_extensional_flow">set_uniaxial_extensional_flow() (floripy.sim_options.SimOptions method)</a>
+</li>
+      <li><a href="floripy.flowfield.html#floripy.flowfield.shear.Shear_flow">Shear_flow (class in floripy.flowfield.shear)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.shift_tensor2_axis_angle">shift_tensor2_axis_angle() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.shift_tensor2_dcm">shift_tensor2_dcm() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.shift_tensor2_euler">shift_tensor2_euler() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.shift_tensor2_quat">shift_tensor2_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.shift_tensor3_axis_angle">shift_tensor3_axis_angle() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.shift_tensor3_dcm">shift_tensor3_dcm() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.shift_tensor3_euler">shift_tensor3_euler() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.shift_tensor3_quat">shift_tensor3_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.shift_vector_axis_angle">shift_vector_axis_angle() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.shift_vector_dcm">shift_vector_dcm() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.shift_vector_euler">shift_vector_euler() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.shift_vector_quat">shift_vector_quat() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.shifter">shifter() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.shifter_decomp_E">shifter_decomp_E() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.shifter_decomp_Ebar">shifter_decomp_Ebar() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.transform.shifter_dot">shifter_dot() (in module floripy.mathutils.transform)</a>
+</li>
+      <li><a href="floripy.html#floripy.sim_options.SimOptions">SimOptions (class in floripy.sim_options)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere">Sphere (class in floripy.rbd.bodymodels)</a>
+</li>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.spheres.Spheres_hydrodynamics">Spheres_hydrodynamics (class in floripy.hydrodynamics.spheres)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Spherical">Spherical (class in floripy.rbd.jointmodels)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Fixed.successor">successor (floripy.rbd.jointmodels.Fixed property)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free.successor">(floripy.rbd.jointmodels.Free property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.JointBase.successor">(floripy.rbd.jointmodels.JointBase property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute.successor">(floripy.rbd.jointmodels.Revolute property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.successor">(floripy.rbd.jointmodels.Root property)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Spherical.successor">(floripy.rbd.jointmodels.Spherical property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.rbd.html#floripy.rbd.timestepper.Timestepper">Timestepper (class in floripy.rbd.timestepper)</a>
+</li>
+      <li><a href="floripy.html#floripy.sim_options.SimOptions.to_file">to_file() (floripy.sim_options.SimOptions method)</a>
+</li>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.to_mbs">to_mbs() (floripy.models.miura_sheet.miura_sheet.MiuraSheet method)</a>
+</li>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.to_obj">to_obj() (floripy.models.miura_sheet.miura_sheet.MiuraSheet method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.to_pov_mesh2">to_pov_mesh2() (floripy.models.miura_sheet.miura_sheet.MiuraSheet method)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.tofile">tofile() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.xform.translate">translate() (in module floripy.mathutils.xform)</a>
+</li>
+      <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.tree_jid_iter">tree_jid_iter() (floripy.rbd.mbs.Mbs method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.flowfield.html#floripy.flowfield.uniaxial.Uniaxial_extensional_flow">Uniaxial_extensional_flow (class in floripy.flowfield.uniaxial)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.linalg.unitize">unitize() (in module floripy.mathutils.linalg)</a>
+</li>
+      <li><a href="floripy.mathutils.html#floripy.mathutils.linalg.unitized">unitized() (in module floripy.mathutils.linalg)</a>
+</li>
+      <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics.update">update() (floripy.hydrodynamics.ellipsoids.Ellipsoids_hydrodynamics method)</a>
+
+      <ul>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase.update">(floripy.hydrodynamics.hydrodynamicsbase.HydrodynamicsBase method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.oblates.Oblates_hydrodynamics.update">(floripy.hydrodynamics.oblates.Oblates_hydrodynamics method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.prolates.Prolates_hydrodynamics.update">(floripy.hydrodynamics.prolates.Prolates_hydrodynamics method)</a>
+</li>
+        <li><a href="floripy.hydrodynamics.html#floripy.hydrodynamics.spheres.Spheres_hydrodynamics.update">(floripy.hydrodynamics.spheres.Spheres_hydrodynamics method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Fixed.update">(floripy.rbd.jointmodels.Fixed method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Free.update">(floripy.rbd.jointmodels.Free method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Revolute.update">(floripy.rbd.jointmodels.Revolute method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.update">(floripy.rbd.jointmodels.Root method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Spherical.update">(floripy.rbd.jointmodels.Spherical method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.mbs.Mbs.update">(floripy.rbd.mbs.Mbs method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyBase.update_acceleration">update_acceleration() (floripy.rbd.bodymodels.BodyBase method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyZero.update_acceleration">(floripy.rbd.bodymodels.BodyZero method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.update_acceleration">(floripy.rbd.bodymodels.Oblate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.update_acceleration">(floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.update_acceleration">(floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere.update_acceleration">(floripy.rbd.bodymodels.Sphere method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyBase.update_bid">update_bid() (floripy.rbd.bodymodels.BodyBase method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyZero.update_bid">(floripy.rbd.bodymodels.BodyZero method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.update_bid">(floripy.rbd.bodymodels.Oblate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.update_bid">(floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.update_bid">(floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere.update_bid">(floripy.rbd.bodymodels.Sphere method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyBase.update_com">update_com() (floripy.rbd.bodymodels.BodyBase method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyZero.update_com">(floripy.rbd.bodymodels.BodyZero method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.update_com">(floripy.rbd.bodymodels.Oblate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.update_com">(floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.update_com">(floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere.update_com">(floripy.rbd.bodymodels.Sphere method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyBase.update_position">update_position() (floripy.rbd.bodymodels.BodyBase method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyZero.update_position">(floripy.rbd.bodymodels.BodyZero method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.update_position">(floripy.rbd.bodymodels.Oblate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.update_position">(floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.update_position">(floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere.update_position">(floripy.rbd.bodymodels.Sphere method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyBase.update_shifter">update_shifter() (floripy.rbd.bodymodels.BodyBase method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyZero.update_shifter">(floripy.rbd.bodymodels.BodyZero method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.update_shifter">(floripy.rbd.bodymodels.Oblate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.update_shifter">(floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.update_shifter">(floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere.update_shifter">(floripy.rbd.bodymodels.Sphere method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyBase.update_velocity">update_velocity() (floripy.rbd.bodymodels.BodyBase method)</a>
+
+      <ul>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.BodyZero.update_velocity">(floripy.rbd.bodymodels.BodyZero method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Oblate.update_velocity">(floripy.rbd.bodymodels.Oblate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Parallelogram.update_velocity">(floripy.rbd.bodymodels.Parallelogram method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Prolate.update_velocity">(floripy.rbd.bodymodels.Prolate method)</a>
+</li>
+        <li><a href="floripy.rbd.html#floripy.rbd.bodymodels.Sphere.update_velocity">(floripy.rbd.bodymodels.Sphere method)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.rbd.html#floripy.rbd.jointmodels.Root.uproot">uproot() (floripy.rbd.jointmodels.Root method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyListProperty.val_dtype">val_dtype (floripy.file_formats.plyfile.PlyListProperty property)</a>
+
+      <ul>
+        <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyProperty.val_dtype">(floripy.file_formats.plyfile.PlyProperty property)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyParseError.with_traceback">with_traceback() (floripy.file_formats.plyfile.PlyParseError method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.plyfile.PlyData.write">write() (floripy.file_formats.plyfile.PlyData method)</a>
+
+      <ul>
+        <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.write">(in module floripy.file_formats.yamlio)</a>
+</li>
+      </ul></li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.write_double_quoted">write_double_quoted() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.write_folded">write_folded() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.write_indent">write_indent() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.write_indicator">write_indicator() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.write_line_break">write_line_break() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.write_literal">write_literal() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.write_mesh">write_mesh() (floripy.models.miura_sheet.miura_sheet.MiuraSheet method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.write_plain">write_plain() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.write_single_quoted">write_single_quoted() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.write_stream_end">write_stream_end() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.write_stream_start">write_stream_start() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.write_tag_directive">write_tag_directive() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.write_version_directive">write_version_directive() (floripy.file_formats.yamlio.ExplicitDumper method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Y">Y</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.yaml_implicit_resolvers">yaml_implicit_resolvers (floripy.file_formats.yamlio.ExplicitDumper attribute)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.yaml_multi_representers">yaml_multi_representers (floripy.file_formats.yamlio.ExplicitDumper attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.yaml_path_resolvers">yaml_path_resolvers (floripy.file_formats.yamlio.ExplicitDumper attribute)</a>
+</li>
+      <li><a href="floripy.file_formats.html#floripy.file_formats.yamlio.ExplicitDumper.yaml_representers">yaml_representers (floripy.file_formats.yamlio.ExplicitDumper attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017, Sarit Dutta.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

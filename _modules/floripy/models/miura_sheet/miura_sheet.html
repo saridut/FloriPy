@@ -1,0 +1,965 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>floripy.models.miura_sheet.miura_sheet &#8212; floripy 0.2.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=ceb86668" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../../_static/documentation_options.js?v=938c9ccc"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/floripy/models/miura_sheet/miura_sheet';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">floripy 0.2.0 documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../floripy.html">
+    floripy package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../floripy.html">
+    floripy package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item"><nav class="sidebar-indices-items" aria-labelledby="pst-indices-navigation-heading-2">
+  <p id="pst-indices-navigation-heading-2" class="sidebar-indices-items__title" role="heading" aria-level="1">Indices</p>
+  <ul class="indices-link">
+        <li class="toctree-l1">
+          <a class="reference internal"
+             href="../../../../genindex.html"
+             accesskey="I">General Index</a>
+        </li>
+        <li class="toctree-l1">
+          <a class="reference internal" href="../../../../py-modindex.html">Python Module Index</a>
+        </li>
+  </ul>
+</nav></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">floripy.models.miura_sheet.miura_sheet</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for floripy.models.miura_sheet.miura_sheet</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os.path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lxml</span><span class="w"> </span><span class="kn">import</span> <span class="n">etree</span> <span class="k">as</span> <span class="n">et</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">h5py</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">...file_formats</span><span class="w"> </span><span class="kn">import</span> <span class="n">yamlio</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...mathutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">xform</span> <span class="k">as</span> <span class="n">tr</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...mathutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">geometry</span> <span class="k">as</span> <span class="n">geom</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...mathutils.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">unitized</span>
+
+
+<div class="viewcode-block" id="MiuraSheet">
+<a class="viewcode-back" href="../../../../floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MiuraSheet</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nverts_z</span><span class="p">,</span> <span class="n">nverts_x</span><span class="p">,</span> <span class="n">verts</span><span class="p">,</span> <span class="n">faces</span><span class="p">,</span> <span class="n">joint_edges</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        nverts_z : int</span>
+<span class="sd">            Number of vertices along the z-direction. The z-direction is the fastest </span>
+<span class="sd">            varying axis for describing the `verts` array (see below).</span>
+<span class="sd">        nverts_x : int</span>
+<span class="sd">            Number of vertices along x-direction. The x-direction is the slowest </span>
+<span class="sd">            varying axis for describing the `verts` array (see below). There is</span>
+<span class="sd">            no variable `nverts_y`, it has an assumed constant value of 1.</span>
+<span class="sd">        verts : (N,3) ndarray, dtype float</span>
+<span class="sd">            Coordinates of the vertices in the world frame or the c.o.m. frame.</span>
+<span class="sd">            Row i of `verts` contains the coordinates of vertex i.</span>
+<span class="sd">        faces : (N,4) ndarray, dtype int</span>
+<span class="sd">            Row i contains the list of vertices that form face i. The order of</span>
+<span class="sd">            the vertices define the direction of the normal.</span>
+<span class="sd">        joint_edges : dict</span>
+
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        A MiuraSheet instance</span>
+
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="c1">#Vertices</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nverts_z</span> <span class="o">=</span> <span class="n">nverts_z</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nverts_x</span> <span class="o">=</span> <span class="n">nverts_x</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nverts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nverts_z</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">nverts_x</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">verts</span> <span class="o">=</span> <span class="n">verts</span>
+
+        <span class="c1">#Faces</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nfaces_z</span> <span class="o">=</span> <span class="n">nverts_z</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nfaces_x</span> <span class="o">=</span> <span class="n">nverts_x</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nfaces</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nfaces_z</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">nfaces_x</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">faces</span> <span class="o">=</span> <span class="n">faces</span>
+
+        <span class="c1">#Horizontal joint edges</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nhje_z</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nfaces_z</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nhje_x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nfaces_x</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nhje</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nhje_z</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">nhje_x</span>
+
+        <span class="c1">#Vertical joint edges</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nvje_z</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nfaces_z</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nvje_x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nfaces_x</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nvje</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nvje_z</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">nvje_x</span>
+
+        <span class="c1">#All joint edges</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">njoint_edges</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nhje</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">nvje</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">joint_edges</span> <span class="o">=</span> <span class="n">joint_edges</span>
+
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">nverts</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">nfaces</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">njoint_edges</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">joint_edges</span><span class="p">)</span>
+
+        <span class="c1">#c.o.m. of the sheet</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">com</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nverts</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="n">k</span><span class="p">,:]</span> <span class="o">-=</span> <span class="bp">self</span><span class="o">.</span><span class="n">com</span>
+
+        <span class="c1">#Side a</span>
+        <span class="n">a_vec</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nverts_z</span><span class="p">,:]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="mi">0</span><span class="p">,:]</span>
+        <span class="n">a_len</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">a_vec</span><span class="p">)</span>
+        <span class="n">a_uv</span> <span class="o">=</span> <span class="n">a_vec</span><span class="o">/</span><span class="n">a_len</span>
+
+        <span class="c1">#Side b</span>
+        <span class="n">b_vec</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="mi">1</span><span class="p">,:]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="mi">0</span><span class="p">,:]</span>
+        <span class="n">b_len</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">b_vec</span><span class="p">)</span>
+        <span class="n">b_uv</span> <span class="o">=</span> <span class="n">b_vec</span><span class="o">/</span><span class="n">b_len</span>
+
+        <span class="c1">#Sector angle alpha</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">alpha</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">acos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">a_uv</span><span class="p">,</span><span class="n">b_uv</span><span class="p">))</span>
+
+        <span class="c1">#Span, chord, and aspect ratio</span>
+        <span class="n">span_vec</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">nverts_z</span><span class="p">,:]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="mi">0</span><span class="p">,:]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">span</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">span_vec</span><span class="p">)</span>
+        <span class="n">chord_vec</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="mi">2</span><span class="p">,:]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="mi">0</span><span class="p">,:]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">chord</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">chord_vec</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">aspect_ratio</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">span</span><span class="o">/</span><span class="bp">self</span><span class="o">.</span><span class="n">chord</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_chord</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">b_len</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_span</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">a_len</span><span class="o">*</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_aspect_ratio</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_span</span><span class="o">/</span><span class="bp">self</span><span class="o">.</span><span class="n">max_chord</span>
+
+        <span class="c1">#Dihedral angle beta</span>
+        <span class="n">poly1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">,:]),:]</span>
+        <span class="n">poly2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nfaces_z</span><span class="p">,:]),:]</span>
+        <span class="n">bv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">joint_edges</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nhje</span><span class="p">][</span><span class="s1">&#39;bv&#39;</span><span class="p">]</span>
+        <span class="n">ev</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">joint_edges</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">nhje</span><span class="p">][</span><span class="s1">&#39;ev&#39;</span><span class="p">]</span>
+        <span class="n">edge</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[(</span><span class="n">bv</span><span class="p">,</span> <span class="n">ev</span><span class="p">),:]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">beta</span> <span class="o">=</span> <span class="n">geom</span><span class="o">.</span><span class="n">get_dihedral_angle_between_polys</span><span class="p">(</span><span class="n">poly1</span><span class="p">,</span> <span class="n">poly2</span><span class="p">,</span> <span class="n">edge</span><span class="p">)</span>
+
+        <span class="c1">#Director coordinate axes</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">director</span> <span class="o">=</span> <span class="n">unitized</span><span class="p">(</span><span class="n">chord_vec</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">span</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">rel_tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">):</span>
+            <span class="n">mid_vec</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="mi">0</span><span class="p">,:]</span><span class="o">+</span><span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="mi">2</span><span class="p">,:])</span><span class="o">/</span><span class="mi">2</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">codirector</span> <span class="o">=</span> <span class="n">unitized</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="mi">1</span><span class="p">,:]</span><span class="o">-</span><span class="n">mid_vec</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bidirector</span> <span class="o">=</span> <span class="n">unitized</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">director</span><span class="p">,</span>
+                                    <span class="bp">self</span><span class="o">.</span><span class="n">codirector</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bidirector</span> <span class="o">=</span> <span class="n">unitized</span><span class="p">(</span><span class="o">-</span><span class="n">span_vec</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">codirector</span> <span class="o">=</span> <span class="n">unitized</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bidirector</span><span class="p">,</span>
+                                    <span class="bp">self</span><span class="o">.</span><span class="n">director</span><span class="p">))</span>
+        <span class="n">dca</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+        <span class="n">dca</span><span class="p">[</span><span class="mi">0</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">director</span><span class="p">)</span>
+        <span class="n">dca</span><span class="p">[</span><span class="mi">1</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">codirector</span><span class="p">)</span>
+        <span class="n">dca</span><span class="p">[</span><span class="mi">2</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bidirector</span><span class="p">)</span>
+        <span class="n">dcm</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">dcm_from_axes</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">dca</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">orientation</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">dcm_to_quat</span><span class="p">(</span><span class="n">dcm</span><span class="p">)</span>
+
+        <span class="c1">#Additional derived measures</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bbone_theta</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">acos</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">chord</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">b_len</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bbone_delta</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">acos</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">chord</span><span class="o">/</span><span class="n">b_len</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">thickness</span> <span class="o">=</span> <span class="n">b_len</span><span class="o">*</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bbone_theta</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="MiuraSheet.create">
+<a class="viewcode-back" href="../../../../floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.create">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">eq_angle</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">H</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">tiling</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">        Creates a MiuraSheet instance with the c.o.m. at the origin.</span>
+<span class="sd">        Tiling: (#vert, #hor), i.e. (depth, width)</span>
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="c1">#Sector and dihedral angles</span>
+        <span class="k">assert</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">rel_tol</span><span class="o">=</span><span class="mf">1e-14</span><span class="p">)</span> <span class="o">==</span> <span class="kc">False</span>
+        <span class="n">sa</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">4</span><span class="p">,))</span>
+        <span class="n">sa</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">alpha</span>
+        <span class="n">sa</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">-</span> <span class="n">alpha</span>
+        <span class="n">sa</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">sa</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">sa</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">sa</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">da</span> <span class="o">=</span> <span class="n">geom</span><span class="o">.</span><span class="n">get_degree4_dihedral_angles</span><span class="p">(</span><span class="n">sa</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+        <span class="n">da</span> <span class="o">=</span> <span class="n">da</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+
+        <span class="c1">#Parallelogram</span>
+        <span class="n">sin_alpha</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span>
+        <span class="n">cos_alpha</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">b</span><span class="o">*</span><span class="n">sin_alpha</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">a</span><span class="o">*</span><span class="n">sin_alpha</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">b</span><span class="o">*</span><span class="n">cos_alpha</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">a</span><span class="o">*</span><span class="n">cos_alpha</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="n">p</span><span class="o">*</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="o">-</span><span class="n">da</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">l</span> <span class="o">=</span> <span class="n">p</span><span class="o">*</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="o">-</span><span class="n">da</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">l</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">r</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">q</span><span class="o">*</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">da</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">a</span><span class="o">**</span><span class="mi">2</span><span class="o">-</span><span class="n">v</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+
+        <span class="c1">#Tiling of the unit cell</span>
+        <span class="n">ntiles_z</span><span class="p">,</span> <span class="n">ntiles_x</span> <span class="o">=</span> <span class="n">tiling</span>
+        <span class="n">nfaces_z</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">ntiles_z</span>
+        <span class="n">nfaces_x</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">ntiles_x</span>
+        <span class="n">nfaces</span> <span class="o">=</span> <span class="n">nfaces_z</span><span class="o">*</span><span class="n">nfaces_x</span>
+        <span class="n">nverts_z</span> <span class="o">=</span> <span class="n">nfaces_z</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">nverts_x</span> <span class="o">=</span> <span class="n">nfaces_x</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">nverts</span> <span class="o">=</span> <span class="n">nverts_z</span><span class="o">*</span><span class="n">nverts_x</span>
+        <span class="n">nhje_z</span> <span class="o">=</span> <span class="n">nfaces_z</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="n">nhje_x</span> <span class="o">=</span> <span class="n">nfaces_x</span>
+        <span class="n">nhje</span> <span class="o">=</span> <span class="n">nhje_z</span><span class="o">*</span><span class="n">nhje_x</span>
+        <span class="n">nvje_z</span> <span class="o">=</span> <span class="n">nfaces_z</span>
+        <span class="n">nvje_x</span> <span class="o">=</span> <span class="n">nfaces_x</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="n">nvje</span> <span class="o">=</span> <span class="n">nvje_z</span><span class="o">*</span><span class="n">nvje_x</span>
+        <span class="n">njoint_edges</span> <span class="o">=</span> <span class="n">nhje</span> <span class="o">+</span> <span class="n">nvje</span>
+
+        <span class="c1">#Create the vertices</span>
+        <span class="n">verts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nverts</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nverts_x</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nverts_z</span><span class="p">):</span>
+                <span class="n">k</span> <span class="o">=</span> <span class="n">j</span><span class="o">*</span><span class="n">nverts_z</span> <span class="o">+</span> <span class="n">i</span>
+                <span class="n">xloc</span> <span class="o">=</span> <span class="s1">&#39;even&#39;</span> <span class="k">if</span> <span class="n">j</span><span class="o">%</span><span class="mi">2</span><span class="o">==</span><span class="mi">0</span> <span class="k">else</span> <span class="s1">&#39;odd&#39;</span>
+                <span class="n">zloc</span> <span class="o">=</span> <span class="s1">&#39;even&#39;</span> <span class="k">if</span> <span class="n">i</span><span class="o">%</span><span class="mi">2</span><span class="o">==</span><span class="mi">0</span> <span class="k">else</span> <span class="s1">&#39;odd&#39;</span>
+                <span class="k">if</span> <span class="n">zloc</span> <span class="o">==</span> <span class="s1">&#39;even&#39;</span> <span class="ow">and</span> <span class="n">xloc</span> <span class="o">==</span> <span class="s1">&#39;even&#39;</span><span class="p">:</span>
+                    <span class="n">verts</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">j</span><span class="o">*</span><span class="n">v</span>
+                    <span class="n">verts</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+                    <span class="n">verts</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span><span class="o">*</span><span class="n">u</span>
+                <span class="k">elif</span> <span class="n">zloc</span> <span class="o">==</span> <span class="s1">&#39;odd&#39;</span> <span class="ow">and</span> <span class="n">xloc</span> <span class="o">==</span> <span class="s1">&#39;odd&#39;</span><span class="p">:</span>
+                    <span class="n">verts</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">j</span><span class="o">*</span><span class="n">v</span>
+                    <span class="n">verts</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">h</span>
+                    <span class="n">verts</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">w</span> <span class="o">+</span> <span class="n">i</span><span class="o">*</span><span class="n">u</span>
+                <span class="k">elif</span> <span class="n">zloc</span> <span class="o">==</span> <span class="s1">&#39;odd&#39;</span> <span class="ow">and</span> <span class="n">xloc</span> <span class="o">==</span> <span class="s1">&#39;even&#39;</span><span class="p">:</span>
+                    <span class="n">verts</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">j</span><span class="o">*</span><span class="n">v</span>
+                    <span class="n">verts</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">h</span>
+                    <span class="n">verts</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span><span class="o">*</span><span class="n">u</span>
+                <span class="k">elif</span> <span class="n">zloc</span> <span class="o">==</span> <span class="s1">&#39;even&#39;</span> <span class="ow">and</span> <span class="n">xloc</span> <span class="o">==</span> <span class="s1">&#39;odd&#39;</span><span class="p">:</span>
+                    <span class="n">verts</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">j</span><span class="o">*</span><span class="n">v</span>
+                    <span class="n">verts</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+                    <span class="n">verts</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">w</span> <span class="o">+</span> <span class="n">i</span><span class="o">*</span><span class="n">u</span>
+
+        <span class="c1">#Create the faces</span>
+        <span class="n">faces</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nfaces</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nfaces_x</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nfaces_z</span><span class="p">):</span>
+                <span class="n">k</span> <span class="o">=</span> <span class="n">j</span><span class="o">*</span><span class="n">nfaces_z</span> <span class="o">+</span> <span class="n">i</span>
+                <span class="n">kv_ul</span> <span class="o">=</span> <span class="n">j</span><span class="o">*</span><span class="n">nverts_z</span> <span class="o">+</span> <span class="n">i</span>
+                <span class="n">kv_ll</span> <span class="o">=</span> <span class="n">kv_ul</span> <span class="o">+</span> <span class="mi">1</span>
+                <span class="n">kv_lr</span> <span class="o">=</span> <span class="n">kv_ll</span> <span class="o">+</span> <span class="n">nverts_z</span>
+                <span class="n">kv_ur</span> <span class="o">=</span> <span class="n">kv_lr</span> <span class="o">-</span> <span class="mi">1</span>
+                <span class="n">faces</span><span class="p">[</span><span class="n">k</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">kv_ul</span><span class="p">,</span> <span class="n">kv_ll</span><span class="p">,</span> <span class="n">kv_lr</span><span class="p">,</span> <span class="n">kv_ur</span><span class="p">],</span>
+                                        <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+
+        <span class="c1">#Create the joint_edges</span>
+        <span class="n">joint_edges</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="c1">#Joints across the horizontal edges</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nhje_x</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nhje_z</span><span class="p">):</span>
+                <span class="n">k</span> <span class="o">=</span> <span class="n">j</span><span class="o">*</span><span class="n">nhje_z</span> <span class="o">+</span> <span class="n">i</span>
+                <span class="k">if</span> <span class="n">i</span><span class="o">%</span><span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">angle</span> <span class="o">=</span> <span class="n">da</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">j</span><span class="o">%</span><span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">da</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">angle</span> <span class="o">=</span> <span class="o">-</span><span class="n">da</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">j</span><span class="o">%</span><span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="n">da</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+                <span class="n">joint_edges</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;bv&#39;</span><span class="p">:</span> <span class="p">((</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">nverts_z</span> <span class="o">+</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
+                                <span class="s1">&#39;ev&#39;</span><span class="p">:</span> <span class="p">(</span><span class="n">j</span><span class="o">*</span><span class="n">nverts_z</span> <span class="o">+</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
+                                <span class="s1">&#39;pf&#39;</span><span class="p">:</span> <span class="p">(</span><span class="n">j</span><span class="o">*</span><span class="n">nfaces_z</span> <span class="o">+</span> <span class="n">i</span><span class="p">),</span>
+                                <span class="s1">&#39;sf&#39;</span><span class="p">:</span> <span class="p">(</span><span class="n">j</span><span class="o">*</span><span class="n">nfaces_z</span> <span class="o">+</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
+                                <span class="s1">&#39;angle&#39;</span><span class="p">:</span> <span class="n">angle</span><span class="p">,</span>
+                                <span class="s1">&#39;H&#39;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+                                <span class="s1">&#39;eq_angle&#39;</span><span class="p">:</span> <span class="mf">0.0</span>
+                                <span class="p">}</span>
+        <span class="c1">#Joints across the vertical edges</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nvje_x</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nvje_z</span><span class="p">):</span>
+                <span class="n">k</span> <span class="o">=</span> <span class="n">nhje</span> <span class="o">+</span> <span class="n">j</span><span class="o">*</span><span class="n">nvje_z</span> <span class="o">+</span> <span class="n">i</span>
+                <span class="k">if</span> <span class="n">i</span><span class="o">%</span><span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">angle</span> <span class="o">=</span> <span class="n">da</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">j</span><span class="o">%</span><span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="n">da</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">angle</span> <span class="o">=</span> <span class="n">da</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">if</span> <span class="n">j</span><span class="o">%</span><span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="n">da</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+                <span class="n">joint_edges</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;bv&#39;</span><span class="p">:</span> <span class="p">((</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">nverts_z</span> <span class="o">+</span> <span class="n">i</span><span class="p">),</span>
+                                  <span class="s1">&#39;ev&#39;</span><span class="p">:</span> <span class="p">((</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">nverts_z</span> <span class="o">+</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
+                                  <span class="s1">&#39;pf&#39;</span><span class="p">:</span> <span class="p">(</span><span class="n">j</span><span class="o">*</span><span class="n">nfaces_z</span> <span class="o">+</span> <span class="n">i</span><span class="p">),</span>
+                                  <span class="s1">&#39;sf&#39;</span><span class="p">:</span> <span class="p">((</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">nfaces_z</span> <span class="o">+</span> <span class="n">i</span><span class="p">),</span>
+                                  <span class="s1">&#39;angle&#39;</span><span class="p">:</span> <span class="n">angle</span><span class="p">,</span>
+                                  <span class="s1">&#39;H&#39;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+                                  <span class="s1">&#39;eq_angle&#39;</span><span class="p">:</span> <span class="mf">0.0</span>
+                                  <span class="p">}</span>
+
+        <span class="c1">#Bring com to origin</span>
+        <span class="n">com_verts</span> <span class="o">=</span> <span class="n">verts</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nverts</span><span class="p">):</span>
+            <span class="n">verts</span><span class="p">[</span><span class="n">k</span><span class="p">,:]</span> <span class="o">-=</span> <span class="n">com_verts</span>
+        <span class="n">ms</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">nverts_z</span><span class="p">,</span> <span class="n">nverts_x</span><span class="p">,</span> <span class="n">verts</span><span class="p">,</span> <span class="n">faces</span><span class="p">,</span> <span class="n">joint_edges</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ms</span></div>
+
+
+
+<div class="viewcode-block" id="MiuraSheet.from_df_mbs">
+<a class="viewcode-back" href="../../../../floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.from_df_mbs">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_df_mbs</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">df_mbs</span><span class="p">,</span> <span class="n">modelspec</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">        Creates a MiuraSheet instance from df_mbs and modelspec. The c.o.m.</span>
+<span class="sd">        position and orientation is as calculated from df_mbs.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        df_mbs : dict</span>
+<span class="sd">            keywords: &#39;body_coms&#39;, &#39;body_orientations&#39;</span>
+<span class="sd">        modelspec : dict</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        ms : An instance of MiuraSheet</span>
+
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="c1">#Extract from df_mbs</span>
+        <span class="n">body_coms</span> <span class="o">=</span> <span class="n">df_mbs</span><span class="p">[</span><span class="s1">&#39;body_coms&#39;</span><span class="p">]</span>
+        <span class="n">body_oris</span> <span class="o">=</span> <span class="n">df_mbs</span><span class="p">[</span><span class="s1">&#39;body_orientations&#39;</span><span class="p">]</span>
+
+        <span class="c1">#Extract from modelspec</span>
+        <span class="n">bodies</span> <span class="o">=</span> <span class="n">modelspec</span><span class="p">[</span><span class="s1">&#39;bodies&#39;</span><span class="p">]</span>
+        <span class="n">joints</span> <span class="o">=</span> <span class="n">modelspec</span><span class="p">[</span><span class="s1">&#39;joints&#39;</span><span class="p">]</span>
+        <span class="n">internal</span> <span class="o">=</span> <span class="n">modelspec</span><span class="p">[</span><span class="s1">&#39;</span><span class="si">{internal}</span><span class="s1">&#39;</span><span class="p">]</span>
+        <span class="n">faces</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">internal</span><span class="p">[</span><span class="s1">&#39;faces&#39;</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;i4&#39;</span><span class="p">)</span>
+        <span class="n">joint_edges</span> <span class="o">=</span> <span class="n">internal</span><span class="p">[</span><span class="s1">&#39;joint_edges&#39;</span><span class="p">]</span>
+        <span class="n">nverts_z</span> <span class="o">=</span> <span class="n">internal</span><span class="p">[</span><span class="s1">&#39;nverts_z&#39;</span><span class="p">]</span>
+        <span class="n">nverts_x</span> <span class="o">=</span> <span class="n">internal</span><span class="p">[</span><span class="s1">&#39;nverts_x&#39;</span><span class="p">]</span>
+        <span class="n">vert_map</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">internal</span><span class="p">[</span><span class="s1">&#39;vert_map&#39;</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;i4&#39;</span><span class="p">)</span>
+        <span class="n">nverts</span> <span class="o">=</span> <span class="n">nverts_z</span><span class="o">*</span><span class="n">nverts_x</span>
+        <span class="n">verts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nverts</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nverts</span><span class="p">):</span>
+            <span class="n">iface</span> <span class="o">=</span> <span class="n">vert_map</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">ivert</span> <span class="o">=</span> <span class="n">vert_map</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">ibody</span> <span class="o">=</span> <span class="n">iface</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="n">body_vert</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">bodies</span><span class="p">[</span><span class="n">ibody</span><span class="p">][</span><span class="s1">&#39;parallelogram&#39;</span><span class="p">][</span><span class="s1">&#39;vertices&#39;</span><span class="p">][</span><span class="n">ivert</span><span class="p">])</span>
+            <span class="n">body_com</span> <span class="o">=</span> <span class="n">body_coms</span><span class="p">[</span><span class="n">iface</span><span class="p">]</span>
+            <span class="n">body_ori</span> <span class="o">=</span> <span class="n">body_oris</span><span class="p">[</span><span class="n">iface</span><span class="p">]</span>
+            <span class="n">vert</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">shift_vector_quat</span><span class="p">(</span><span class="n">body_vert</span><span class="p">,</span> <span class="n">body_ori</span><span class="p">,</span> <span class="n">forward</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">verts</span><span class="p">[</span><span class="n">k</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">vert</span> <span class="o">+</span> <span class="n">body_com</span>
+
+        <span class="n">ms</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">nverts_z</span><span class="p">,</span> <span class="n">nverts_x</span><span class="p">,</span> <span class="n">verts</span><span class="p">,</span> <span class="n">faces</span><span class="p">,</span> <span class="n">joint_edges</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ms</span></div>
+
+
+
+<div class="viewcode-block" id="MiuraSheet.from_df_traj">
+<a class="viewcode-back" href="../../../../floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.from_df_traj">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_df_traj</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">df_traj</span><span class="p">,</span> <span class="n">modelspec</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        df_traj : dict</span>
+<span class="sd">            keywords: &#39;vertices&#39;, &#39;com&#39;</span>
+<span class="sd">        modelspec : dict</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        ms : An instance of MiuraSheet</span>
+
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="c1">#Extract from df_traj. verts are the vertices w.r.t to the c.o.m frame</span>
+        <span class="c1">#of reference.</span>
+        <span class="n">verts</span> <span class="o">=</span> <span class="n">df_traj</span><span class="p">[</span><span class="s1">&#39;vertices&#39;</span><span class="p">]</span>
+        <span class="n">com</span> <span class="o">=</span> <span class="n">df_traj</span><span class="p">[</span><span class="s1">&#39;com&#39;</span><span class="p">]</span>
+
+        <span class="c1">#Extract from modelspec</span>
+        <span class="n">internal</span> <span class="o">=</span> <span class="n">modelspec</span><span class="p">[</span><span class="s1">&#39;</span><span class="si">{internal}</span><span class="s1">&#39;</span><span class="p">]</span>
+        <span class="n">faces</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">internal</span><span class="p">[</span><span class="s1">&#39;faces&#39;</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;i4&#39;</span><span class="p">)</span>
+        <span class="n">joint_edges</span> <span class="o">=</span> <span class="n">internal</span><span class="p">[</span><span class="s1">&#39;joint_edges&#39;</span><span class="p">]</span>
+        <span class="n">nverts_z</span> <span class="o">=</span> <span class="n">internal</span><span class="p">[</span><span class="s1">&#39;nverts_z&#39;</span><span class="p">]</span>
+        <span class="n">nverts_x</span> <span class="o">=</span> <span class="n">internal</span><span class="p">[</span><span class="s1">&#39;nverts_x&#39;</span><span class="p">]</span>
+        <span class="n">nverts</span> <span class="o">=</span> <span class="n">nverts_z</span><span class="o">*</span><span class="n">nverts_x</span>
+
+        <span class="c1">#Create a MiuraSheet instance and set its c.o.m</span>
+        <span class="n">ms</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">nverts_z</span><span class="p">,</span> <span class="n">nverts_x</span><span class="p">,</span> <span class="n">verts</span><span class="p">,</span> <span class="n">faces</span><span class="p">,</span> <span class="n">joint_edges</span><span class="p">)</span>
+        <span class="n">ms</span><span class="o">.</span><span class="n">set_com</span><span class="p">(</span><span class="n">com</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ms</span></div>
+
+
+
+<div class="viewcode-block" id="MiuraSheet.to_mbs">
+<a class="viewcode-back" href="../../../../floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.to_mbs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_mbs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fn_yaml</span><span class="p">):</span>
+        <span class="n">face_prop</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="c1">#Create the bodies</span>
+        <span class="n">bodies</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nfaces</span><span class="p">):</span>
+            <span class="n">face_verts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="p">[</span><span class="n">k</span><span class="p">,:]),:]</span>
+            <span class="n">com</span><span class="p">,</span> <span class="n">dcm</span><span class="p">,</span> <span class="n">body_verts</span> <span class="o">=</span> <span class="n">geom</span><span class="o">.</span><span class="n">polygon</span><span class="p">(</span><span class="n">face_verts</span><span class="p">)</span>
+            <span class="n">face_prop</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">com</span><span class="p">,</span> <span class="n">dcm</span><span class="p">,</span> <span class="n">body_verts</span><span class="p">))</span>
+            <span class="n">bodies</span><span class="p">[</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;parallelogram&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;vertices&#39;</span><span class="p">:</span> <span class="n">body_verts</span><span class="o">.</span><span class="n">tolist</span><span class="p">()}}</span>
+
+        <span class="c1">#Create the joints</span>
+        <span class="n">joints</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">jid</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="c1">#Root joint for Body 1</span>
+        <span class="n">dcm</span> <span class="o">=</span> <span class="n">face_prop</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">body_verts</span> <span class="o">=</span> <span class="n">face_prop</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span>
+        <span class="c1">#Get c.o.m of Body 1 in the world frame</span>
+        <span class="n">body1_com</span> <span class="o">=</span> <span class="n">face_prop</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">com</span>
+        <span class="c1">#shifting -c.o.m. of body 1 from world frame to body_1 frame</span>
+        <span class="n">to_vert</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">shift_vector_dcm</span><span class="p">(</span><span class="o">-</span><span class="n">body1_com</span><span class="p">,</span> <span class="n">dcm</span><span class="p">,</span> <span class="n">forward</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="c1">#convert the dcm to quaternion.</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">dcm_to_quat</span><span class="p">(</span><span class="n">dcm</span><span class="p">)</span>
+        <span class="n">root_joint</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;joint_type&#39;</span><span class="p">:</span> <span class="s1">&#39;root&#39;</span><span class="p">,</span>
+                      <span class="s1">&#39;to&#39;</span><span class="p">:</span> <span class="n">to_vert</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                      <span class="s1">&#39;orientation&#39;</span><span class="p">:</span>
+                            <span class="p">{</span><span class="s1">&#39;repr&#39;</span><span class="p">:</span> <span class="s1">&#39;quat&#39;</span><span class="p">,</span>
+                              <span class="s1">&#39;quat&#39;</span><span class="p">:</span> <span class="n">q</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+                            <span class="p">}</span>
+                     <span class="p">}</span>
+        <span class="n">joints</span><span class="p">[</span><span class="n">jid</span><span class="p">]</span> <span class="o">=</span> <span class="n">root_joint</span>
+
+        <span class="c1">#Revolute joints</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">njoint_edges</span><span class="p">):</span>
+            <span class="n">jid</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">bv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">joint_edges</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">&#39;bv&#39;</span><span class="p">]</span>
+            <span class="n">ev</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">joint_edges</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">&#39;ev&#39;</span><span class="p">]</span>
+
+            <span class="n">pf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">joint_edges</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">&#39;pf&#39;</span><span class="p">]</span>
+            <span class="n">pf_com</span> <span class="o">=</span> <span class="n">face_prop</span><span class="p">[</span><span class="n">pf</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">pf_dcm</span> <span class="o">=</span> <span class="n">face_prop</span><span class="p">[</span><span class="n">pf</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">pf_edge</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+            <span class="n">pf_edge</span><span class="p">[</span><span class="mi">0</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">shift_vector_dcm</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="n">bv</span><span class="p">,:]</span> <span class="o">-</span> <span class="n">pf_com</span><span class="p">),</span>
+                            <span class="n">pf_dcm</span><span class="p">,</span> <span class="n">forward</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">pf_edge</span><span class="p">[</span><span class="mi">1</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">shift_vector_dcm</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="n">ev</span><span class="p">,:]</span> <span class="o">-</span> <span class="n">pf_com</span><span class="p">),</span>
+                            <span class="n">pf_dcm</span><span class="p">,</span> <span class="n">forward</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+            <span class="n">sf</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">joint_edges</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">&#39;sf&#39;</span><span class="p">]</span>
+            <span class="n">sf_com</span> <span class="o">=</span> <span class="n">face_prop</span><span class="p">[</span><span class="n">sf</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">sf_dcm</span> <span class="o">=</span> <span class="n">face_prop</span><span class="p">[</span><span class="n">sf</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">sf_edge</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span>
+            <span class="n">sf_edge</span><span class="p">[</span><span class="mi">0</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">shift_vector_dcm</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="n">bv</span><span class="p">,:]</span> <span class="o">-</span> <span class="n">sf_com</span><span class="p">),</span>
+                            <span class="n">sf_dcm</span><span class="p">,</span> <span class="n">forward</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">sf_edge</span><span class="p">[</span><span class="mi">1</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">shift_vector_dcm</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="n">ev</span><span class="p">,:]</span> <span class="o">-</span> <span class="n">sf_com</span><span class="p">),</span>
+                            <span class="n">sf_dcm</span><span class="p">,</span> <span class="n">forward</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+            <span class="n">angle</span> <span class="o">=</span> <span class="n">geom</span><span class="o">.</span><span class="n">get_dihedral_angle_between_polys</span><span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="p">[</span><span class="n">pf</span><span class="p">,:]),:],</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="p">[</span><span class="n">sf</span><span class="p">,:]),:],</span>
+                        <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="n">bv</span><span class="p">,:],</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="n">ev</span><span class="p">,:]]))</span> 
+            <span class="n">eq_angle</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">joint_edges</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">&#39;eq_angle&#39;</span><span class="p">]</span>
+
+            <span class="n">joint</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;joint_type&#39;</span><span class="p">:</span> <span class="s1">&#39;revolute&#39;</span><span class="p">,</span>
+                     <span class="s1">&#39;pf&#39;</span><span class="p">:</span> <span class="n">pf</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                     <span class="s1">&#39;sf&#39;</span><span class="p">:</span> <span class="n">sf</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                     <span class="s1">&#39;pf_edge&#39;</span><span class="p">:</span> <span class="n">pf_edge</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                     <span class="s1">&#39;sf_edge&#39;</span><span class="p">:</span> <span class="n">sf_edge</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                     <span class="s1">&#39;angle&#39;</span><span class="p">:</span> <span class="n">angle</span><span class="p">,</span>
+                     <span class="s1">&#39;H&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">joint_edges</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">&#39;H&#39;</span><span class="p">],</span>
+                     <span class="s1">&#39;eq_angle&#39;</span><span class="p">:</span> <span class="n">eq_angle</span>
+                     <span class="p">}</span>
+            <span class="n">joints</span><span class="p">[</span><span class="n">jid</span><span class="p">]</span> <span class="o">=</span> <span class="n">joint</span>
+
+
+        <span class="c1">#Data for reconstructing the model from MBS data</span>
+        <span class="n">internal</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">internal</span><span class="p">[</span><span class="s1">&#39;nverts_z&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nverts_z</span>
+        <span class="n">internal</span><span class="p">[</span><span class="s1">&#39;nverts_x&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nverts_x</span>
+        <span class="n">internal</span><span class="p">[</span><span class="s1">&#39;vert_map&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nverts</span><span class="p">):</span>
+            <span class="n">q</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nverts_z</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">q</span> <span class="o">&lt;=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nfaces_x</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span> <span class="ow">and</span> <span class="p">(</span><span class="n">r</span> <span class="o">&lt;=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nfaces_z</span><span class="o">-</span><span class="mi">1</span><span class="p">)):</span>
+                <span class="n">ivert</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="k">elif</span> <span class="p">(</span><span class="n">q</span> <span class="o">&lt;=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nfaces_x</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span> <span class="ow">and</span> <span class="p">(</span><span class="n">r</span> <span class="o">&gt;</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nfaces_z</span><span class="o">-</span><span class="mi">1</span><span class="p">)):</span>
+                <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nfaces_z</span> <span class="o">-</span> <span class="mi">1</span>
+                <span class="n">ivert</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="k">elif</span> <span class="p">(</span><span class="n">q</span> <span class="o">&gt;</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nfaces_x</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span> <span class="ow">and</span> <span class="p">(</span><span class="n">r</span> <span class="o">&lt;=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nfaces_z</span><span class="o">-</span><span class="mi">1</span><span class="p">)):</span>
+                <span class="n">q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nfaces_x</span> <span class="o">-</span> <span class="mi">1</span>
+                <span class="n">ivert</span> <span class="o">=</span> <span class="mi">3</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nfaces_x</span> <span class="o">-</span> <span class="mi">1</span>
+                <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nfaces_z</span> <span class="o">-</span> <span class="mi">1</span>
+                <span class="n">ivert</span> <span class="o">=</span> <span class="mi">2</span>
+            <span class="n">iface</span> <span class="o">=</span> <span class="n">q</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">nfaces_z</span> <span class="o">+</span> <span class="n">r</span>
+            <span class="n">internal</span><span class="p">[</span><span class="s1">&#39;vert_map&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">iface</span><span class="p">,</span> <span class="n">ivert</span><span class="p">])</span>
+
+        <span class="n">internal</span><span class="p">[</span><span class="s1">&#39;faces&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="n">internal</span><span class="p">[</span><span class="s1">&#39;joint_edges&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">joint_edges</span>
+
+        <span class="c1">#Write to yaml file</span>
+        <span class="n">yamlio</span><span class="o">.</span><span class="n">write</span><span class="p">({</span><span class="s1">&#39;bodies&#39;</span><span class="p">:</span> <span class="n">bodies</span><span class="p">,</span> <span class="s1">&#39;joints&#39;</span><span class="p">:</span> <span class="n">joints</span><span class="p">,</span>
+                        <span class="s1">&#39;</span><span class="si">{internal}</span><span class="s1">&#39;</span><span class="p">:</span> <span class="n">internal</span><span class="p">},</span> <span class="n">fn_yaml</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="MiuraSheet.set_com">
+<a class="viewcode-back" href="../../../../floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.set_com">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_com</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">loc</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">com</span> <span class="o">=</span> <span class="n">loc</span></div>
+
+
+
+<div class="viewcode-block" id="MiuraSheet.align">
+<a class="viewcode-back" href="../../../../floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.align">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">align</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axes</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">        Changes orienation.</span>
+<span class="sd">        axes : (3,3) ndarray, dtype float</span>
+<span class="sd">            Orthonormal set of unit vectors. The rows represent the x, y, and</span>
+<span class="sd">            z-basis vectors respectively in the world frame.</span>
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="n">dcm</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">dcm_from_axes</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">axes</span><span class="p">)</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">dcm_to_quat</span><span class="p">(</span><span class="n">dcm</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_orientation</span><span class="p">(</span><span class="n">q</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="MiuraSheet.set_orientation">
+<a class="viewcode-back" href="../../../../floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.set_orientation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_orientation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ori</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">        ori: (4,) ndarray representing a unit quaternion</span>
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="n">q_ini</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">orientation</span><span class="p">)</span>
+        <span class="n">q_fin</span> <span class="o">=</span> <span class="n">ori</span>
+        <span class="c1">#Vector rotation</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">get_quat_prod</span><span class="p">(</span><span class="n">q_fin</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">invert_quat</span><span class="p">(</span><span class="n">q_ini</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">verts</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">rotate_vector_quat</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+        <span class="c1">#Update the director, codirector, and bidirector</span>
+        <span class="c1">#Transform the axes to the world frame using the orientation</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">director</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">shift_vector_quat</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span> <span class="n">q_fin</span><span class="p">,</span>
+                <span class="n">forward</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">codirector</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">shift_vector_quat</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span> <span class="n">q_fin</span><span class="p">,</span>
+                <span class="n">forward</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bidirector</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">shift_vector_quat</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]),</span> <span class="n">q_fin</span><span class="p">,</span>
+                <span class="n">forward</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="c1">#Update the orientation</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">orientation</span> <span class="o">=</span> <span class="n">ori</span></div>
+
+
+
+<div class="viewcode-block" id="MiuraSheet.write_mesh">
+<a class="viewcode-back" href="../../../../floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.write_mesh">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">write_mesh</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fn_xmf</span><span class="p">):</span>
+        <span class="n">xdmf</span> <span class="o">=</span> <span class="n">et</span><span class="o">.</span><span class="n">XML</span><span class="p">(</span><span class="s1">&#39;&#39;&#39;&lt;?xml version=&quot;1.0&quot;?&gt;</span>
+<span class="s1">                &lt;!DOCTYPE Xdmf SYSTEM &quot;Xdmf.dtd&quot; []&gt;</span>
+<span class="s1">                &lt;Xdmf Version=&quot;3.0&quot; xmlns:xi=&quot;http://www.w3.org/2001/XInclude&quot;/&gt;</span>
+<span class="s1">                &#39;&#39;&#39;</span><span class="p">)</span>
+        <span class="n">doc</span> <span class="o">=</span> <span class="n">et</span><span class="o">.</span><span class="n">ElementTree</span><span class="p">(</span><span class="n">element</span><span class="o">=</span><span class="n">xdmf</span><span class="p">)</span>
+        <span class="n">domain</span> <span class="o">=</span> <span class="n">et</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">xdmf</span><span class="p">,</span> <span class="s1">&#39;Domain&#39;</span><span class="p">)</span>
+        <span class="c1">#A single structured grid</span>
+        <span class="n">sheet</span> <span class="o">=</span> <span class="n">et</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">domain</span><span class="p">,</span> <span class="s1">&#39;Grid&#39;</span><span class="p">,</span> <span class="n">Name</span><span class="o">=</span><span class="s1">&#39;sheet&#39;</span><span class="p">,</span>
+                <span class="n">GridType</span><span class="o">=</span><span class="s1">&#39;Uniform&#39;</span><span class="p">)</span>
+        <span class="c1">#Topology</span>
+        <span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">nz</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nverts_x</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nverts_z</span><span class="p">)</span> <span class="c1">#grid shape</span>
+        <span class="n">topology</span> <span class="o">=</span> <span class="n">et</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">sheet</span><span class="p">,</span> <span class="s1">&#39;Topology&#39;</span><span class="p">,</span> <span class="n">Name</span><span class="o">=</span><span class="s1">&#39;topology&#39;</span><span class="p">,</span>
+                <span class="n">TopologyType</span><span class="o">=</span><span class="s1">&#39;3DSMesh&#39;</span><span class="p">,</span>
+                <span class="n">Dimensions</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">{0}</span><span class="s1"> </span><span class="si">{1}</span><span class="s1"> </span><span class="si">{2}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span> <span class="n">ny</span><span class="p">,</span> <span class="n">nz</span><span class="p">))</span>
+        <span class="c1">#Geometry</span>
+        <span class="n">geometry</span> <span class="o">=</span> <span class="n">et</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">sheet</span><span class="p">,</span> <span class="s1">&#39;Geometry&#39;</span><span class="p">,</span> <span class="n">Name</span><span class="o">=</span><span class="s1">&#39;geometry&#39;</span><span class="p">,</span>
+                <span class="n">GeometryType</span><span class="o">=</span><span class="s1">&#39;XYZ&#39;</span><span class="p">)</span>
+        <span class="c1">#Vertices</span>
+        <span class="n">m</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="o">.</span><span class="n">shape</span>
+        <span class="n">verts</span> <span class="o">=</span> <span class="n">et</span><span class="o">.</span><span class="n">SubElement</span><span class="p">(</span><span class="n">geometry</span><span class="p">,</span> <span class="s1">&#39;DataItem&#39;</span><span class="p">,</span> 
+                <span class="n">Format</span><span class="o">=</span><span class="s1">&#39;XML&#39;</span><span class="p">,</span> <span class="n">NumberType</span><span class="o">=</span><span class="s1">&#39;Float&#39;</span><span class="p">,</span> <span class="n">Precision</span><span class="o">=</span><span class="s1">&#39;8&#39;</span><span class="p">,</span>
+                <span class="n">Dimensions</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">{0}</span><span class="s1"> </span><span class="si">{1}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">n</span><span class="p">))</span>
+        <span class="n">verts</span><span class="o">.</span><span class="n">text</span> <span class="o">=</span> <span class="n">ndarray_to_str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">)</span>
+        <span class="n">doc</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">fn_xmf</span><span class="p">,</span> <span class="n">xml_declaration</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">pretty_print</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="MiuraSheet.to_obj">
+<a class="viewcode-back" href="../../../../floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.to_obj">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_obj</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fn_obj</span><span class="p">):</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn_obj</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh_obj</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nverts</span><span class="p">):</span>
+                <span class="n">write_list</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;v    &#39;</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="n">i</span><span class="p">,:]]</span>
+                <span class="n">fh_obj</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;    &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">write_list</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nfaces</span><span class="p">):</span>
+                <span class="c1">#.obj file uses 1-based indexing</span>
+                <span class="n">write_list</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;f    &#39;</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="p">[</span><span class="n">i</span><span class="p">,:]]</span>
+                <span class="n">fh_obj</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;    &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">write_list</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="MiuraSheet.to_pov_mesh2">
+<a class="viewcode-back" href="../../../../floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.MiuraSheet.to_pov_mesh2">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_pov_mesh2</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fn_pov</span><span class="p">):</span>
+        <span class="c1">#povray mesh2 uses zero-based indexing</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fn_pov</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh_pov</span><span class="p">:</span>
+            <span class="n">fh_pov</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nverts</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;,</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nverts</span><span class="p">):</span>
+                <span class="n">vert_as_str</span> <span class="o">=</span> <span class="s1">&#39;,&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">verts</span><span class="p">[</span><span class="n">i</span><span class="p">,:]])</span>
+                <span class="n">pov_vec</span> <span class="o">=</span> <span class="s1">&#39;&lt;&#39;</span> <span class="o">+</span> <span class="n">vert_as_str</span> <span class="o">+</span> <span class="s1">&#39;&gt;&#39;</span>
+                <span class="n">fh_pov</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">pov_vec</span> <span class="o">+</span> <span class="s1">&#39;,</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+
+            <span class="c1">#Each face is broken into 2 triangles -- triA and triB</span>
+            <span class="n">fh_pov</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">nfaces</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;,</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nfaces</span><span class="p">):</span>
+                <span class="n">face_ind</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="p">[</span><span class="n">i</span><span class="p">,:]</span>
+                <span class="n">triA</span> <span class="o">=</span> <span class="p">[</span><span class="n">face_ind</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">face_ind</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">face_ind</span><span class="p">[</span><span class="mi">2</span><span class="p">]]</span>
+                <span class="n">triB</span> <span class="o">=</span> <span class="p">[</span><span class="n">face_ind</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">face_ind</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">face_ind</span><span class="p">[</span><span class="mi">3</span><span class="p">]]</span>
+                <span class="n">fh_pov</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;&lt;&#39;</span> <span class="o">+</span>
+                       <span class="s1">&#39;,&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">triA</span><span class="p">])</span> 
+                        <span class="o">+</span> <span class="s1">&#39;&gt;&#39;</span> <span class="o">+</span> <span class="s1">&#39;,</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+                <span class="n">fh_pov</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;&lt;&#39;</span> <span class="o">+</span>
+                       <span class="s1">&#39;,&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">triB</span><span class="p">])</span> 
+                        <span class="o">+</span> <span class="s1">&#39;&gt;&#39;</span> <span class="o">+</span> <span class="s1">&#39;,</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ndarray_to_str">
+<a class="viewcode-back" href="../../../../floripy.models.miura_sheet.html#floripy.models.miura_sheet.miura_sheet.ndarray_to_str">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ndarray_to_str</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s1">&#39;C&#39;</span><span class="p">,</span> <span class="n">elements_per_line</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
+    <span class="n">ravelA</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="n">order</span><span class="p">)</span> 
+    <span class="n">string</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">ravelA</span><span class="p">),</span> <span class="n">elements_per_line</span><span class="p">):</span>
+        <span class="n">buf</span> <span class="o">=</span> <span class="s1">&#39;  &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">repr</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">ravelA</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="n">elements_per_line</span><span class="p">]])</span>
+        <span class="n">buf</span> <span class="o">+=</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span>
+        <span class="n">string</span> <span class="o">+=</span> <span class="n">buf</span>
+    <span class="k">return</span> <span class="n">string</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017, Sarit Dutta.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

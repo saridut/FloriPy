@@ -1,0 +1,13 @@
+{
+    "floripy": 0.047,
+    "floripy.file_formats": 0.314,
+    "floripy.flowfield": 0.239,
+    "floripy.hydrodynamics": 0.337,
+    "floripy.mathutils": 0.261,
+    "floripy.models": 0.002,
+    "floripy.models.ellipsoid": 0.005,
+    "floripy.models.miura_sheet": 0.096,
+    "floripy.rbd": 0.664,
+    "index": 0.001,
+    "modules": 0.001
+}

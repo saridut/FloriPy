@@ -1,0 +1,1784 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>floripy.file_formats package &#8212; floripy 0.2.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ceb86668" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=938c9ccc"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'floripy.file_formats';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="floripy.flowfield package" href="floripy.flowfield.html" />
+    <link rel="prev" title="floripy package" href="floripy.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">floripy 0.2.0 documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="floripy.html">
+    floripy package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="floripy.html">
+    floripy package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">floripy.file_formats package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="floripy.flowfield.html">floripy.flowfield package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="floripy.hydrodynamics.html">floripy.hydrodynamics package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="floripy.mathutils.html">floripy.mathutils package</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="floripy.models.html">floripy.models package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="floripy.models.ellipsoid.html">floripy.models.ellipsoid package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="floripy.models.miura_sheet.html">floripy.models.miura_sheet package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="floripy.rbd.html">floripy.rbd package</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item"><nav class="sidebar-indices-items" aria-labelledby="pst-indices-navigation-heading-2">
+  <p id="pst-indices-navigation-heading-2" class="sidebar-indices-items__title" role="heading" aria-level="1">Indices</p>
+  <ul class="indices-link">
+        <li class="toctree-l1">
+          <a class="reference internal"
+             href="genindex.html"
+             accesskey="I">General Index</a>
+        </li>
+        <li class="toctree-l1">
+          <a class="reference internal" href="py-modindex.html">Python Module Index</a>
+        </li>
+  </ul>
+</nav></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="floripy.html" class="nav-link">floripy package</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">floripy.file_formats package</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="floripy-file-formats-package">
+<h1>floripy.file_formats package<a class="headerlink" href="#floripy-file-formats-package" title="Link to this heading">#</a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">#</a></h2>
+</section>
+<section id="module-floripy.file_formats.plyfile">
+<span id="floripy-file-formats-plyfile-module"></span><h2>floripy.file_formats.plyfile module<a class="headerlink" href="#module-floripy.file_formats.plyfile" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.make2d">
+<span class="sig-prename descclassname"><span class="pre">floripy.file_formats.plyfile.</span></span><span class="sig-name descname"><span class="pre">make2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">array</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cols</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/plyfile.html#make2d"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.plyfile.make2d" title="Link to this definition">#</a></dt>
+<dd><p>Make a 2D array from an array of arrays.  The <a href="#id1"><span class="problematic" id="id2">`</span></a>cols’ and <a href="#id3"><span class="problematic" id="id4">`</span></a>dtype’
+arguments can be omitted if the array is not empty.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyParseError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">floripy.file_formats.plyfile.</span></span><span class="sig-name descname"><span class="pre">PlyParseError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/plyfile.html#PlyParseError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.plyfile.PlyParseError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>Raised when a PLY file cannot be parsed.</p>
+<p>The attributes <a href="#id5"><span class="problematic" id="id6">`</span></a>element’, <a href="#id7"><span class="problematic" id="id8">`</span></a>row’, <a href="#id9"><span class="problematic" id="id10">`</span></a>property’, and <a href="#id11"><span class="problematic" id="id12">`</span></a>message’ give
+additional information.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyParseError.add_note">
+<span class="sig-name descname"><span class="pre">add_note</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.plyfile.PlyParseError.add_note" title="Link to this definition">#</a></dt>
+<dd><p>Exception.add_note(note) –
+add a note to the exception</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyParseError.args">
+<span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#floripy.file_formats.plyfile.PlyParseError.args" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyParseError.with_traceback">
+<span class="sig-name descname"><span class="pre">with_traceback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.plyfile.PlyParseError.with_traceback" title="Link to this definition">#</a></dt>
+<dd><p>Exception.with_traceback(tb) –
+set self.__traceback__ to tb and return self.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyData">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">floripy.file_formats.plyfile.</span></span><span class="sig-name descname"><span class="pre">PlyData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">elements</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">byte_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'='</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj_info</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/plyfile.html#PlyData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.plyfile.PlyData" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>PLY file header and data.</p>
+<p>A PlyData instance is created in one of two ways: by the static
+method PlyData.read (to read a PLY file), or directly from __init__
+given a sequence of elements (which can then be written to a PLY
+file).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>byte_order</strong></dt><dd></dd>
+<dt><strong>elements</strong></dt><dd></dd>
+<dt><a class="reference internal" href="#floripy.file_formats.plyfile.PlyData.header" title="floripy.file_formats.plyfile.PlyData.header"><code class="xref py py-obj docutils literal notranslate"><span class="pre">header</span></code></a></dt><dd><p>Provide PLY-formatted metadata for the instance.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#floripy.file_formats.plyfile.PlyData.read" title="floripy.file_formats.plyfile.PlyData.read"><code class="xref py py-obj docutils literal notranslate"><span class="pre">read</span></code></a>(stream)</p></td>
+<td><p>Read PLY data from a readable file-like object or filename.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#floripy.file_formats.plyfile.PlyData.write" title="floripy.file_formats.plyfile.PlyData.write"><code class="xref py py-obj docutils literal notranslate"><span class="pre">write</span></code></a>(stream)</p></td>
+<td><p>Write PLY data to a writeable file-like object or filename.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyData.elements">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">elements</span></span><a class="headerlink" href="#floripy.file_formats.plyfile.PlyData.elements" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyData.byte_order">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">byte_order</span></span><a class="headerlink" href="#floripy.file_formats.plyfile.PlyData.byte_order" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyData.read">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/plyfile.html#PlyData.read"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.plyfile.PlyData.read" title="Link to this definition">#</a></dt>
+<dd><p>Read PLY data from a readable file-like object or filename.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyData.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/plyfile.html#PlyData.write"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.plyfile.PlyData.write" title="Link to this definition">#</a></dt>
+<dd><p>Write PLY data to a writeable file-like object or filename.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyData.header">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">header</span></span><a class="headerlink" href="#floripy.file_formats.plyfile.PlyData.header" title="Link to this definition">#</a></dt>
+<dd><p>Provide PLY-formatted metadata for the instance.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyElement">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">floripy.file_formats.plyfile.</span></span><span class="sig-name descname"><span class="pre">PlyElement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">properties</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/plyfile.html#PlyElement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.plyfile.PlyElement" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>PLY file element.</p>
+<p>A client of this library doesn’t normally need to instantiate this
+directly, so the following is only for the sake of documenting the
+internals.</p>
+<p>Creating a PlyElement instance is generally done in one of two ways:
+as a byproduct of PlyData.read (when reading a PLY file) and by
+PlyElement.describe (before writing a PLY file).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>count</strong></dt><dd></dd>
+<dt><strong>data</strong></dt><dd></dd>
+<dt><a class="reference internal" href="#floripy.file_formats.plyfile.PlyElement.header" title="floripy.file_formats.plyfile.PlyElement.header"><code class="xref py py-obj docutils literal notranslate"><span class="pre">header</span></code></a></dt><dd><p>Format this element’s metadata as it would appear in a PLY header.</p>
+</dd>
+<dt><strong>name</strong></dt><dd></dd>
+<dt><strong>properties</strong></dt><dd></dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#floripy.file_formats.plyfile.PlyElement.describe" title="floripy.file_formats.plyfile.PlyElement.describe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">describe</span></code></a>(data, name[, len_types, val_types, ...])</p></td>
+<td><p>Construct a PlyElement from an array's metadata.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#floripy.file_formats.plyfile.PlyElement.dtype" title="floripy.file_formats.plyfile.PlyElement.dtype"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dtype</span></code></a>([byte_order])</p></td>
+<td><p>Return the numpy dtype of the in-memory representation of the data.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p><strong>ply_property</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyElement.count">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">count</span></span><a class="headerlink" href="#floripy.file_formats.plyfile.PlyElement.count" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyElement.data">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">data</span></span><a class="headerlink" href="#floripy.file_formats.plyfile.PlyElement.data" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyElement.properties">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">properties</span></span><a class="headerlink" href="#floripy.file_formats.plyfile.PlyElement.properties" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyElement.ply_property">
+<span class="sig-name descname"><span class="pre">ply_property</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/plyfile.html#PlyElement.ply_property"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.plyfile.PlyElement.ply_property" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyElement.name">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#floripy.file_formats.plyfile.PlyElement.name" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyElement.dtype">
+<span class="sig-name descname"><span class="pre">dtype</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">byte_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'='</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/plyfile.html#PlyElement.dtype"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.plyfile.PlyElement.dtype" title="Link to this definition">#</a></dt>
+<dd><p>Return the numpy dtype of the in-memory representation of the
+data.  (If there are no list properties, and the PLY format is
+binary, then this also accurately describes the on-disk
+representation of the element.)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyElement.describe">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">len_types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val_types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/plyfile.html#PlyElement.describe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.plyfile.PlyElement.describe" title="Link to this definition">#</a></dt>
+<dd><p>Construct a PlyElement from an array’s metadata.</p>
+<p>len_types and val_types can be given as mappings from list
+property names to type strings (like ‘u1’, ‘f4’, etc., or
+‘int8’, ‘float32’, etc.). These can be used to define the length
+and value types of list properties.  List property lengths
+always default to type ‘u1’ (8-bit unsigned integer), and value
+types default to ‘i4’ (32-bit integer).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyElement.header">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">header</span></span><a class="headerlink" href="#floripy.file_formats.plyfile.PlyElement.header" title="Link to this definition">#</a></dt>
+<dd><p>Format this element’s metadata as it would appear in a PLY
+header.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyProperty">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">floripy.file_formats.plyfile.</span></span><span class="sig-name descname"><span class="pre">PlyProperty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val_dtype</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/plyfile.html#PlyProperty"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.plyfile.PlyProperty" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>PLY property description.  This class is pure metadata; the data
+itself is contained in PlyElement instances.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong></dt><dd></dd>
+<dt><strong>val_dtype</strong></dt><dd></dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#floripy.file_formats.plyfile.PlyProperty.dtype" title="floripy.file_formats.plyfile.PlyProperty.dtype"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dtype</span></code></a>([byte_order])</p></td>
+<td><p>Return the numpy dtype description for this property (as a tuple of strings).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyProperty.val_dtype">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">val_dtype</span></span><a class="headerlink" href="#floripy.file_formats.plyfile.PlyProperty.val_dtype" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyProperty.name">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#floripy.file_formats.plyfile.PlyProperty.name" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyProperty.dtype">
+<span class="sig-name descname"><span class="pre">dtype</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">byte_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'='</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/plyfile.html#PlyProperty.dtype"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.plyfile.PlyProperty.dtype" title="Link to this definition">#</a></dt>
+<dd><p>Return the numpy dtype description for this property (as a tuple
+of strings).</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyListProperty">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">floripy.file_formats.plyfile.</span></span><span class="sig-name descname"><span class="pre">PlyListProperty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">len_dtype</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">val_dtype</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/plyfile.html#PlyListProperty"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.plyfile.PlyListProperty" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#floripy.file_formats.plyfile.PlyProperty" title="floripy.file_formats.plyfile.PlyProperty"><code class="xref py py-class docutils literal notranslate"><span class="pre">PlyProperty</span></code></a></p>
+<p>PLY list property description.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>len_dtype</strong></dt><dd></dd>
+<dt><strong>name</strong></dt><dd></dd>
+<dt><strong>val_dtype</strong></dt><dd></dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#floripy.file_formats.plyfile.PlyListProperty.dtype" title="floripy.file_formats.plyfile.PlyListProperty.dtype"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dtype</span></code></a>([byte_order])</p></td>
+<td><p>List properties always have a numpy dtype of &quot;object&quot;.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#floripy.file_formats.plyfile.PlyListProperty.list_dtype" title="floripy.file_formats.plyfile.PlyListProperty.list_dtype"><code class="xref py py-obj docutils literal notranslate"><span class="pre">list_dtype</span></code></a>([byte_order])</p></td>
+<td><p>Return the pair (len_dtype, val_dtype) (both numpy-friendly strings).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyListProperty.len_dtype">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">len_dtype</span></span><a class="headerlink" href="#floripy.file_formats.plyfile.PlyListProperty.len_dtype" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyListProperty.dtype">
+<span class="sig-name descname"><span class="pre">dtype</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">byte_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'='</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/plyfile.html#PlyListProperty.dtype"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.plyfile.PlyListProperty.dtype" title="Link to this definition">#</a></dt>
+<dd><p>List properties always have a numpy dtype of “object”.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyListProperty.list_dtype">
+<span class="sig-name descname"><span class="pre">list_dtype</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">byte_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'='</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/plyfile.html#PlyListProperty.list_dtype"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.plyfile.PlyListProperty.list_dtype" title="Link to this definition">#</a></dt>
+<dd><p>Return the pair (len_dtype, val_dtype) (both numpy-friendly
+strings).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyListProperty.name">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#floripy.file_formats.plyfile.PlyListProperty.name" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="floripy.file_formats.plyfile.PlyListProperty.val_dtype">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">val_dtype</span></span><a class="headerlink" href="#floripy.file_formats.plyfile.PlyListProperty.val_dtype" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-floripy.file_formats.yamlio">
+<span id="floripy-file-formats-yamlio-module"></span><h2>floripy.file_formats.yamlio module<a class="headerlink" href="#module-floripy.file_formats.yamlio" title="Link to this heading">#</a></h2>
+<p>Module for reading from and writing to yaml files.</p>
+<p>Useful reference for yaml file:
+<a class="reference external" href="http://en.wikipedia.org/wiki/User:Baxter.brad/Drafts/YAML_Tutorial_and_Style_Guide">http://en.wikipedia.org/wiki/User:Baxter.brad/Drafts/YAML_Tutorial_and_Style_Guide</a>
+Useful methods for pyYAML (ruamel.yaml is built on pyYAML):
+yaml.load(fh), yaml.load_all
+yaml.dump(fh), yaml.dump_all
+YAMLError(): exception
+Loader and Dumper (defaults are fine, but may be required if  using LibYAML)
+Use the RoundTrip versions of loader and dumper for preserving comments
+and order of the dicts.
+e.g. ruamel.yaml.load(fh_yaml, ruamel.yaml.RoundTripLoader)</p>
+<blockquote>
+<div><p>ruamel.yaml.dump(yaml_data, Dumper=ruamel.yaml.RoundTripDumper,
+explicit_start=True)</p>
+</div></blockquote>
+<dl class="py class">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">floripy.file_formats.yamlio.</span></span><span class="sig-name descname"><span class="pre">ExplicitDumper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_flow_style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">canonical</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_unicode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_break</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">explicit_start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">explicit_end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort_keys</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/yamlio.html#ExplicitDumper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">SafeDumper</span></code></p>
+<p>A dumper that will never emit aliases. Required make the output file human
+readable, at the expense of repeating redundant data.</p>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p><strong>add_implicit_resolver</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>add_multi_representer</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>add_path_resolver</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>add_representer</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>analyze_scalar</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>anchor_node</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ascend_resolver</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>check_empty_document</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>check_empty_mapping</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>check_empty_sequence</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>check_resolver_prefix</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>check_simple_key</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>choose_scalar_style</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>close</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>descend_resolver</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>determine_block_hints</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>dispose</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>emit</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>expect_alias</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>expect_block_mapping</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>expect_block_mapping_key</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>expect_block_mapping_simple_value</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>expect_block_mapping_value</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>expect_block_sequence</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>expect_block_sequence_item</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>expect_document_end</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>expect_document_root</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>expect_document_start</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>expect_first_block_mapping_key</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>expect_first_block_sequence_item</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>expect_first_document_start</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>expect_first_flow_mapping_key</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>expect_first_flow_sequence_item</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>expect_flow_mapping</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>expect_flow_mapping_key</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>expect_flow_mapping_simple_value</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>expect_flow_mapping_value</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>expect_flow_sequence</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>expect_flow_sequence_item</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>expect_node</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>expect_nothing</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>expect_scalar</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>expect_stream_start</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>flush_stream</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>generate_anchor</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>ignore_aliases</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>increase_indent</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>need_events</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>need_more_events</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>open</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>prepare_anchor</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>prepare_tag</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>prepare_tag_handle</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>prepare_tag_prefix</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>prepare_version</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>process_anchor</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>process_scalar</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>process_tag</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>represent</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>represent_binary</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>represent_bool</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>represent_data</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>represent_date</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>represent_datetime</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>represent_dict</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>represent_float</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>represent_int</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>represent_list</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>represent_mapping</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>represent_none</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>represent_scalar</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>represent_sequence</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>represent_set</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>represent_str</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>represent_undefined</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>represent_yaml_object</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>resolve</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>serialize</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>serialize_node</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>write_double_quoted</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>write_folded</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>write_indent</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>write_indicator</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>write_line_break</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>write_literal</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>write_plain</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>write_single_quoted</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>write_stream_end</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>write_stream_start</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>write_tag_directive</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>write_version_directive</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.ignore_aliases">
+<span class="sig-name descname"><span class="pre">ignore_aliases</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/yamlio.html#ExplicitDumper.ignore_aliases"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.ignore_aliases" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.ANCHOR_TEMPLATE">
+<span class="sig-name descname"><span class="pre">ANCHOR_TEMPLATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'id%03d'</span></span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.ANCHOR_TEMPLATE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.DEFAULT_MAPPING_TAG">
+<span class="sig-name descname"><span class="pre">DEFAULT_MAPPING_TAG</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'tag:yaml.org,2002:map'</span></span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.DEFAULT_MAPPING_TAG" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.DEFAULT_SCALAR_TAG">
+<span class="sig-name descname"><span class="pre">DEFAULT_SCALAR_TAG</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'tag:yaml.org,2002:str'</span></span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.DEFAULT_SCALAR_TAG" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.DEFAULT_SEQUENCE_TAG">
+<span class="sig-name descname"><span class="pre">DEFAULT_SEQUENCE_TAG</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'tag:yaml.org,2002:seq'</span></span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.DEFAULT_SEQUENCE_TAG" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.DEFAULT_TAG_PREFIXES">
+<span class="sig-name descname"><span class="pre">DEFAULT_TAG_PREFIXES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'!':</span> <span class="pre">'!',</span> <span class="pre">'tag:yaml.org,2002:':</span> <span class="pre">'!!'}</span></span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.DEFAULT_TAG_PREFIXES" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.ESCAPE_REPLACEMENTS">
+<span class="sig-name descname"><span class="pre">ESCAPE_REPLACEMENTS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'\x00':</span> <span class="pre">'0',</span> <span class="pre">'\x07':</span> <span class="pre">'a',</span> <span class="pre">'\x08':</span> <span class="pre">'b',</span> <span class="pre">'\t':</span> <span class="pre">'t',</span> <span class="pre">'\n':</span> <span class="pre">'n',</span> <span class="pre">'\x0b':</span> <span class="pre">'v',</span> <span class="pre">'\x0c':</span> <span class="pre">'f',</span> <span class="pre">'\r':</span> <span class="pre">'r',</span> <span class="pre">'\x1b':</span> <span class="pre">'e',</span> <span class="pre">'&quot;':</span> <span class="pre">'&quot;',</span> <span class="pre">'\\':</span> <span class="pre">'\\',</span> <span class="pre">'\x85':</span> <span class="pre">'N',</span> <span class="pre">'\xa0':</span> <span class="pre">'_',</span> <span class="pre">'\u2028':</span> <span class="pre">'L',</span> <span class="pre">'\u2029':</span> <span class="pre">'P'}</span></span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.ESCAPE_REPLACEMENTS" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.add_implicit_resolver">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_implicit_resolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regexp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">first</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.add_implicit_resolver" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.add_multi_representer">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_multi_representer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">representer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.add_multi_representer" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.add_path_resolver">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_path_resolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.add_path_resolver" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.add_representer">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">add_representer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">representer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.add_representer" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.analyze_scalar">
+<span class="sig-name descname"><span class="pre">analyze_scalar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scalar</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.analyze_scalar" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.anchor_node">
+<span class="sig-name descname"><span class="pre">anchor_node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.anchor_node" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.ascend_resolver">
+<span class="sig-name descname"><span class="pre">ascend_resolver</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.ascend_resolver" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.check_empty_document">
+<span class="sig-name descname"><span class="pre">check_empty_document</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.check_empty_document" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.check_empty_mapping">
+<span class="sig-name descname"><span class="pre">check_empty_mapping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.check_empty_mapping" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.check_empty_sequence">
+<span class="sig-name descname"><span class="pre">check_empty_sequence</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.check_empty_sequence" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.check_resolver_prefix">
+<span class="sig-name descname"><span class="pre">check_resolver_prefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">depth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">current_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">current_index</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.check_resolver_prefix" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.check_simple_key">
+<span class="sig-name descname"><span class="pre">check_simple_key</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.check_simple_key" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.choose_scalar_style">
+<span class="sig-name descname"><span class="pre">choose_scalar_style</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.choose_scalar_style" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.close" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.descend_resolver">
+<span class="sig-name descname"><span class="pre">descend_resolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">current_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">current_index</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.descend_resolver" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.determine_block_hints">
+<span class="sig-name descname"><span class="pre">determine_block_hints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.determine_block_hints" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.dispose">
+<span class="sig-name descname"><span class="pre">dispose</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.dispose" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.emit">
+<span class="sig-name descname"><span class="pre">emit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.emit" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_alias">
+<span class="sig-name descname"><span class="pre">expect_alias</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_alias" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_block_mapping">
+<span class="sig-name descname"><span class="pre">expect_block_mapping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_block_mapping" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_block_mapping_key">
+<span class="sig-name descname"><span class="pre">expect_block_mapping_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">first</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_block_mapping_key" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_block_mapping_simple_value">
+<span class="sig-name descname"><span class="pre">expect_block_mapping_simple_value</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_block_mapping_simple_value" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_block_mapping_value">
+<span class="sig-name descname"><span class="pre">expect_block_mapping_value</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_block_mapping_value" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_block_sequence">
+<span class="sig-name descname"><span class="pre">expect_block_sequence</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_block_sequence" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_block_sequence_item">
+<span class="sig-name descname"><span class="pre">expect_block_sequence_item</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">first</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_block_sequence_item" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_document_end">
+<span class="sig-name descname"><span class="pre">expect_document_end</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_document_end" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_document_root">
+<span class="sig-name descname"><span class="pre">expect_document_root</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_document_root" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_document_start">
+<span class="sig-name descname"><span class="pre">expect_document_start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">first</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_document_start" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_first_block_mapping_key">
+<span class="sig-name descname"><span class="pre">expect_first_block_mapping_key</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_first_block_mapping_key" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_first_block_sequence_item">
+<span class="sig-name descname"><span class="pre">expect_first_block_sequence_item</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_first_block_sequence_item" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_first_document_start">
+<span class="sig-name descname"><span class="pre">expect_first_document_start</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_first_document_start" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_first_flow_mapping_key">
+<span class="sig-name descname"><span class="pre">expect_first_flow_mapping_key</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_first_flow_mapping_key" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_first_flow_sequence_item">
+<span class="sig-name descname"><span class="pre">expect_first_flow_sequence_item</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_first_flow_sequence_item" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_flow_mapping">
+<span class="sig-name descname"><span class="pre">expect_flow_mapping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_mapping" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_flow_mapping_key">
+<span class="sig-name descname"><span class="pre">expect_flow_mapping_key</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_mapping_key" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_flow_mapping_simple_value">
+<span class="sig-name descname"><span class="pre">expect_flow_mapping_simple_value</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_mapping_simple_value" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_flow_mapping_value">
+<span class="sig-name descname"><span class="pre">expect_flow_mapping_value</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_mapping_value" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_flow_sequence">
+<span class="sig-name descname"><span class="pre">expect_flow_sequence</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_sequence" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_flow_sequence_item">
+<span class="sig-name descname"><span class="pre">expect_flow_sequence_item</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_sequence_item" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_node">
+<span class="sig-name descname"><span class="pre">expect_node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sequence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapping</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">simple_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_node" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_nothing">
+<span class="sig-name descname"><span class="pre">expect_nothing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_nothing" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_scalar">
+<span class="sig-name descname"><span class="pre">expect_scalar</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_scalar" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.expect_stream_start">
+<span class="sig-name descname"><span class="pre">expect_stream_start</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_stream_start" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.flush_stream">
+<span class="sig-name descname"><span class="pre">flush_stream</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.flush_stream" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.generate_anchor">
+<span class="sig-name descname"><span class="pre">generate_anchor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.generate_anchor" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.increase_indent">
+<span class="sig-name descname"><span class="pre">increase_indent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">flow</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indentless</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.increase_indent" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.inf_value">
+<span class="sig-name descname"><span class="pre">inf_value</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">inf</span></span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.inf_value" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.need_events">
+<span class="sig-name descname"><span class="pre">need_events</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.need_events" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.need_more_events">
+<span class="sig-name descname"><span class="pre">need_more_events</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.need_more_events" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.open">
+<span class="sig-name descname"><span class="pre">open</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.open" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.prepare_anchor">
+<span class="sig-name descname"><span class="pre">prepare_anchor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">anchor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.prepare_anchor" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.prepare_tag">
+<span class="sig-name descname"><span class="pre">prepare_tag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.prepare_tag" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.prepare_tag_handle">
+<span class="sig-name descname"><span class="pre">prepare_tag_handle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">handle</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.prepare_tag_handle" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.prepare_tag_prefix">
+<span class="sig-name descname"><span class="pre">prepare_tag_prefix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.prepare_tag_prefix" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.prepare_version">
+<span class="sig-name descname"><span class="pre">prepare_version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">version</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.prepare_version" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.process_anchor">
+<span class="sig-name descname"><span class="pre">process_anchor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indicator</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.process_anchor" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.process_scalar">
+<span class="sig-name descname"><span class="pre">process_scalar</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.process_scalar" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.process_tag">
+<span class="sig-name descname"><span class="pre">process_tag</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.process_tag" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent">
+<span class="sig-name descname"><span class="pre">represent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_binary">
+<span class="sig-name descname"><span class="pre">represent_binary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_binary" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_bool">
+<span class="sig-name descname"><span class="pre">represent_bool</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_bool" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_data">
+<span class="sig-name descname"><span class="pre">represent_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_data" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_date">
+<span class="sig-name descname"><span class="pre">represent_date</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_date" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_datetime">
+<span class="sig-name descname"><span class="pre">represent_datetime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_datetime" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_dict">
+<span class="sig-name descname"><span class="pre">represent_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_dict" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_float">
+<span class="sig-name descname"><span class="pre">represent_float</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_float" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_int">
+<span class="sig-name descname"><span class="pre">represent_int</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_int" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_list">
+<span class="sig-name descname"><span class="pre">represent_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_list" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_mapping">
+<span class="sig-name descname"><span class="pre">represent_mapping</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapping</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flow_style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_mapping" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_none">
+<span class="sig-name descname"><span class="pre">represent_none</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_none" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_scalar">
+<span class="sig-name descname"><span class="pre">represent_scalar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_scalar" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_sequence">
+<span class="sig-name descname"><span class="pre">represent_sequence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sequence</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flow_style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_sequence" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_set">
+<span class="sig-name descname"><span class="pre">represent_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_set" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_str">
+<span class="sig-name descname"><span class="pre">represent_str</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_str" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_undefined">
+<span class="sig-name descname"><span class="pre">represent_undefined</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_undefined" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.represent_yaml_object">
+<span class="sig-name descname"><span class="pre">represent_yaml_object</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flow_style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_yaml_object" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.resolve">
+<span class="sig-name descname"><span class="pre">resolve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">implicit</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.resolve" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.serialize">
+<span class="sig-name descname"><span class="pre">serialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.serialize" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.serialize_node">
+<span class="sig-name descname"><span class="pre">serialize_node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.serialize_node" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.write_double_quoted">
+<span class="sig-name descname"><span class="pre">write_double_quoted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">split</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.write_double_quoted" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.write_folded">
+<span class="sig-name descname"><span class="pre">write_folded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.write_folded" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.write_indent">
+<span class="sig-name descname"><span class="pre">write_indent</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.write_indent" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.write_indicator">
+<span class="sig-name descname"><span class="pre">write_indicator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indicator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">need_whitespace</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">whitespace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indention</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.write_indicator" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.write_line_break">
+<span class="sig-name descname"><span class="pre">write_line_break</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.write_line_break" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.write_literal">
+<span class="sig-name descname"><span class="pre">write_literal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.write_literal" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.write_plain">
+<span class="sig-name descname"><span class="pre">write_plain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">split</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.write_plain" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.write_single_quoted">
+<span class="sig-name descname"><span class="pre">write_single_quoted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">split</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.write_single_quoted" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.write_stream_end">
+<span class="sig-name descname"><span class="pre">write_stream_end</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.write_stream_end" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.write_stream_start">
+<span class="sig-name descname"><span class="pre">write_stream_start</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.write_stream_start" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.write_tag_directive">
+<span class="sig-name descname"><span class="pre">write_tag_directive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">handle_text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix_text</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.write_tag_directive" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.write_version_directive">
+<span class="sig-name descname"><span class="pre">write_version_directive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">version_text</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.write_version_directive" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.yaml_implicit_resolvers">
+<span class="sig-name descname"><span class="pre">yaml_implicit_resolvers</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'':</span> <span class="pre">[('tag:yaml.org,2002:null',</span> <span class="pre">re.compile('^(?:</span> <span class="pre">~\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|null|Null|NULL\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|</span> <span class="pre">)$',</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'!':</span> <span class="pre">[('tag:yaml.org,2002:yaml',</span> <span class="pre">re.compile('^(?:!|&amp;|\\*)$'))],</span> <span class="pre">'&amp;':</span> <span class="pre">[('tag:yaml.org,2002:yaml',</span> <span class="pre">re.compile('^(?:!|&amp;|\\*)$'))],</span> <span class="pre">'*':</span> <span class="pre">[('tag:yaml.org,2002:yaml',</span> <span class="pre">re.compile('^(?:!|&amp;|\\*)$'))],</span> <span class="pre">'+':</span> <span class="pre">[('tag:yaml.org,2002:float',</span> <span class="pre">re.compile('^(?:[-+]?(?:[0-9][0-9_]*)\\.[0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|\\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\\.[0-9_]*\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">,</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:int',</span> <span class="pre">re.compile('^(?:[-+]?0b[0-1_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0[0-7_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?(?:0|[1-9][0-9_]*)\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0x[0-9a-fA-F_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[1-9][0-9_]*(?::[0-5]?[0-9]),</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'-':</span> <span class="pre">[('tag:yaml.org,2002:float',</span> <span class="pre">re.compile('^(?:[-+]?(?:[0-9][0-9_]*)\\.[0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|\\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\\.[0-9_]*\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">,</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:int',</span> <span class="pre">re.compile('^(?:[-+]?0b[0-1_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0[0-7_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?(?:0|[1-9][0-9_]*)\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0x[0-9a-fA-F_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[1-9][0-9_]*(?::[0-5]?[0-9]),</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'.':</span> <span class="pre">[('tag:yaml.org,2002:float',</span> <span class="pre">re.compile('^(?:[-+]?(?:[0-9][0-9_]*)\\.[0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|\\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\\.[0-9_]*\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">,</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'0':</span> <span class="pre">[('tag:yaml.org,2002:float',</span> <span class="pre">re.compile('^(?:[-+]?(?:[0-9][0-9_]*)\\.[0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|\\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\\.[0-9_]*\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">,</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:int',</span> <span class="pre">re.compile('^(?:[-+]?0b[0-1_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0[0-7_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?(?:0|[1-9][0-9_]*)\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0x[0-9a-fA-F_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[1-9][0-9_]*(?::[0-5]?[0-9]),</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:timestamp',</span> <span class="pre">re.compile('^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[0-9][0-9][0-9][0-9]</span> <span class="pre">-[0-9][0-9]?</span> <span class="pre">-[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">(?:[Tt]|[</span> <span class="pre">\\t]+)[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">:[0-9][0-9],</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'1':</span> <span class="pre">[('tag:yaml.org,2002:float',</span> <span class="pre">re.compile('^(?:[-+]?(?:[0-9][0-9_]*)\\.[0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|\\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\\.[0-9_]*\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">,</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:int',</span> <span class="pre">re.compile('^(?:[-+]?0b[0-1_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0[0-7_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?(?:0|[1-9][0-9_]*)\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0x[0-9a-fA-F_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[1-9][0-9_]*(?::[0-5]?[0-9]),</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:timestamp',</span> <span class="pre">re.compile('^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[0-9][0-9][0-9][0-9]</span> <span class="pre">-[0-9][0-9]?</span> <span class="pre">-[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">(?:[Tt]|[</span> <span class="pre">\\t]+)[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">:[0-9][0-9],</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'2':</span> <span class="pre">[('tag:yaml.org,2002:float',</span> <span class="pre">re.compile('^(?:[-+]?(?:[0-9][0-9_]*)\\.[0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|\\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\\.[0-9_]*\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">,</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:int',</span> <span class="pre">re.compile('^(?:[-+]?0b[0-1_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0[0-7_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?(?:0|[1-9][0-9_]*)\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0x[0-9a-fA-F_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[1-9][0-9_]*(?::[0-5]?[0-9]),</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:timestamp',</span> <span class="pre">re.compile('^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[0-9][0-9][0-9][0-9]</span> <span class="pre">-[0-9][0-9]?</span> <span class="pre">-[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">(?:[Tt]|[</span> <span class="pre">\\t]+)[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">:[0-9][0-9],</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'3':</span> <span class="pre">[('tag:yaml.org,2002:float',</span> <span class="pre">re.compile('^(?:[-+]?(?:[0-9][0-9_]*)\\.[0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|\\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\\.[0-9_]*\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">,</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:int',</span> <span class="pre">re.compile('^(?:[-+]?0b[0-1_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0[0-7_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?(?:0|[1-9][0-9_]*)\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0x[0-9a-fA-F_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[1-9][0-9_]*(?::[0-5]?[0-9]),</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:timestamp',</span> <span class="pre">re.compile('^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[0-9][0-9][0-9][0-9]</span> <span class="pre">-[0-9][0-9]?</span> <span class="pre">-[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">(?:[Tt]|[</span> <span class="pre">\\t]+)[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">:[0-9][0-9],</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'4':</span> <span class="pre">[('tag:yaml.org,2002:float',</span> <span class="pre">re.compile('^(?:[-+]?(?:[0-9][0-9_]*)\\.[0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|\\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\\.[0-9_]*\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">,</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:int',</span> <span class="pre">re.compile('^(?:[-+]?0b[0-1_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0[0-7_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?(?:0|[1-9][0-9_]*)\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0x[0-9a-fA-F_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[1-9][0-9_]*(?::[0-5]?[0-9]),</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:timestamp',</span> <span class="pre">re.compile('^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[0-9][0-9][0-9][0-9]</span> <span class="pre">-[0-9][0-9]?</span> <span class="pre">-[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">(?:[Tt]|[</span> <span class="pre">\\t]+)[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">:[0-9][0-9],</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'5':</span> <span class="pre">[('tag:yaml.org,2002:float',</span> <span class="pre">re.compile('^(?:[-+]?(?:[0-9][0-9_]*)\\.[0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|\\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\\.[0-9_]*\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">,</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:int',</span> <span class="pre">re.compile('^(?:[-+]?0b[0-1_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0[0-7_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?(?:0|[1-9][0-9_]*)\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0x[0-9a-fA-F_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[1-9][0-9_]*(?::[0-5]?[0-9]),</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:timestamp',</span> <span class="pre">re.compile('^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[0-9][0-9][0-9][0-9]</span> <span class="pre">-[0-9][0-9]?</span> <span class="pre">-[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">(?:[Tt]|[</span> <span class="pre">\\t]+)[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">:[0-9][0-9],</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'6':</span> <span class="pre">[('tag:yaml.org,2002:float',</span> <span class="pre">re.compile('^(?:[-+]?(?:[0-9][0-9_]*)\\.[0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|\\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\\.[0-9_]*\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">,</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:int',</span> <span class="pre">re.compile('^(?:[-+]?0b[0-1_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0[0-7_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?(?:0|[1-9][0-9_]*)\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0x[0-9a-fA-F_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[1-9][0-9_]*(?::[0-5]?[0-9]),</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:timestamp',</span> <span class="pre">re.compile('^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[0-9][0-9][0-9][0-9]</span> <span class="pre">-[0-9][0-9]?</span> <span class="pre">-[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">(?:[Tt]|[</span> <span class="pre">\\t]+)[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">:[0-9][0-9],</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'7':</span> <span class="pre">[('tag:yaml.org,2002:float',</span> <span class="pre">re.compile('^(?:[-+]?(?:[0-9][0-9_]*)\\.[0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|\\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\\.[0-9_]*\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">,</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:int',</span> <span class="pre">re.compile('^(?:[-+]?0b[0-1_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0[0-7_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?(?:0|[1-9][0-9_]*)\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0x[0-9a-fA-F_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[1-9][0-9_]*(?::[0-5]?[0-9]),</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:timestamp',</span> <span class="pre">re.compile('^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[0-9][0-9][0-9][0-9]</span> <span class="pre">-[0-9][0-9]?</span> <span class="pre">-[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">(?:[Tt]|[</span> <span class="pre">\\t]+)[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">:[0-9][0-9],</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'8':</span> <span class="pre">[('tag:yaml.org,2002:float',</span> <span class="pre">re.compile('^(?:[-+]?(?:[0-9][0-9_]*)\\.[0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|\\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\\.[0-9_]*\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">,</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:int',</span> <span class="pre">re.compile('^(?:[-+]?0b[0-1_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0[0-7_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?(?:0|[1-9][0-9_]*)\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0x[0-9a-fA-F_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[1-9][0-9_]*(?::[0-5]?[0-9]),</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:timestamp',</span> <span class="pre">re.compile('^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[0-9][0-9][0-9][0-9]</span> <span class="pre">-[0-9][0-9]?</span> <span class="pre">-[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">(?:[Tt]|[</span> <span class="pre">\\t]+)[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">:[0-9][0-9],</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'9':</span> <span class="pre">[('tag:yaml.org,2002:float',</span> <span class="pre">re.compile('^(?:[-+]?(?:[0-9][0-9_]*)\\.[0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|\\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\\.[0-9_]*\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">,</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:int',</span> <span class="pre">re.compile('^(?:[-+]?0b[0-1_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0[0-7_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?(?:0|[1-9][0-9_]*)\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?0x[0-9a-fA-F_]+\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[-+]?[1-9][0-9_]*(?::[0-5]?[0-9]),</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:timestamp',</span> <span class="pre">re.compile('^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|[0-9][0-9][0-9][0-9]</span> <span class="pre">-[0-9][0-9]?</span> <span class="pre">-[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">(?:[Tt]|[</span> <span class="pre">\\t]+)[0-9][0-9]?\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">:[0-9][0-9],</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'&lt;':</span> <span class="pre">[('tag:yaml.org,2002:merge',</span> <span class="pre">re.compile('^(?:&lt;&lt;)$'))],</span> <span class="pre">'=':</span> <span class="pre">[('tag:yaml.org,2002:value',</span> <span class="pre">re.compile('^(?:=)$'))],</span> <span class="pre">'F':</span> <span class="pre">[('tag:yaml.org,2002:bool',</span> <span class="pre">re.compile('^(?:yes|Yes|YES|no|No|NO\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|true|True|TRUE|false|False|FALSE\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|on|On|ON|off|Off|OFF)$',</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'N':</span> <span class="pre">[('tag:yaml.org,2002:bool',</span> <span class="pre">re.compile('^(?:yes|Yes|YES|no|No|NO\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|true|True|TRUE|false|False|FALSE\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|on|On|ON|off|Off|OFF)$',</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:null',</span> <span class="pre">re.compile('^(?:</span> <span class="pre">~\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|null|Null|NULL\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|</span> <span class="pre">)$',</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'O':</span> <span class="pre">[('tag:yaml.org,2002:bool',</span> <span class="pre">re.compile('^(?:yes|Yes|YES|no|No|NO\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|true|True|TRUE|false|False|FALSE\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|on|On|ON|off|Off|OFF)$',</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'T':</span> <span class="pre">[('tag:yaml.org,2002:bool',</span> <span class="pre">re.compile('^(?:yes|Yes|YES|no|No|NO\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|true|True|TRUE|false|False|FALSE\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|on|On|ON|off|Off|OFF)$',</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'Y':</span> <span class="pre">[('tag:yaml.org,2002:bool',</span> <span class="pre">re.compile('^(?:yes|Yes|YES|no|No|NO\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|true|True|TRUE|false|False|FALSE\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|on|On|ON|off|Off|OFF)$',</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'f':</span> <span class="pre">[('tag:yaml.org,2002:bool',</span> <span class="pre">re.compile('^(?:yes|Yes|YES|no|No|NO\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|true|True|TRUE|false|False|FALSE\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|on|On|ON|off|Off|OFF)$',</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'n':</span> <span class="pre">[('tag:yaml.org,2002:bool',</span> <span class="pre">re.compile('^(?:yes|Yes|YES|no|No|NO\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|true|True|TRUE|false|False|FALSE\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|on|On|ON|off|Off|OFF)$',</span> <span class="pre">re.VERBOSE)),</span> <span class="pre">('tag:yaml.org,2002:null',</span> <span class="pre">re.compile('^(?:</span> <span class="pre">~\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|null|Null|NULL\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|</span> <span class="pre">)$',</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'o':</span> <span class="pre">[('tag:yaml.org,2002:bool',</span> <span class="pre">re.compile('^(?:yes|Yes|YES|no|No|NO\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|true|True|TRUE|false|False|FALSE\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|on|On|ON|off|Off|OFF)$',</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'t':</span> <span class="pre">[('tag:yaml.org,2002:bool',</span> <span class="pre">re.compile('^(?:yes|Yes|YES|no|No|NO\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|true|True|TRUE|false|False|FALSE\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|on|On|ON|off|Off|OFF)$',</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'y':</span> <span class="pre">[('tag:yaml.org,2002:bool',</span> <span class="pre">re.compile('^(?:yes|Yes|YES|no|No|NO\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|true|True|TRUE|false|False|FALSE\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|on|On|ON|off|Off|OFF)$',</span> <span class="pre">re.VERBOSE))],</span> <span class="pre">'~':</span> <span class="pre">[('tag:yaml.org,2002:null',</span> <span class="pre">re.compile('^(?:</span> <span class="pre">~\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|null|Null|NULL\n</span>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">|</span> <span class="pre">)$',</span> <span class="pre">re.VERBOSE))]}</span></span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.yaml_implicit_resolvers" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.yaml_multi_representers">
+<span class="sig-name descname"><span class="pre">yaml_multi_representers</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.yaml_multi_representers" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.yaml_path_resolvers">
+<span class="sig-name descname"><span class="pre">yaml_path_resolvers</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.yaml_path_resolvers" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.ExplicitDumper.yaml_representers">
+<span class="sig-name descname"><span class="pre">yaml_representers</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{&lt;class</span> <span class="pre">'NoneType'&gt;:</span> <span class="pre">&lt;function</span> <span class="pre">SafeRepresenter.represent_none&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'bool'&gt;:</span> <span class="pre">&lt;function</span> <span class="pre">SafeRepresenter.represent_bool&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'bytes'&gt;:</span> <span class="pre">&lt;function</span> <span class="pre">SafeRepresenter.represent_binary&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'datetime.date'&gt;:</span> <span class="pre">&lt;function</span> <span class="pre">SafeRepresenter.represent_date&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'datetime.datetime'&gt;:</span> <span class="pre">&lt;function</span> <span class="pre">SafeRepresenter.represent_datetime&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'dict'&gt;:</span> <span class="pre">&lt;function</span> <span class="pre">SafeRepresenter.represent_dict&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'float'&gt;:</span> <span class="pre">&lt;function</span> <span class="pre">SafeRepresenter.represent_float&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'int'&gt;:</span> <span class="pre">&lt;function</span> <span class="pre">SafeRepresenter.represent_int&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'list'&gt;:</span> <span class="pre">&lt;function</span> <span class="pre">SafeRepresenter.represent_list&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'set'&gt;:</span> <span class="pre">&lt;function</span> <span class="pre">SafeRepresenter.represent_set&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'str'&gt;:</span> <span class="pre">&lt;function</span> <span class="pre">SafeRepresenter.represent_str&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'tuple'&gt;:</span> <span class="pre">&lt;function</span> <span class="pre">SafeRepresenter.represent_list&gt;,</span> <span class="pre">None:</span> <span class="pre">&lt;function</span> <span class="pre">SafeRepresenter.represent_undefined&gt;}</span></span><a class="headerlink" href="#floripy.file_formats.yamlio.ExplicitDumper.yaml_representers" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.read">
+<span class="sig-prename descclassname"><span class="pre">floripy.file_formats.yamlio.</span></span><span class="sig-name descname"><span class="pre">read</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fn</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/yamlio.html#read"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.yamlio.read" title="Link to this definition">#</a></dt>
+<dd><p>Reads an yaml file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>yamldict</strong><span class="classifier">dict</span></dt><dd><p>Dict containing the contents of the yaml file.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.write">
+<span class="sig-prename descclassname"><span class="pre">floripy.file_formats.yamlio.</span></span><span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">yamldict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fn</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/yamlio.html#write"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.yamlio.write" title="Link to this definition">#</a></dt>
+<dd><p>Writes to a yaml file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>yamldict</strong><span class="classifier">dict</span></dt><dd><p>Dict to be written.</p>
+</dd>
+<dt><strong>fn</strong><span class="classifier">string</span></dt><dd><p>Name of the file to which the dict <cite>yamldict</cite> will be written.</p>
+</dd>
+<dt><strong>kwargs: default_flow_style, indent</strong></dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.append">
+<span class="sig-prename descclassname"><span class="pre">floripy.file_formats.yamlio.</span></span><span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">yamldict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_flow_style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/yamlio.html#append"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.yamlio.append" title="Link to this definition">#</a></dt>
+<dd><p>Appends to an yaml file. If the yaml file does not exist, it is created.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.file_formats.yamlio.read_series">
+<span class="sig-prename descclassname"><span class="pre">floripy.file_formats.yamlio.</span></span><span class="sig-name descname"><span class="pre">read_series</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fn</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/file_formats/yamlio.html#read_series"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.file_formats.yamlio.read_series" title="Link to this definition">#</a></dt>
+<dd><p>This is a generator object returning each YAML document. It will exhaust
+when there are no more documents to read. This is useful for reading a
+series of yaml documents contained in a single file.</p>
+</dd></dl>
+
+</section>
+<section id="module-floripy.file_formats">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-floripy.file_formats" title="Link to this heading">#</a></h2>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="floripy.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">floripy package</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="floripy.flowfield.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">floripy.flowfield package</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#submodules">Submodules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-floripy.file_formats.plyfile">floripy.file_formats.plyfile module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.make2d"><code class="docutils literal notranslate"><span class="pre">make2d()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyParseError"><code class="docutils literal notranslate"><span class="pre">PlyParseError</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyParseError.add_note"><code class="docutils literal notranslate"><span class="pre">add_note()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyParseError.args"><code class="docutils literal notranslate"><span class="pre">args</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyParseError.with_traceback"><code class="docutils literal notranslate"><span class="pre">with_traceback()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyData"><code class="docutils literal notranslate"><span class="pre">PlyData</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyData.elements"><code class="docutils literal notranslate"><span class="pre">elements</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyData.byte_order"><code class="docutils literal notranslate"><span class="pre">byte_order</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyData.read"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyData.write"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyData.header"><code class="docutils literal notranslate"><span class="pre">header</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyElement"><code class="docutils literal notranslate"><span class="pre">PlyElement</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyElement.count"><code class="docutils literal notranslate"><span class="pre">count</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyElement.data"><code class="docutils literal notranslate"><span class="pre">data</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyElement.properties"><code class="docutils literal notranslate"><span class="pre">properties</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyElement.ply_property"><code class="docutils literal notranslate"><span class="pre">ply_property()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyElement.name"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyElement.dtype"><code class="docutils literal notranslate"><span class="pre">dtype()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyElement.describe"><code class="docutils literal notranslate"><span class="pre">describe()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyElement.header"><code class="docutils literal notranslate"><span class="pre">header</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyProperty"><code class="docutils literal notranslate"><span class="pre">PlyProperty</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyProperty.val_dtype"><code class="docutils literal notranslate"><span class="pre">val_dtype</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyProperty.name"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyProperty.dtype"><code class="docutils literal notranslate"><span class="pre">dtype()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyListProperty"><code class="docutils literal notranslate"><span class="pre">PlyListProperty</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyListProperty.len_dtype"><code class="docutils literal notranslate"><span class="pre">len_dtype</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyListProperty.dtype"><code class="docutils literal notranslate"><span class="pre">dtype()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyListProperty.list_dtype"><code class="docutils literal notranslate"><span class="pre">list_dtype()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyListProperty.name"><code class="docutils literal notranslate"><span class="pre">name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.plyfile.PlyListProperty.val_dtype"><code class="docutils literal notranslate"><span class="pre">val_dtype</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-floripy.file_formats.yamlio">floripy.file_formats.yamlio module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper"><code class="docutils literal notranslate"><span class="pre">ExplicitDumper</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.ignore_aliases"><code class="docutils literal notranslate"><span class="pre">ignore_aliases()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.ANCHOR_TEMPLATE"><code class="docutils literal notranslate"><span class="pre">ANCHOR_TEMPLATE</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.DEFAULT_MAPPING_TAG"><code class="docutils literal notranslate"><span class="pre">DEFAULT_MAPPING_TAG</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.DEFAULT_SCALAR_TAG"><code class="docutils literal notranslate"><span class="pre">DEFAULT_SCALAR_TAG</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.DEFAULT_SEQUENCE_TAG"><code class="docutils literal notranslate"><span class="pre">DEFAULT_SEQUENCE_TAG</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.DEFAULT_TAG_PREFIXES"><code class="docutils literal notranslate"><span class="pre">DEFAULT_TAG_PREFIXES</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.ESCAPE_REPLACEMENTS"><code class="docutils literal notranslate"><span class="pre">ESCAPE_REPLACEMENTS</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.add_implicit_resolver"><code class="docutils literal notranslate"><span class="pre">add_implicit_resolver()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.add_multi_representer"><code class="docutils literal notranslate"><span class="pre">add_multi_representer()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.add_path_resolver"><code class="docutils literal notranslate"><span class="pre">add_path_resolver()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.add_representer"><code class="docutils literal notranslate"><span class="pre">add_representer()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.analyze_scalar"><code class="docutils literal notranslate"><span class="pre">analyze_scalar()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.anchor_node"><code class="docutils literal notranslate"><span class="pre">anchor_node()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.ascend_resolver"><code class="docutils literal notranslate"><span class="pre">ascend_resolver()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.check_empty_document"><code class="docutils literal notranslate"><span class="pre">check_empty_document()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.check_empty_mapping"><code class="docutils literal notranslate"><span class="pre">check_empty_mapping()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.check_empty_sequence"><code class="docutils literal notranslate"><span class="pre">check_empty_sequence()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.check_resolver_prefix"><code class="docutils literal notranslate"><span class="pre">check_resolver_prefix()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.check_simple_key"><code class="docutils literal notranslate"><span class="pre">check_simple_key()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.choose_scalar_style"><code class="docutils literal notranslate"><span class="pre">choose_scalar_style()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.close"><code class="docutils literal notranslate"><span class="pre">close()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.descend_resolver"><code class="docutils literal notranslate"><span class="pre">descend_resolver()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.determine_block_hints"><code class="docutils literal notranslate"><span class="pre">determine_block_hints()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.dispose"><code class="docutils literal notranslate"><span class="pre">dispose()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.emit"><code class="docutils literal notranslate"><span class="pre">emit()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_alias"><code class="docutils literal notranslate"><span class="pre">expect_alias()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_block_mapping"><code class="docutils literal notranslate"><span class="pre">expect_block_mapping()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_block_mapping_key"><code class="docutils literal notranslate"><span class="pre">expect_block_mapping_key()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_block_mapping_simple_value"><code class="docutils literal notranslate"><span class="pre">expect_block_mapping_simple_value()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_block_mapping_value"><code class="docutils literal notranslate"><span class="pre">expect_block_mapping_value()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_block_sequence"><code class="docutils literal notranslate"><span class="pre">expect_block_sequence()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_block_sequence_item"><code class="docutils literal notranslate"><span class="pre">expect_block_sequence_item()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_document_end"><code class="docutils literal notranslate"><span class="pre">expect_document_end()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_document_root"><code class="docutils literal notranslate"><span class="pre">expect_document_root()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_document_start"><code class="docutils literal notranslate"><span class="pre">expect_document_start()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_first_block_mapping_key"><code class="docutils literal notranslate"><span class="pre">expect_first_block_mapping_key()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_first_block_sequence_item"><code class="docutils literal notranslate"><span class="pre">expect_first_block_sequence_item()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_first_document_start"><code class="docutils literal notranslate"><span class="pre">expect_first_document_start()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_first_flow_mapping_key"><code class="docutils literal notranslate"><span class="pre">expect_first_flow_mapping_key()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_first_flow_sequence_item"><code class="docutils literal notranslate"><span class="pre">expect_first_flow_sequence_item()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_mapping"><code class="docutils literal notranslate"><span class="pre">expect_flow_mapping()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_mapping_key"><code class="docutils literal notranslate"><span class="pre">expect_flow_mapping_key()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_mapping_simple_value"><code class="docutils literal notranslate"><span class="pre">expect_flow_mapping_simple_value()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_mapping_value"><code class="docutils literal notranslate"><span class="pre">expect_flow_mapping_value()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_sequence"><code class="docutils literal notranslate"><span class="pre">expect_flow_sequence()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_flow_sequence_item"><code class="docutils literal notranslate"><span class="pre">expect_flow_sequence_item()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_node"><code class="docutils literal notranslate"><span class="pre">expect_node()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_nothing"><code class="docutils literal notranslate"><span class="pre">expect_nothing()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_scalar"><code class="docutils literal notranslate"><span class="pre">expect_scalar()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.expect_stream_start"><code class="docutils literal notranslate"><span class="pre">expect_stream_start()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.flush_stream"><code class="docutils literal notranslate"><span class="pre">flush_stream()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.generate_anchor"><code class="docutils literal notranslate"><span class="pre">generate_anchor()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.increase_indent"><code class="docutils literal notranslate"><span class="pre">increase_indent()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.inf_value"><code class="docutils literal notranslate"><span class="pre">inf_value</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.need_events"><code class="docutils literal notranslate"><span class="pre">need_events()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.need_more_events"><code class="docutils literal notranslate"><span class="pre">need_more_events()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.open"><code class="docutils literal notranslate"><span class="pre">open()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.prepare_anchor"><code class="docutils literal notranslate"><span class="pre">prepare_anchor()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.prepare_tag"><code class="docutils literal notranslate"><span class="pre">prepare_tag()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.prepare_tag_handle"><code class="docutils literal notranslate"><span class="pre">prepare_tag_handle()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.prepare_tag_prefix"><code class="docutils literal notranslate"><span class="pre">prepare_tag_prefix()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.prepare_version"><code class="docutils literal notranslate"><span class="pre">prepare_version()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.process_anchor"><code class="docutils literal notranslate"><span class="pre">process_anchor()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.process_scalar"><code class="docutils literal notranslate"><span class="pre">process_scalar()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.process_tag"><code class="docutils literal notranslate"><span class="pre">process_tag()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent"><code class="docutils literal notranslate"><span class="pre">represent()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_binary"><code class="docutils literal notranslate"><span class="pre">represent_binary()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_bool"><code class="docutils literal notranslate"><span class="pre">represent_bool()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_data"><code class="docutils literal notranslate"><span class="pre">represent_data()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_date"><code class="docutils literal notranslate"><span class="pre">represent_date()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_datetime"><code class="docutils literal notranslate"><span class="pre">represent_datetime()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_dict"><code class="docutils literal notranslate"><span class="pre">represent_dict()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_float"><code class="docutils literal notranslate"><span class="pre">represent_float()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_int"><code class="docutils literal notranslate"><span class="pre">represent_int()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_list"><code class="docutils literal notranslate"><span class="pre">represent_list()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_mapping"><code class="docutils literal notranslate"><span class="pre">represent_mapping()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_none"><code class="docutils literal notranslate"><span class="pre">represent_none()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_scalar"><code class="docutils literal notranslate"><span class="pre">represent_scalar()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_sequence"><code class="docutils literal notranslate"><span class="pre">represent_sequence()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_set"><code class="docutils literal notranslate"><span class="pre">represent_set()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_str"><code class="docutils literal notranslate"><span class="pre">represent_str()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_undefined"><code class="docutils literal notranslate"><span class="pre">represent_undefined()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.represent_yaml_object"><code class="docutils literal notranslate"><span class="pre">represent_yaml_object()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.resolve"><code class="docutils literal notranslate"><span class="pre">resolve()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.serialize"><code class="docutils literal notranslate"><span class="pre">serialize()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.serialize_node"><code class="docutils literal notranslate"><span class="pre">serialize_node()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.write_double_quoted"><code class="docutils literal notranslate"><span class="pre">write_double_quoted()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.write_folded"><code class="docutils literal notranslate"><span class="pre">write_folded()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.write_indent"><code class="docutils literal notranslate"><span class="pre">write_indent()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.write_indicator"><code class="docutils literal notranslate"><span class="pre">write_indicator()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.write_line_break"><code class="docutils literal notranslate"><span class="pre">write_line_break()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.write_literal"><code class="docutils literal notranslate"><span class="pre">write_literal()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.write_plain"><code class="docutils literal notranslate"><span class="pre">write_plain()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.write_single_quoted"><code class="docutils literal notranslate"><span class="pre">write_single_quoted()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.write_stream_end"><code class="docutils literal notranslate"><span class="pre">write_stream_end()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.write_stream_start"><code class="docutils literal notranslate"><span class="pre">write_stream_start()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.write_tag_directive"><code class="docutils literal notranslate"><span class="pre">write_tag_directive()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.write_version_directive"><code class="docutils literal notranslate"><span class="pre">write_version_directive()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.yaml_implicit_resolvers"><code class="docutils literal notranslate"><span class="pre">yaml_implicit_resolvers</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.yaml_multi_representers"><code class="docutils literal notranslate"><span class="pre">yaml_multi_representers</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.yaml_path_resolvers"><code class="docutils literal notranslate"><span class="pre">yaml_path_resolvers</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.ExplicitDumper.yaml_representers"><code class="docutils literal notranslate"><span class="pre">yaml_representers</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.read"><code class="docutils literal notranslate"><span class="pre">read()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.write"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.append"><code class="docutils literal notranslate"><span class="pre">append()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.file_formats.yamlio.read_series"><code class="docutils literal notranslate"><span class="pre">read_series()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-floripy.file_formats">Module contents</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/floripy.file_formats.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017, Sarit Dutta.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

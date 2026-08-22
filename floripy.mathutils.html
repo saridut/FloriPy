@@ -1,0 +1,1358 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>floripy.mathutils package &#8212; floripy 0.2.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ceb86668" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=938c9ccc"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'floripy.mathutils';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="floripy.models package" href="floripy.models.html" />
+    <link rel="prev" title="floripy.hydrodynamics package" href="floripy.hydrodynamics.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">floripy 0.2.0 documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="floripy.html">
+    floripy package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="floripy.html">
+    floripy package
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="floripy.file_formats.html">floripy.file_formats package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="floripy.flowfield.html">floripy.flowfield package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="floripy.hydrodynamics.html">floripy.hydrodynamics package</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">floripy.mathutils package</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="floripy.models.html">floripy.models package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="floripy.models.ellipsoid.html">floripy.models.ellipsoid package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="floripy.models.miura_sheet.html">floripy.models.miura_sheet package</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="floripy.rbd.html">floripy.rbd package</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item"><nav class="sidebar-indices-items" aria-labelledby="pst-indices-navigation-heading-2">
+  <p id="pst-indices-navigation-heading-2" class="sidebar-indices-items__title" role="heading" aria-level="1">Indices</p>
+  <ul class="indices-link">
+        <li class="toctree-l1">
+          <a class="reference internal"
+             href="genindex.html"
+             accesskey="I">General Index</a>
+        </li>
+        <li class="toctree-l1">
+          <a class="reference internal" href="py-modindex.html">Python Module Index</a>
+        </li>
+  </ul>
+</nav></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="floripy.html" class="nav-link">floripy package</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">floripy.mathutils package</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="floripy-mathutils-package">
+<h1>floripy.mathutils package<a class="headerlink" href="#floripy-mathutils-package" title="Link to this heading">#</a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">#</a></h2>
+</section>
+<section id="module-floripy.mathutils.cholesky">
+<span id="floripy-mathutils-cholesky-module"></span><h2>floripy.mathutils.cholesky module<a class="headerlink" href="#module-floripy.mathutils.cholesky" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.cholesky.decomp_LTL">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.cholesky.</span></span><span class="sig-name descname"><span class="pre">decomp_LTL</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zero_upper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/cholesky.html#decomp_LTL"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.cholesky.decomp_LTL" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-floripy.mathutils.degree_4_angles">
+<span id="floripy-mathutils-degree-4-angles-module"></span><h2>floripy.mathutils.degree_4_angles module<a class="headerlink" href="#module-floripy.mathutils.degree_4_angles" title="Link to this heading">#</a></h2>
+</section>
+<section id="module-floripy.mathutils.eulang">
+<span id="floripy-mathutils-eulang-module"></span><h2>floripy.mathutils.eulang module<a class="headerlink" href="#module-floripy.mathutils.eulang" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.eulang.rotmat_euler">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.eulang.</span></span><span class="sig-name descname"><span class="pre">rotmat_euler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">euler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'XYZ'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/eulang.html#rotmat_euler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.eulang.rotmat_euler" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.eulang.factor_rotmat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.eulang.</span></span><span class="sig-name descname"><span class="pre">factor_rotmat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rotmat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'XYZ'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/eulang.html#factor_rotmat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.eulang.factor_rotmat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.eulang.rotmat_XYZ">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.eulang.</span></span><span class="sig-name descname"><span class="pre">rotmat_XYZ</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">psi</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/eulang.html#rotmat_XYZ"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.eulang.rotmat_XYZ" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.eulang.factor_rotmat_XYZ">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.eulang.</span></span><span class="sig-name descname"><span class="pre">factor_rotmat_XYZ</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rotmat</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/eulang.html#factor_rotmat_XYZ"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.eulang.factor_rotmat_XYZ" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.eulang.rotmat_XZY">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.eulang.</span></span><span class="sig-name descname"><span class="pre">rotmat_XZY</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">psi</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/eulang.html#rotmat_XZY"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.eulang.rotmat_XZY" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.eulang.factor_rotmat_XZY">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.eulang.</span></span><span class="sig-name descname"><span class="pre">factor_rotmat_XZY</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rotmat</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/eulang.html#factor_rotmat_XZY"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.eulang.factor_rotmat_XZY" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.eulang.rotmat_YXZ">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.eulang.</span></span><span class="sig-name descname"><span class="pre">rotmat_YXZ</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">psi</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/eulang.html#rotmat_YXZ"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.eulang.rotmat_YXZ" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.eulang.factor_rotmat_YXZ">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.eulang.</span></span><span class="sig-name descname"><span class="pre">factor_rotmat_YXZ</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rotmat</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/eulang.html#factor_rotmat_YXZ"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.eulang.factor_rotmat_YXZ" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.eulang.rotmat_YZX">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.eulang.</span></span><span class="sig-name descname"><span class="pre">rotmat_YZX</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">psi</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/eulang.html#rotmat_YZX"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.eulang.rotmat_YZX" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.eulang.factor_rotmat_YZX">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.eulang.</span></span><span class="sig-name descname"><span class="pre">factor_rotmat_YZX</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rotmat</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/eulang.html#factor_rotmat_YZX"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.eulang.factor_rotmat_YZX" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.eulang.rotmat_ZXY">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.eulang.</span></span><span class="sig-name descname"><span class="pre">rotmat_ZXY</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">psi</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/eulang.html#rotmat_ZXY"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.eulang.rotmat_ZXY" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.eulang.factor_rotmat_ZXY">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.eulang.</span></span><span class="sig-name descname"><span class="pre">factor_rotmat_ZXY</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rotmat</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/eulang.html#factor_rotmat_ZXY"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.eulang.factor_rotmat_ZXY" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.eulang.rotmat_ZYX">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.eulang.</span></span><span class="sig-name descname"><span class="pre">rotmat_ZYX</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">psi</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/eulang.html#rotmat_ZYX"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.eulang.rotmat_ZYX" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.eulang.factor_rotmat_ZYX">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.eulang.</span></span><span class="sig-name descname"><span class="pre">factor_rotmat_ZYX</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rotmat</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/eulang.html#factor_rotmat_ZYX"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.eulang.factor_rotmat_ZYX" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="floripy-mathutils-gauss-module">
+<h2>floripy.mathutils.gauss module<a class="headerlink" href="#floripy-mathutils-gauss-module" title="Link to this heading">#</a></h2>
+</section>
+<section id="module-floripy.mathutils.geometry">
+<span id="floripy-mathutils-geometry-module"></span><h2>floripy.mathutils.geometry module<a class="headerlink" href="#module-floripy.mathutils.geometry" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.geometry.get_sector_angles">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.geometry.</span></span><span class="sig-name descname"><span class="pre">get_sector_angles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vertices_xy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[0.0,</span> <span class="pre">0.0]</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/geometry.html#get_sector_angles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.geometry.get_sector_angles" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.geometry.get_degree4_dihedral_angles">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.geometry.</span></span><span class="sig-name descname"><span class="pre">get_degree4_dihedral_angles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sa</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/geometry.html#get_degree4_dihedral_angles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.geometry.get_degree4_dihedral_angles" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.geometry.get_dihedral_angle_between_polys">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.geometry.</span></span><span class="sig-name descname"><span class="pre">get_dihedral_angle_between_polys</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">poly1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poly2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edge</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/geometry.html#get_dihedral_angle_between_polys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.geometry.get_dihedral_angle_between_polys" title="Link to this definition">#</a></dt>
+<dd><p>Returns the dihedral angle between two polygons sharing an edge.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.geometry.polygon">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.geometry.</span></span><span class="sig-name descname"><span class="pre">polygon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vertices</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/geometry.html#polygon"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.geometry.polygon" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.geometry.fit_ellipse">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.geometry.</span></span><span class="sig-name descname"><span class="pre">fit_ellipse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vertices</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/geometry.html#fit_ellipse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.geometry.fit_ellipse" title="Link to this definition">#</a></dt>
+<dd><p>Fits an ellipse to a parallelogram.</p>
+</dd></dl>
+
+</section>
+<section id="module-floripy.mathutils.gram">
+<span id="floripy-mathutils-gram-module"></span><h2>floripy.mathutils.gram module<a class="headerlink" href="#module-floripy.mathutils.gram" title="Link to this heading">#</a></h2>
+<p>This module contains routines to perform Gram-Schmidt orthonormalization on
+a sequence of vectors.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.gram.gso">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.gram.</span></span><span class="sig-name descname"><span class="pre">gso</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/gram.html#gso"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.gram.gso" title="Link to this definition">#</a></dt>
+<dd><p>Performs Gram-Schmidt orthonormalization on a sequence of vectors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>A</strong><span class="classifier">ndarray</span></dt><dd><p>(M x N) ndarray with M &lt;= N. The rows of A contain the sequence of
+vectors.</p>
+</dd>
+<dt><strong>overwrite</strong><span class="classifier">bool, optional</span></dt><dd><p>If <cite>True</cite>, the matrix A is overwritten.</p>
+</dd>
+<dt><strong>out</strong><span class="classifier">ndarray, optional</span></dt><dd><p>(M x N) ndarray with M &lt;= N. The rows of <cite>out</cite> contain the sequence of
+orthonormal vectors. If <cite>overwrite = True</cite>, <cite>out</cite> is neglected.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>output</strong><span class="classifier">ndarray</span></dt><dd><p>(M x N) ndarray with M &lt;= N. The rows of <cite>out</cite> contain the sequence of
+orthonormal vectors.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>See Golub and Van Loan, Matrix Computations, 3rd edition, Section 5.2.8,
+Algorithm 5.2.5, p. 231.</p>
+</dd></dl>
+
+</section>
+<section id="module-floripy.mathutils.linalg">
+<span id="floripy-mathutils-linalg-module"></span><h2>floripy.mathutils.linalg module<a class="headerlink" href="#module-floripy.mathutils.linalg" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.linalg.unitized">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.linalg.</span></span><span class="sig-name descname"><span class="pre">unitized</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/linalg.html#unitized"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.linalg.unitized" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.linalg.unitize">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.linalg.</span></span><span class="sig-name descname"><span class="pre">unitize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/linalg.html#unitize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.linalg.unitize" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.linalg.is_unitized">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.linalg.</span></span><span class="sig-name descname"><span class="pre">is_unitized</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/linalg.html#is_unitized"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.linalg.is_unitized" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.linalg.perm_tensor">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.linalg.</span></span><span class="sig-name descname"><span class="pre">perm_tensor</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/linalg.html#perm_tensor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.linalg.perm_tensor" title="Link to this definition">#</a></dt>
+<dd><p>This function returns the permutation tensor.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.linalg.cross_mat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.linalg.</span></span><span class="sig-name descname"><span class="pre">cross_mat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/linalg.html#cross_mat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.linalg.cross_mat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.linalg.decomp_LTL">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.linalg.</span></span><span class="sig-name descname"><span class="pre">decomp_LTL</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zero_upper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/linalg.html#decomp_LTL"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.linalg.decomp_LTL" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="floripy-mathutils-realpoly-module">
+<h2>floripy.mathutils.realpoly module<a class="headerlink" href="#floripy-mathutils-realpoly-module" title="Link to this heading">#</a></h2>
+</section>
+<section id="module-floripy.mathutils.transform">
+<span id="floripy-mathutils-transform-module"></span><h2>floripy.mathutils.transform module<a class="headerlink" href="#module-floripy.mathutils.transform" title="Link to this heading">#</a></h2>
+<p>This module contains functions to convert Euler angles to Euler parameters and
+vice-versa. The Euler parameters are defined thus:</p>
+<blockquote>
+<div><p>ep0 = cos(theta/2)
+ep1 = n_1*sin(theta/2)
+ep2 = n_2*sin(theta/2)
+ep3 = n_3*sin(theta/2)
+where n_1, n_2, and n_3 are the three components of an unit vector.
+Look at <a class="reference external" href="https://pyrr.readthedocs.org/en/latest/index.html">https://pyrr.readthedocs.org/en/latest/index.html</a> if useful.</p>
+</div></blockquote>
+<p>All angles are in radians.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.perm_tensor">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">perm_tensor</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#perm_tensor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.perm_tensor" title="Link to this definition">#</a></dt>
+<dd><p>This function returns the permutation tensor.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.generate_eulerparam">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">generate_eulerparam</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#generate_eulerparam"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.generate_eulerparam" title="Link to this definition">#</a></dt>
+<dd><p>Generates a random set of Euler parameters.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.generate_axisangle">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">generate_axisangle</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#generate_axisangle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.generate_axisangle" title="Link to this definition">#</a></dt>
+<dd><p>Generates a random pair of axis-angle. The axis ia a random vector from
+the surface of a unit sphere. Algorithm from Allen &amp; Tildesley p. 349.
+Angle is a random number from [0.0, 2*pi).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.eulerparam2eulerangle">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">eulerparam2eulerangle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ep</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#eulerparam2eulerangle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.eulerparam2eulerangle" title="Link to this definition">#</a></dt>
+<dd><p>This function converts Euler Parameters to Euler Angles.
+Euler Angles represent 3-1-3 (z-x-z) rotation.
+See Eq(2.143) of DMS.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.axisangle2eulerparam">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">axisangle2eulerparam</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#axisangle2eulerparam"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.axisangle2eulerparam" title="Link to this definition">#</a></dt>
+<dd><p>Converts axis angle to Euler Parameters.
+Ref. Eq(2.10) of DMS.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.rotation_matrix2eulerangle">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">rotation_matrix2eulerangle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rotmat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body_fixed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#rotation_matrix2eulerangle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.rotation_matrix2eulerangle" title="Link to this definition">#</a></dt>
+<dd><dl class="simple">
+<dt>Ref: Dmitry Savransky and N. Jeremy Kasdin, An Efficient Method for</dt><dd><p>Extracting Euler Angles from Direction Cosine Matrices,
+<a class="reference external" href="http://spaceisbig.net/docs/findEulerAngs.pdf">http://spaceisbig.net/docs/findEulerAngs.pdf</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.rotation_matrix2eulerparam">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">rotation_matrix2eulerparam</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rotmat</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#rotation_matrix2eulerparam"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.rotation_matrix2eulerparam" title="Link to this definition">#</a></dt>
+<dd><p>Converts rotation matrix to Euler parameters.
+<a class="reference external" href="http://www.gamasutra.com/view/feature/131686/rotating_objects_using_quaternions.php">http://www.gamasutra.com/view/feature/131686/rotating_objects_using_quaternions.php</a></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.eulerparam2axisangle">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">eulerparam2axisangle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ep</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#eulerparam2axisangle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.eulerparam2axisangle" title="Link to this definition">#</a></dt>
+<dd><p>Converts Euler Parameters to axis angle.
+Ref. Invert Eq(2.10) of DMS.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.eulerangle2eulerparam">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">eulerangle2eulerparam</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ea</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'313'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fixed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'body'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#eulerangle2eulerparam"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.eulerangle2eulerparam" title="Link to this definition">#</a></dt>
+<dd><p>This function converts Euler Angles (3-1-3 or z-x-z rotation) to Euler
+parameters. See Eq(2.142) of DMS.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.any2eulerparam">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">any2eulerparam</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">orientation</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#any2eulerparam"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.any2eulerparam" title="Link to this definition">#</a></dt>
+<dd><p>orientation is a dict.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.shifter_decomp_E">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">shifter_decomp_E</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ep</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#shifter_decomp_E"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.shifter_decomp_E" title="Link to this definition">#</a></dt>
+<dd><p>Create the shifter decomposition matrices from the Euler parameters. These
+matrices are denoted by E and Ebar. See Eq(2.22) and (2.23) of DMS.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.shifter_decomp_Ebar">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">shifter_decomp_Ebar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ep</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#shifter_decomp_Ebar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.shifter_decomp_Ebar" title="Link to this definition">#</a></dt>
+<dd><p>Create the shifter decomposition matrices from the Euler parameters. These
+matrices are denoted by E and Ebar. See Eq(2.22) and (2.23) of DMS.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.shifter">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">shifter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ep</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#shifter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.shifter" title="Link to this definition">#</a></dt>
+<dd><p>Create the shifter matrix from the given Euler parameters.
+See Eq(2.14) of DMS.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.rotation_matrix">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">rotation_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#rotation_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.rotation_matrix" title="Link to this definition">#</a></dt>
+<dd><p>Returns the matrix describing the rotation about axis &lt;axis&gt; by
+angle &lt;angle&gt;.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.epdot2ang_vel_transform_mat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">epdot2ang_vel_transform_mat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ep</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#epdot2ang_vel_transform_mat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.epdot2ang_vel_transform_mat" title="Link to this definition">#</a></dt>
+<dd><p>Returns the matrix that transforms epdot to angular velocity vector.
+Ref: Eq(2.58) of DMS.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.epdot2ang_vel">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">epdot2ang_vel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ep</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epdot</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#epdot2ang_vel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.epdot2ang_vel" title="Link to this definition">#</a></dt>
+<dd><p>Returns the angular velocity vector from epdot.
+Ref: Eq(2.58) of DMS.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.ang_vel2epdot_transform_mat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">ang_vel2epdot_transform_mat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ep</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#ang_vel2epdot_transform_mat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.ang_vel2epdot_transform_mat" title="Link to this definition">#</a></dt>
+<dd><p>Returns the matrix that transforms epdot to angular velocity vector.
+Ref: Invert Eq(2.58) of DMS, using the fact that the sum of the squares of
+the Euler parameters is unity, and the resulting 4x4 matrix will be
+orthogonal. Hence the inverse is its transpose. Now throw away the last
+column as it multiples the 4th component of ang_vel (= 0). The factor of
+half appears as there is a factor of 2 in the pre-inverted equation.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.ang_vel2epdot">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">ang_vel2epdot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ep</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ang_vel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#ang_vel2epdot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.ang_vel2epdot" title="Link to this definition">#</a></dt>
+<dd><p>Returns epdot from the angular velocity vector.
+Ref: Invert Eq(2.58) of DMS. See the note in the docstring of
+the function ang_vel2epdot_transform_mat.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.ang_vel_mat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">ang_vel_mat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ang_vel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#ang_vel_mat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.ang_vel_mat" title="Link to this definition">#</a></dt>
+<dd><p>Depending on whether omega is global or local, Omega will be the global or
+local angular velocity matrix.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.shifter_dot">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">shifter_dot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ang_vel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#shifter_dot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.shifter_dot" title="Link to this definition">#</a></dt>
+<dd><p>S: shifter
+Angular velocity can be obtained from epdot if desired.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.cross_mat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">cross_mat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#cross_mat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.cross_mat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.dcm">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">dcm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">B</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#dcm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.dcm" title="Link to this definition">#</a></dt>
+<dd><p>C_ij = a_i . b_j. Gives the orientation of B frame w.r.t A frame.
+A and B are (3,3) matrices whose rows give the corresponding coordinate
+axis.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.dcm_to_euler_angles">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">dcm_to_euler_angles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[1,</span> <span class="pre">2,</span> <span class="pre">3]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#dcm_to_euler_angles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.dcm_to_euler_angles" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.transform.main">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.transform.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/transform.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.transform.main" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-floripy.mathutils.xform">
+<span id="floripy-mathutils-xform-module"></span><h2>floripy.mathutils.xform module<a class="headerlink" href="#module-floripy.mathutils.xform" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.fix_axis_angle">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">fix_axis_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#fix_axis_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.fix_axis_angle" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_rand_axis_angle">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_rand_axis_angle</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_rand_axis_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_rand_axis_angle" title="Link to this definition">#</a></dt>
+<dd><p>Generates a random pair of axis-angle. The axis is a random vector from
+the surface of a unit sphere. Algorithm from Allen &amp; Tildesley p. 349.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.axis_angle_to_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">axis_angle_to_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#axis_angle_to_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.axis_angle_to_quat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.axis_angle_to_euler">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">axis_angle_to_euler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'XYZ'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#axis_angle_to_euler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.axis_angle_to_euler" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.axis_angle_to_dcm">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">axis_angle_to_dcm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#axis_angle_to_dcm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.axis_angle_to_dcm" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.any_to_axis_angle">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">any_to_axis_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">orientation</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#any_to_axis_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.any_to_axis_angle" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.rotate_vector_axis_angle">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">rotate_vector_axis_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#rotate_vector_axis_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.rotate_vector_axis_angle" title="Link to this definition">#</a></dt>
+<dd><p>Rotates vectors about axis by angle.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_rotmat_axis_angle">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_rotmat_axis_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_rotmat_axis_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_rotmat_axis_angle" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.extract_axis_angle_from_rotmat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">extract_axis_angle_from_rotmat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rotmat</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#extract_axis_angle_from_rotmat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.extract_axis_angle_from_rotmat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.shift_vector_axis_angle">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">shift_vector_axis_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#shift_vector_axis_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.shift_vector_axis_angle" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.shift_tensor2_axis_angle">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">shift_tensor2_axis_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#shift_tensor2_axis_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.shift_tensor2_axis_angle" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.shift_tensor3_axis_angle">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">shift_tensor3_axis_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#shift_tensor3_axis_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.shift_tensor3_axis_angle" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_shiftmat_axis_angle">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_shiftmat_axis_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_shiftmat_axis_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_shiftmat_axis_angle" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.dcm_from_axes">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">dcm_from_axes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">B</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#dcm_from_axes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.dcm_from_axes" title="Link to this definition">#</a></dt>
+<dd><p>Returns the direction cosine matrix of axes(i.e. frame) B w.r.t.
+axes(i.e. frame) A.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>A</strong><span class="classifier">(3,3) ndarray</span></dt><dd><p>The rows of A represent the orthonormal basis vectors of frame A.</p>
+</dd>
+<dt><strong>B</strong><span class="classifier">(3,3) ndarray</span></dt><dd><p>The rows of B represent the orthonormal basis vectors of frame B.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>(3,3) ndarray</dt><dd><p>The dcm of frame B w.r.t. frame A.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.dcm_to_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">dcm_to_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dcm</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#dcm_to_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.dcm_to_quat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.dcm_to_euler">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">dcm_to_euler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dcm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'XYZ'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#dcm_to_euler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.dcm_to_euler" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.dcm_to_axis_angle">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">dcm_to_axis_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dcm</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#dcm_to_axis_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.dcm_to_axis_angle" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.any_to_dcm">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">any_to_dcm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">orientation</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#any_to_dcm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.any_to_dcm" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.rotate_vector_dcm">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">rotate_vector_dcm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dcm</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#rotate_vector_dcm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.rotate_vector_dcm" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_rotmat_dcm">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_rotmat_dcm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dcm</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_rotmat_dcm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_rotmat_dcm" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.shift_vector_dcm">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">shift_vector_dcm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dcm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#shift_vector_dcm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.shift_vector_dcm" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.shift_tensor2_dcm">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">shift_tensor2_dcm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dcm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#shift_tensor2_dcm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.shift_tensor2_dcm" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.shift_tensor3_dcm">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">shift_tensor3_dcm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dcm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#shift_tensor3_dcm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.shift_tensor3_dcm" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_shiftmat_dcm">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_shiftmat_dcm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dcm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_shiftmat_dcm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_shiftmat_dcm" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.factorize_rotmat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">factorize_rotmat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rotmat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'XYZ'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#factorize_rotmat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.factorize_rotmat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.euler_to_euler">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">euler_to_euler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">euler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_seq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_world</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#euler_to_euler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.euler_to_euler" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.euler_to_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">euler_to_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">euler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'XYZ'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#euler_to_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.euler_to_quat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.euler_to_dcm">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">euler_to_dcm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">euler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'XYZ'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#euler_to_dcm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.euler_to_dcm" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.euler_to_axis_angle">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">euler_to_axis_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">euler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'XYZ'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#euler_to_axis_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.euler_to_axis_angle" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.any_to_euler">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">any_to_euler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">orientation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_seq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_world</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#any_to_euler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.any_to_euler" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.rotate_vector_euler">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">rotate_vector_euler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">euler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'XYZ'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#rotate_vector_euler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.rotate_vector_euler" title="Link to this definition">#</a></dt>
+<dd><p>Rotates vectors about axis by angle.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_rotmat_euler">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_rotmat_euler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">euler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'XYZ'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_rotmat_euler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_rotmat_euler" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.shift_vector_euler">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">shift_vector_euler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">euler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'XYZ'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#shift_vector_euler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.shift_vector_euler" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.shift_tensor2_euler">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">shift_tensor2_euler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">euler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#shift_tensor2_euler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.shift_tensor2_euler" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.shift_tensor3_euler">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">shift_tensor3_euler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">euler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#shift_tensor3_euler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.shift_tensor3_euler" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_shiftmat_euler">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_shiftmat_euler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">euler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'XYZ'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_shiftmat_euler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_shiftmat_euler" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_identity_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_identity_quat</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_identity_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_identity_quat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_rand_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_rand_quat</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_rand_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_rand_quat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_perturbed_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_perturbed_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_perturbed_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_perturbed_quat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.quat_to_axis_angle">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">quat_to_axis_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#quat_to_axis_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.quat_to_axis_angle" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.quat_to_euler">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">quat_to_euler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'XYZ'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#quat_to_euler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.quat_to_euler" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.quat_to_dcm">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">quat_to_dcm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#quat_to_dcm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.quat_to_dcm" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.any_to_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">any_to_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">orientation</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#any_to_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.any_to_quat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.rotate_vector_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">rotate_vector_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#rotate_vector_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.rotate_vector_quat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_rotmat_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_rotmat_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_rotmat_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_rotmat_quat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.shift_vector_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">shift_vector_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#shift_vector_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.shift_vector_quat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.shift_tensor2_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">shift_tensor2_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#shift_tensor2_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.shift_tensor2_quat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.shift_tensor3_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">shift_tensor3_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#shift_tensor3_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.shift_tensor3_quat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_shiftmat_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_shiftmat_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forward</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_shiftmat_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_shiftmat_quat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.conjugate_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">conjugate_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#conjugate_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.conjugate_quat" title="Link to this definition">#</a></dt>
+<dd><p>Conjugates a quaternion in-place.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_conjugated_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_conjugated_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_conjugated_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_conjugated_quat" title="Link to this definition">#</a></dt>
+<dd><p>Conjugates a quaternion and returns a copy.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.invert_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">invert_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#invert_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.invert_quat" title="Link to this definition">#</a></dt>
+<dd><p>Inverts a quaternion in-place.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_inverted_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_inverted_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_inverted_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_inverted_quat" title="Link to this definition">#</a></dt>
+<dd><p>Inverts a quaternion and returns it as a new instance.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.normalize_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">normalize_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#normalize_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.normalize_quat" title="Link to this definition">#</a></dt>
+<dd><p>Normalizes a quaternion in-place.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_normalized_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_normalized_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_normalized_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_normalized_quat" title="Link to this definition">#</a></dt>
+<dd><p>Normalizes a quaternion and returns it as a copy.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.quat_is_normalized">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">quat_is_normalized</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#quat_is_normalized"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.quat_is_normalized" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_quat_prod">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_quat_prod</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_quat_prod"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_quat_prod" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.interpolate_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">interpolate_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#interpolate_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.interpolate_quat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.get_angle_between_quat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">get_angle_between_quat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#get_angle_between_quat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.get_angle_between_quat" title="Link to this definition">#</a></dt>
+<dd><p>Returns the angle between two quaternions p and q.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.quat_deriv_to_ang_vel">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">quat_deriv_to_ang_vel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qdot</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#quat_deriv_to_ang_vel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.quat_deriv_to_ang_vel" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.quat_deriv_to_ang_vel_mat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">quat_deriv_to_ang_vel_mat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#quat_deriv_to_ang_vel_mat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.quat_deriv_to_ang_vel_mat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.ang_vel_to_quat_deriv">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">ang_vel_to_quat_deriv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ang_vel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#ang_vel_to_quat_deriv"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.ang_vel_to_quat_deriv" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.ang_vel_to_quat_deriv_mat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">ang_vel_to_quat_deriv_mat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#ang_vel_to_quat_deriv_mat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.ang_vel_to_quat_deriv_mat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.translate">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#translate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.translate" title="Link to this definition">#</a></dt>
+<dd><p>Translates vectors inplace by delta.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.align">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">align</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">old</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#align"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.align" title="Link to this definition">#</a></dt>
+<dd><p>old and new represent coordinate axes. They must be unit vectors.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.mat_is_dcm">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">mat_is_dcm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mat</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#mat_is_dcm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.mat_is_dcm" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="floripy.mathutils.xform.mat_is_rotmat">
+<span class="sig-prename descclassname"><span class="pre">floripy.mathutils.xform.</span></span><span class="sig-name descname"><span class="pre">mat_is_rotmat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mat</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/floripy/mathutils/xform.html#mat_is_rotmat"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#floripy.mathutils.xform.mat_is_rotmat" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-floripy.mathutils">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-floripy.mathutils" title="Link to this heading">#</a></h2>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="floripy.hydrodynamics.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">floripy.hydrodynamics package</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="floripy.models.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">floripy.models package</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#submodules">Submodules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-floripy.mathutils.cholesky">floripy.mathutils.cholesky module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.cholesky.decomp_LTL"><code class="docutils literal notranslate"><span class="pre">decomp_LTL()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-floripy.mathutils.degree_4_angles">floripy.mathutils.degree_4_angles module</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-floripy.mathutils.eulang">floripy.mathutils.eulang module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.eulang.rotmat_euler"><code class="docutils literal notranslate"><span class="pre">rotmat_euler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.eulang.factor_rotmat"><code class="docutils literal notranslate"><span class="pre">factor_rotmat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.eulang.rotmat_XYZ"><code class="docutils literal notranslate"><span class="pre">rotmat_XYZ()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.eulang.factor_rotmat_XYZ"><code class="docutils literal notranslate"><span class="pre">factor_rotmat_XYZ()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.eulang.rotmat_XZY"><code class="docutils literal notranslate"><span class="pre">rotmat_XZY()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.eulang.factor_rotmat_XZY"><code class="docutils literal notranslate"><span class="pre">factor_rotmat_XZY()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.eulang.rotmat_YXZ"><code class="docutils literal notranslate"><span class="pre">rotmat_YXZ()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.eulang.factor_rotmat_YXZ"><code class="docutils literal notranslate"><span class="pre">factor_rotmat_YXZ()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.eulang.rotmat_YZX"><code class="docutils literal notranslate"><span class="pre">rotmat_YZX()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.eulang.factor_rotmat_YZX"><code class="docutils literal notranslate"><span class="pre">factor_rotmat_YZX()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.eulang.rotmat_ZXY"><code class="docutils literal notranslate"><span class="pre">rotmat_ZXY()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.eulang.factor_rotmat_ZXY"><code class="docutils literal notranslate"><span class="pre">factor_rotmat_ZXY()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.eulang.rotmat_ZYX"><code class="docutils literal notranslate"><span class="pre">rotmat_ZYX()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.eulang.factor_rotmat_ZYX"><code class="docutils literal notranslate"><span class="pre">factor_rotmat_ZYX()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy-mathutils-gauss-module">floripy.mathutils.gauss module</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-floripy.mathutils.geometry">floripy.mathutils.geometry module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.geometry.get_sector_angles"><code class="docutils literal notranslate"><span class="pre">get_sector_angles()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.geometry.get_degree4_dihedral_angles"><code class="docutils literal notranslate"><span class="pre">get_degree4_dihedral_angles()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.geometry.get_dihedral_angle_between_polys"><code class="docutils literal notranslate"><span class="pre">get_dihedral_angle_between_polys()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.geometry.polygon"><code class="docutils literal notranslate"><span class="pre">polygon()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.geometry.fit_ellipse"><code class="docutils literal notranslate"><span class="pre">fit_ellipse()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-floripy.mathutils.gram">floripy.mathutils.gram module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.gram.gso"><code class="docutils literal notranslate"><span class="pre">gso()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-floripy.mathutils.linalg">floripy.mathutils.linalg module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.linalg.unitized"><code class="docutils literal notranslate"><span class="pre">unitized()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.linalg.unitize"><code class="docutils literal notranslate"><span class="pre">unitize()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.linalg.is_unitized"><code class="docutils literal notranslate"><span class="pre">is_unitized()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.linalg.perm_tensor"><code class="docutils literal notranslate"><span class="pre">perm_tensor()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.linalg.cross_mat"><code class="docutils literal notranslate"><span class="pre">cross_mat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.linalg.decomp_LTL"><code class="docutils literal notranslate"><span class="pre">decomp_LTL()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy-mathutils-realpoly-module">floripy.mathutils.realpoly module</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-floripy.mathutils.transform">floripy.mathutils.transform module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.perm_tensor"><code class="docutils literal notranslate"><span class="pre">perm_tensor()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.generate_eulerparam"><code class="docutils literal notranslate"><span class="pre">generate_eulerparam()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.generate_axisangle"><code class="docutils literal notranslate"><span class="pre">generate_axisangle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.eulerparam2eulerangle"><code class="docutils literal notranslate"><span class="pre">eulerparam2eulerangle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.axisangle2eulerparam"><code class="docutils literal notranslate"><span class="pre">axisangle2eulerparam()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.rotation_matrix2eulerangle"><code class="docutils literal notranslate"><span class="pre">rotation_matrix2eulerangle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.rotation_matrix2eulerparam"><code class="docutils literal notranslate"><span class="pre">rotation_matrix2eulerparam()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.eulerparam2axisangle"><code class="docutils literal notranslate"><span class="pre">eulerparam2axisangle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.eulerangle2eulerparam"><code class="docutils literal notranslate"><span class="pre">eulerangle2eulerparam()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.any2eulerparam"><code class="docutils literal notranslate"><span class="pre">any2eulerparam()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.shifter_decomp_E"><code class="docutils literal notranslate"><span class="pre">shifter_decomp_E()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.shifter_decomp_Ebar"><code class="docutils literal notranslate"><span class="pre">shifter_decomp_Ebar()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.shifter"><code class="docutils literal notranslate"><span class="pre">shifter()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.rotation_matrix"><code class="docutils literal notranslate"><span class="pre">rotation_matrix()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.epdot2ang_vel_transform_mat"><code class="docutils literal notranslate"><span class="pre">epdot2ang_vel_transform_mat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.epdot2ang_vel"><code class="docutils literal notranslate"><span class="pre">epdot2ang_vel()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.ang_vel2epdot_transform_mat"><code class="docutils literal notranslate"><span class="pre">ang_vel2epdot_transform_mat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.ang_vel2epdot"><code class="docutils literal notranslate"><span class="pre">ang_vel2epdot()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.ang_vel_mat"><code class="docutils literal notranslate"><span class="pre">ang_vel_mat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.shifter_dot"><code class="docutils literal notranslate"><span class="pre">shifter_dot()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.cross_mat"><code class="docutils literal notranslate"><span class="pre">cross_mat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.dcm"><code class="docutils literal notranslate"><span class="pre">dcm()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.dcm_to_euler_angles"><code class="docutils literal notranslate"><span class="pre">dcm_to_euler_angles()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.transform.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-floripy.mathutils.xform">floripy.mathutils.xform module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.fix_axis_angle"><code class="docutils literal notranslate"><span class="pre">fix_axis_angle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_rand_axis_angle"><code class="docutils literal notranslate"><span class="pre">get_rand_axis_angle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.axis_angle_to_quat"><code class="docutils literal notranslate"><span class="pre">axis_angle_to_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.axis_angle_to_euler"><code class="docutils literal notranslate"><span class="pre">axis_angle_to_euler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.axis_angle_to_dcm"><code class="docutils literal notranslate"><span class="pre">axis_angle_to_dcm()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.any_to_axis_angle"><code class="docutils literal notranslate"><span class="pre">any_to_axis_angle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.rotate_vector_axis_angle"><code class="docutils literal notranslate"><span class="pre">rotate_vector_axis_angle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_rotmat_axis_angle"><code class="docutils literal notranslate"><span class="pre">get_rotmat_axis_angle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.extract_axis_angle_from_rotmat"><code class="docutils literal notranslate"><span class="pre">extract_axis_angle_from_rotmat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.shift_vector_axis_angle"><code class="docutils literal notranslate"><span class="pre">shift_vector_axis_angle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.shift_tensor2_axis_angle"><code class="docutils literal notranslate"><span class="pre">shift_tensor2_axis_angle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.shift_tensor3_axis_angle"><code class="docutils literal notranslate"><span class="pre">shift_tensor3_axis_angle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_shiftmat_axis_angle"><code class="docutils literal notranslate"><span class="pre">get_shiftmat_axis_angle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.dcm_from_axes"><code class="docutils literal notranslate"><span class="pre">dcm_from_axes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.dcm_to_quat"><code class="docutils literal notranslate"><span class="pre">dcm_to_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.dcm_to_euler"><code class="docutils literal notranslate"><span class="pre">dcm_to_euler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.dcm_to_axis_angle"><code class="docutils literal notranslate"><span class="pre">dcm_to_axis_angle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.any_to_dcm"><code class="docutils literal notranslate"><span class="pre">any_to_dcm()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.rotate_vector_dcm"><code class="docutils literal notranslate"><span class="pre">rotate_vector_dcm()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_rotmat_dcm"><code class="docutils literal notranslate"><span class="pre">get_rotmat_dcm()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.shift_vector_dcm"><code class="docutils literal notranslate"><span class="pre">shift_vector_dcm()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.shift_tensor2_dcm"><code class="docutils literal notranslate"><span class="pre">shift_tensor2_dcm()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.shift_tensor3_dcm"><code class="docutils literal notranslate"><span class="pre">shift_tensor3_dcm()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_shiftmat_dcm"><code class="docutils literal notranslate"><span class="pre">get_shiftmat_dcm()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.factorize_rotmat"><code class="docutils literal notranslate"><span class="pre">factorize_rotmat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.euler_to_euler"><code class="docutils literal notranslate"><span class="pre">euler_to_euler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.euler_to_quat"><code class="docutils literal notranslate"><span class="pre">euler_to_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.euler_to_dcm"><code class="docutils literal notranslate"><span class="pre">euler_to_dcm()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.euler_to_axis_angle"><code class="docutils literal notranslate"><span class="pre">euler_to_axis_angle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.any_to_euler"><code class="docutils literal notranslate"><span class="pre">any_to_euler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.rotate_vector_euler"><code class="docutils literal notranslate"><span class="pre">rotate_vector_euler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_rotmat_euler"><code class="docutils literal notranslate"><span class="pre">get_rotmat_euler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.shift_vector_euler"><code class="docutils literal notranslate"><span class="pre">shift_vector_euler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.shift_tensor2_euler"><code class="docutils literal notranslate"><span class="pre">shift_tensor2_euler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.shift_tensor3_euler"><code class="docutils literal notranslate"><span class="pre">shift_tensor3_euler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_shiftmat_euler"><code class="docutils literal notranslate"><span class="pre">get_shiftmat_euler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_identity_quat"><code class="docutils literal notranslate"><span class="pre">get_identity_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_rand_quat"><code class="docutils literal notranslate"><span class="pre">get_rand_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_perturbed_quat"><code class="docutils literal notranslate"><span class="pre">get_perturbed_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.quat_to_axis_angle"><code class="docutils literal notranslate"><span class="pre">quat_to_axis_angle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.quat_to_euler"><code class="docutils literal notranslate"><span class="pre">quat_to_euler()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.quat_to_dcm"><code class="docutils literal notranslate"><span class="pre">quat_to_dcm()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.any_to_quat"><code class="docutils literal notranslate"><span class="pre">any_to_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.rotate_vector_quat"><code class="docutils literal notranslate"><span class="pre">rotate_vector_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_rotmat_quat"><code class="docutils literal notranslate"><span class="pre">get_rotmat_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.shift_vector_quat"><code class="docutils literal notranslate"><span class="pre">shift_vector_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.shift_tensor2_quat"><code class="docutils literal notranslate"><span class="pre">shift_tensor2_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.shift_tensor3_quat"><code class="docutils literal notranslate"><span class="pre">shift_tensor3_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_shiftmat_quat"><code class="docutils literal notranslate"><span class="pre">get_shiftmat_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.conjugate_quat"><code class="docutils literal notranslate"><span class="pre">conjugate_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_conjugated_quat"><code class="docutils literal notranslate"><span class="pre">get_conjugated_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.invert_quat"><code class="docutils literal notranslate"><span class="pre">invert_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_inverted_quat"><code class="docutils literal notranslate"><span class="pre">get_inverted_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.normalize_quat"><code class="docutils literal notranslate"><span class="pre">normalize_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_normalized_quat"><code class="docutils literal notranslate"><span class="pre">get_normalized_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.quat_is_normalized"><code class="docutils literal notranslate"><span class="pre">quat_is_normalized()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_quat_prod"><code class="docutils literal notranslate"><span class="pre">get_quat_prod()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.interpolate_quat"><code class="docutils literal notranslate"><span class="pre">interpolate_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.get_angle_between_quat"><code class="docutils literal notranslate"><span class="pre">get_angle_between_quat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.quat_deriv_to_ang_vel"><code class="docutils literal notranslate"><span class="pre">quat_deriv_to_ang_vel()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.quat_deriv_to_ang_vel_mat"><code class="docutils literal notranslate"><span class="pre">quat_deriv_to_ang_vel_mat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.ang_vel_to_quat_deriv"><code class="docutils literal notranslate"><span class="pre">ang_vel_to_quat_deriv()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.ang_vel_to_quat_deriv_mat"><code class="docutils literal notranslate"><span class="pre">ang_vel_to_quat_deriv_mat()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.translate"><code class="docutils literal notranslate"><span class="pre">translate()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.align"><code class="docutils literal notranslate"><span class="pre">align()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.mat_is_dcm"><code class="docutils literal notranslate"><span class="pre">mat_is_dcm()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#floripy.mathutils.xform.mat_is_rotmat"><code class="docutils literal notranslate"><span class="pre">mat_is_rotmat()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-floripy.mathutils">Module contents</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/floripy.mathutils.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2017, Sarit Dutta.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
