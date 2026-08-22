@@ -27,11 +27,9 @@ orientation.
 - [lxml](https://pypi.org/project/lxml/)
 - [h5py](https://www.h5py.org)
 
-## Installation
-
-
 ## Documentation
 
+API docs are available [here](https://saridut.github.io/floripy/).
 
 ## Publication
 
